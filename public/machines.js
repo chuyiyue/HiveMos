@@ -14,8 +14,8 @@
    代理页签是 MiSub 瘦客户端：服务商连接的地址与令牌密封保存，界面只显示
    令牌末 4 位。MiSub 列表与机场订阅节点存在 D1（0078），页面只读 D1、
    打开时不出站：快照 /api/misub，全部节点 /api/misub/nodes，单个订阅
-   /api/misub/subscriptions/:id/nodes。更新靠每小时 cron（按连接/订阅的
-   自动拉取间隔，默认 6 小时）和手动「同步节点」/「拉取节点」（5 分钟冷却）；
+   /api/misub/subscriptions/:id/nodes。更新靠每小时 cron（只认每个连接自己的
+   自动拉取间隔，未设置就是关闭）和手动「同步节点」/「拉取节点」（5 分钟冷却）；
    复制链接先走 reveal 写操作日志。 */
 (function () {
   var C = window.HiveCommon;
@@ -2793,7 +2793,7 @@
 
   function misubIntervalLabel(hours) {
     var h = Number(hours);
-    return h > 0 ? "每 " + h + " 小时" : "已关闭";
+    return h > 0 ? "每 " + h + " 小时" : "关闭";
   }
 
   function misubNextAutoLabel(ts, hours) {
@@ -2850,8 +2850,8 @@
       '<div class="misub-never">' +
       C.emptyState(
         "还没有同步过",
-        "节点数据保存在 D1，打开页面不会访问 MiSub。点「同步节点」拉取一次，之后按" +
-          misubIntervalLabel(sync.auto_interval_hours) + "自动更新"
+        "节点数据保存在 D1，打开页面不会访问 MiSub。点「同步节点」拉取一次，" +
+          (Number(sync.auto_interval_hours) > 0 ? "之后按" + misubIntervalLabel(sync.auto_interval_hours) + "自动更新" : "之后不会自动更新")
       ) +
       '<div class="manage-actions">' + misubSyncButtonHtml("add-button misub-sync-primary") + "</div>" +
       "</div>"
@@ -4000,7 +4000,7 @@
   // 拉取频率：连接默认间隔 + 每个机场订阅的覆盖值（只对当前连接列出订阅，数据来自 D1）。
   function misubFreqSectionHtml(conn) {
     var isActive = conn.id === misubActiveId();
-    var hours = conn.auto_interval_hours == null ? 6 : conn.auto_interval_hours;
+    var hours = conn.auto_interval_hours == null ? 0 : conn.auto_interval_hours;
     var subs = isActive && state.misub ? state.misub.subscriptions || [] : [];
     var list = "";
     if (isActive && subs.length) {
@@ -4026,7 +4026,8 @@
       '<form data-misub-freq novalidate>' +
       '<label>自动拉取间隔（小时）<input name="auto_interval_hours" type="number" inputmode="numeric" min="0" max="168" step="1" value="' +
       C.escapeHtml(String(hours)) + '" /></label>' +
-      '<p class="subtle">每小时的定时任务检查一次，到期才访问 MiSub 和机场；填 0 关闭自动拉取。手动同步有 5 分钟冷却。每次定时任务最多拉 16 个，订阅多时分几个小时轮完</p>' +
+      '<p class="subtle">0 或留空 = 关闭自动拉取，只在手动刷新时更新</p>' +
+      '<p class="subtle">每小时的定时任务检查一次，到期才访问 MiSub 和机场。手动同步有 5 分钟冷却。每次定时任务最多拉 16 个，订阅多时分几个小时轮完</p>' +
       '<div class="manage-actions"><button type="submit">保存间隔</button></div>' +
       "</form>" +
       '<h4 class="misub-freq-title">单个机场订阅</h4>' +
@@ -4038,8 +4039,8 @@
   function submitMisubFreq(form) {
     if (!misubPanelState || !misubPanelState.selectedId) return;
     var raw = misubField(form, "auto_interval_hours");
-    var hours = Number(raw);
-    if (raw === "" || !Number.isInteger(hours) || hours < 0 || hours > 168) {
+    var hours = raw === "" ? 0 : Number(raw);
+    if (!Number.isInteger(hours) || hours < 0 || hours > 168) {
       setMisubPanelNotice("间隔要填 0 到 168 之间的整数", true);
       return;
     }
@@ -4372,7 +4373,8 @@
         '<label>MiSub 地址<input name="base_url" maxlength="2048" autocomplete="off" placeholder="https://你的 MiSub 域名" /></label>' +
         '<label>令牌<input name="token" type="password" maxlength="16384" autocomplete="new-password" data-misub-token="1" data-1p-ignore="true" data-lpignore="true" data-bwignore="true" readonly placeholder="在 MiSub 系统设置里创建的令牌" /></label>' +
         misubUaFieldHtml("") +
-        '<label>自动拉取间隔（小时）<input name="auto_interval_hours" type="number" inputmode="numeric" min="0" max="168" step="1" value="6" /></label>' +
+        '<label>自动拉取间隔（小时）<input name="auto_interval_hours" type="number" inputmode="numeric" min="0" max="168" step="1" value="0" /></label>' +
+        '<p class="subtle">0 或留空 = 关闭自动拉取，只在手动刷新时更新</p>' +
         misubTokenHelpHtml() +
         '<label class="misub-check"><input type="checkbox" name="set_active" checked />保存后设为当前连接</label>',
       actionsLeftHtml:
@@ -4395,6 +4397,7 @@
         }
         var activeInput = c.form.querySelector('[name="set_active"]');
         var makeActive = activeInput ? activeInput.checked : true;
+        var intervalRaw = misubField(c.form, "auto_interval_hours");
         c.setBusy(true);
         api("POST", "/api/misub/connections", {
           name: misubField(c.form, "name"),
@@ -4403,7 +4406,7 @@
           refresh_enabled: false,
           active: makeActive,
           node_ua: misubField(c.form, "node_ua"),
-          auto_interval_hours: misubField(c.form, "auto_interval_hours") === "" ? 6 : Number(misubField(c.form, "auto_interval_hours")),
+          auto_interval_hours: intervalRaw === "" ? 0 : Number(intervalRaw),
         })
           .then(function (res) {
             c.setBusy(false);

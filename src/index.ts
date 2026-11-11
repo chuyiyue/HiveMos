@@ -184,11 +184,13 @@ export default {
     // touching anything: no snapshot refresh, no mirror sync, no probe, and
     // no stamp — the stamp only moves when a sweep actually ran.
     //
-    // Exception: the MiSub node store (misub-store.ts) is gated by its own
-    // per-connection / per-subscription intervals (default 6h), so it runs on
-    // every hourly trigger before the global gate. It spends at most
-    // SWEEP_SUBREQUEST_BUDGET outbound fetches per invocation (oldest first),
-    // leaving the rest of the free-plan budget to the sweep below.
+    // MiSub auto-pull follows each connection's own setting only. An unset
+    // interval is off (0): that connection makes no automatic outbound call,
+    // not even a list request. Manual refresh and pull-on-save are separate
+    // and are not affected. This call stays outside cronSweepDue because the
+    // 功能设置 interval does not decide MiSub; a connection that is off still
+    // spends nothing. Budget remains SWEEP_SUBREQUEST_BUDGET per invocation
+    // (oldest first).
     try {
       await runMisubSweep(env, now);
     } catch {

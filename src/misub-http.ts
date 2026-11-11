@@ -286,6 +286,7 @@ async function connectionsRoute(request: Request, env: Env): Promise<Response> {
         refresh_enabled: body.value["refresh_enabled"],
         active: body.value["active"],
         node_ua: body.value["node_ua"],
+        // 缺省、null、空串都是 0（关闭）。不回退 6 小时。
         auto_interval_hours: body.value["auto_interval_hours"],
       });
       await logOp(env.DB, {
@@ -323,6 +324,7 @@ async function connectionByIdRoute(request: Request, env: Env, id: string): Prom
         token: body.value["token"],
         refresh_enabled: body.value["refresh_enabled"],
         node_ua: body.value["node_ua"],
+        // 未带该字段则保持已存数值；带了 null 或空串则关闭。不回退 6 小时。
         auto_interval_hours: body.value["auto_interval_hours"],
       });
       // 地址或令牌变了，旧数据就不再可信：清掉，下一次同步重建。

@@ -7,9 +7,10 @@
 //   · 抓到的数据落 D1（migrations/0078_misub_store.sql，读写见 misub-store.ts）：
 //     MiSub 列表快照一行、每个机场订阅的节点一行；订阅地址、节点原始链接
 //     一律密封保存。页面只读 D1，打开页面不出站。
-//   · 拉取频率：每个连接有自动拉取间隔（默认 6 小时，0 关闭），每个订阅可单独
-//     覆盖；hourly cron 按间隔挑到期的拉，每次调用有子请求预算。手动刷新有
-//     5 分钟冷却。拉取失败保留上一次成功的数据，只记录错误。
+//   · 拉取频率：每个连接自己的自动拉取间隔，未设置就是 0（关闭），没在该连接上
+//     明确开启就不自动出站。每个订阅可单独覆盖（NULL 跟随连接的有效值、0 永不）。
+//     hourly cron 只拉已开启且到期的；手动刷新与保存时拉取不受这个间隔影响。
+//     每次调用有子请求预算，拉取失败保留上一次成功的数据，只记录错误。
 //   · 不做节点测活；协议只做展示所需的最小解析（misub-nodes-parse.ts）。
 
 import type { D1Database, Env } from "./env";
@@ -54,7 +55,7 @@ export interface MisubConnection {
   // 拉取机场订阅原文时的 User-Agent：MiSub 订阅源自己配了 UA 时优先用它的，
   // 否则用这里的，再否则用默认 v2rayN（多数机场对它回 base64 链接列表）。
   node_ua: string;
-  // 自动拉取间隔（小时）：0 表示关闭自动拉取，只能手动刷新。
+  // 自动拉取间隔（小时）。0 或未设置表示关闭，只能手动刷新。已存的明确整数原样保留。
   auto_interval_hours: number;
   active: boolean;
   last_test_at: number;
@@ -105,13 +106,27 @@ function projectConnection(c: StoredConnection, active: boolean): MisubConnectio
 }
 
 const NODE_UA_MAX = 200;
-export const DEFAULT_AUTO_INTERVAL_HOURS = 6;
+// 新连接、以及库里缺这个字段的旧连接，有效间隔都是 0。不再回退 6 小时。
+export const DEFAULT_AUTO_INTERVAL_HOURS = 0;
 export const MAX_INTERVAL_HOURS = 168;
 
-function normalizeStoredInterval(value: unknown): number {
+// 未设置（null / undefined / 缺失）和非法值一律 0（关闭）。0..168 的整数原样保留，
+// 包括已经存成 6 的连接——那是当时明确写下的值，不在读取时改掉。
+export function effectiveAutoIntervalHours(value: unknown): number {
   return typeof value === "number" && Number.isInteger(value) && value >= 0 && value <= MAX_INTERVAL_HOURS
     ? value
-    : DEFAULT_AUTO_INTERVAL_HOURS;
+    : 0;
+}
+
+function normalizeStoredInterval(value: unknown): number {
+  return effectiveAutoIntervalHours(value);
+}
+
+// 写入：字段省略时用 whenOmitted（新建为 0，更新为原值）。null 或空串是「留空」，按关闭处理。
+function resolveAutoIntervalWrite(value: unknown, whenOmitted: number): number {
+  if (value === undefined) return whenOmitted;
+  if (value === null || (typeof value === "string" && value.trim() === "")) return 0;
+  return validateIntervalHours(value, "自动拉取间隔");
 }
 
 export function validateIntervalHours(value: unknown, label: string): number {
@@ -539,10 +554,7 @@ export async function addMisubConnection(
     throw new MisubError(400, "刷新开关格式不正确");
   }
   const nodeUa = validateNodeUa(input.node_ua);
-  const autoInterval =
-    input.auto_interval_hours === undefined || input.auto_interval_hours === null || input.auto_interval_hours === ""
-      ? DEFAULT_AUTO_INTERVAL_HOURS
-      : validateIntervalHours(input.auto_interval_hours, "自动拉取间隔");
+  const autoInterval = resolveAutoIntervalWrite(input.auto_interval_hours, DEFAULT_AUTO_INTERVAL_HOURS);
 
   const key = vaultKeyOf(env);
   if (key.state === "invalid") throw new MisubError(503, VAULT_INVALID_SAVE_MESSAGE);
@@ -623,10 +635,7 @@ export async function updateMisubConnection(
   }
 
   const newNodeUa = input.node_ua !== undefined ? validateNodeUa(input.node_ua) : current.node_ua;
-  const newAutoInterval =
-    input.auto_interval_hours !== undefined
-      ? validateIntervalHours(input.auto_interval_hours, "自动拉取间隔")
-      : current.auto_interval_hours;
+  const newAutoInterval = resolveAutoIntervalWrite(input.auto_interval_hours, current.auto_interval_hours);
 
   // 验证 token
   let newTokenEnc = current.token_enc;

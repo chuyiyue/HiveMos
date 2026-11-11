@@ -2,9 +2,11 @@
 //
 //   · 页面只读 D1：打开页面不出站。
 //   · 出站有三条路：
-//       1. hourly cron（runMisubSweep）：按连接的自动拉取间隔（默认 6 小时，0 关闭）
-//          与订阅自己的覆盖值挑到期的拉，每次调用最多 SWEEP_SUBREQUEST_BUDGET 个
-//          子请求，最久没拉的先拉，剩下的留给下一小时。
+//       1. hourly cron（runMisubSweep）：只认每个连接自己的自动拉取间隔。未设置
+//          即为 0（关闭），该连接零出站，连列表请求都不发；间隔 > 0 且到期才拉。
+//          订阅覆盖值不变（NULL 跟随连接的有效值、0 永不）。每次调用最多
+//          SWEEP_SUBREQUEST_BUDGET 个子请求，最久没拉的先拉，剩下的留给下一小时。
+//          手动刷新与保存时拉取不走这里。
 //       2. 手动「同步全部」：列表 + 最久没拉的若干订阅，连接级 5 分钟冷却，
 //          每次最多 MANUAL_SUBREQUEST_BUDGET 个子请求。
 //       3. 手动拉单个订阅：订阅级 5 分钟冷却。
@@ -15,6 +17,7 @@ import type { D1Database, Env } from "./env";
 import { decryptString, resolveContentKey, sealString, type ContentKey } from "./crypto";
 import {
   MisubError,
+  effectiveAutoIntervalHours,
   fetchMisubLists,
   listMisubConnectionIds,
   maskServer,
@@ -192,6 +195,7 @@ function due(lastAttempt: number | null, intervalHours: number, now: number): bo
   return now - lastAttempt >= intervalHours * HOUR_MS;
 }
 
+// 有效间隔为 0（连接未设置时也是 0）就没有下一次自动拉取。不把缺省当成 6 小时。
 function nextAuto(lastAttempt: number | null, intervalHours: number, now: number): number | null {
   if (intervalHours <= 0) return null;
   if (lastAttempt === null) return now;
@@ -245,7 +249,8 @@ async function readSubRow(db: D1Database, connId: string, subId: string, withLin
 
 function fetchState(row: SubRow | undefined, connInterval: number, now: number): SubscriptionFetchState {
   const own = row && row.interval_hours !== null && row.interval_hours !== undefined ? row.interval_hours : null;
-  const effective = own ?? connInterval;
+  // NULL 跟随连接的有效值。连接未设置时有效值是 0，不再回退 6。
+  const effective = own ?? effectiveAutoIntervalHours(connInterval);
   const lastAttempt = row?.last_attempt_at ?? null;
   return {
     interval_hours: own,
@@ -284,14 +289,15 @@ export async function readMisubView(env: Env, connId?: string): Promise<StoredVi
   const conn = await openMisubConnection(env, connId);
   const now = Date.now();
   const [snap, subRows] = await Promise.all([readSnapshotRow(env.DB, conn.id), readSubRows(env.DB, conn.id)]);
+  const connInterval = effectiveAutoIntervalHours(conn.auto_interval_hours);
   const sync: SyncStatus = {
     never_synced: !snap || !snap.synced_at,
     synced_at: snap?.synced_at ?? null,
     last_attempt_at: snap?.last_attempt_at ?? null,
     last_ok: snap?.last_ok === 1,
     last_error: snap?.last_error ?? "",
-    auto_interval_hours: conn.auto_interval_hours,
-    next_auto_at: nextAuto(snap?.last_attempt_at ?? null, conn.auto_interval_hours, now),
+    auto_interval_hours: connInterval,
+    next_auto_at: nextAuto(snap?.last_attempt_at ?? null, connInterval, now),
     next_manual_at: nextManual(snap?.manual_at ?? null),
     cooldown_ms: MANUAL_COOLDOWN_MS,
   };
@@ -299,7 +305,7 @@ export async function readMisubView(env: Env, connId?: string): Promise<StoredVi
   const data = base ?? emptySnapshot(conn);
   data.config = { ...data.config, base_url: conn.base_url, refresh_enabled: conn.refresh_enabled };
   const byId = new Map(subRows.map((r) => [r.subscription_id, r]));
-  const subscriptions = data.subscriptions.map((sub) => ({ ...sub, ...fetchState(byId.get(sub.id), conn.auto_interval_hours, now) }));
+  const subscriptions = data.subscriptions.map((sub) => ({ ...sub, ...fetchState(byId.get(sub.id), connInterval, now) }));
   return { connection: conn, snapshot: base ? { ...data, subscriptions } : null, sync };
 }
 
@@ -722,7 +728,8 @@ export async function revealStoredSubscriptionNode(
 }
 
 // ---------------------------------------------------------------------------
-// cron：每小时触发一次，自己按间隔门控，不受「功能设置」的全局 sweep 间隔约束。
+// cron：每小时触发一次。自动拉取只认每个连接自己的设置，未开启（有效间隔 0）即无自动出站。
+// 手动刷新与保存时拉取不经过这里，不受这个间隔影响。
 
 export async function runMisubSweep(env: Env, now: number): Promise<{ lists: number; fetched: number; failed: number }> {
   const stats = { lists: 0, fetched: 0, failed: 0 };
@@ -736,8 +743,10 @@ export async function runMisubSweep(env: Env, now: number): Promise<{ lists: num
     } catch {
       continue; // 令牌解不开等情况：跳过这个连接
     }
+    const connInterval = effectiveAutoIntervalHours(conn.auto_interval_hours);
     const snap = await readSnapshotRow(env.DB, conn.id);
-    if (due(snap?.last_attempt_at ?? null, conn.auto_interval_hours, now) && budget >= LIST_SUBREQUESTS) {
+    // 连接有效间隔为 0：列表请求也不发。间隔 > 0 且到期才拉列表。
+    if (connInterval > 0 && due(snap?.last_attempt_at ?? null, connInterval, now) && budget >= LIST_SUBREQUESTS) {
       budget -= LIST_SUBREQUESTS;
       stats.lists++;
       await syncSnapshot(env, conn, now, false);
@@ -745,7 +754,8 @@ export async function runMisubSweep(env: Env, now: number): Promise<{ lists: num
     const { list, rows } = await candidates(env, conn);
     const dueList = list.filter((c) => {
       const row = rows.get(c.sub.id);
-      const interval = row && row.interval_hours !== null && row.interval_hours !== undefined ? row.interval_hours : conn.auto_interval_hours;
+      // NULL 跟随连接的有效值（未开启就是 0）；订阅自己写成 0 则永不自动拉。
+      const interval = row && row.interval_hours !== null && row.interval_hours !== undefined ? row.interval_hours : connInterval;
       return due(c.lastAttempt, interval, now);
     });
     const picked = dueList.slice(0, budget);
