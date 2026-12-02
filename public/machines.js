@@ -514,11 +514,10 @@
         ["系统", C.escapeHtml(item.os || "—")],
       ];
       var pw = powerFor(item);
-      var pwClass = pw.action === "start" || pw.action === "resume" ? "secondary accent" : "secondary";
       var pid = C.escapeHtml(item.id);
       var quick =
         (pw.action
-          ? "<button type=\"button\" class=\"" + pwClass + "\" data-mpower=\"" + pw.action + "\" data-id=\"" + pid + "\">" + pw.label + "</button>"
+          ? "<button type=\"button\" class=\"secondary\" data-mpower=\"" + pw.action + "\" data-id=\"" + pid + "\">" + pw.label + "</button>"
           : "<button type=\"button\" class=\"secondary\" disabled>" + pw.label + "</button>") +
         "<button type=\"button\" class=\"secondary\" data-mports data-id=\"" + pid + "\">端口转发</button>" +
         "<button type=\"button\" class=\"secondary\" data-mkeep data-id=\"" + pid + "\">保活</button>" +
@@ -1948,7 +1947,7 @@
       '<label>连接名称<input name="name" maxlength="60" autocomplete="off" value="' +
       C.escapeHtml(conn.name) +
       '" /></label>' +
-      '<div class="manage-actions"><button type="submit">保存名称</button></div>' +
+      '<div class="manage-actions"><button type="submit" class="secondary">保存名称</button></div>' +
       "</form>" +
       "</section>" +
       '<section class="conn-section">' +
@@ -3237,7 +3236,7 @@
         '<p class="callout danger" data-misub-error role="alert" hidden></p>' +
         '<div class="add-bar">' +
         '<button type="button" class="secondary" data-misub-test>测试连接</button>' +
-        '<button type="submit" class="add-button misub-save-conn"' + (vaultOn ? "" : " disabled") + ">保存</button>" +
+        '<button type="submit" class="secondary"' + (vaultOn ? "" : " disabled") + ">保存</button>" +
         "</div></div></form>"
     );
   }
@@ -3272,7 +3271,7 @@
       : "";
     if (!sync.synced_at) {
       return C.section(title, hint, error + '<div class="misub-never">' + C.emptyState("还没有同步", "") +
-        '<div class="manage-actions">' + misubSyncButtonHtml("add-button misub-sync-primary") + "</div></div>");
+        '<div class="manage-actions">' + misubSyncButtonHtml("secondary") + "</div></div>");
     }
     var body = error + '<div class="stack">' + misubSegmented() + '<div data-misub-list>' + misubList() + "</div></div>";
     if (state.misubError) {

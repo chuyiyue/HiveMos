@@ -436,7 +436,7 @@
       return (
         "<div class=\"empty-state\"><p class=\"empty-title\">还没有验证码</p>" +
         "<div class=\"totp-empty-actions\">" +
-        "<button type=\"button\" data-totp-act=\"scan\">扫码添加</button>" +
+        "<button type=\"button\" class=\"secondary\" data-totp-act=\"scan\">扫码添加</button>" +
         "<button type=\"button\" class=\"secondary\" data-totp-act=\"io\" data-io-mode=\"import\">导入</button>" +
         "</div></div>"
       );
@@ -1116,7 +1116,7 @@
       "<button type=\"button\" data-scan-text-go>识别</button>" +
       "</div>" +
       "<div class=\"totp-scan-added\" data-scan-added></div>" +
-      "<div class=\"manage-actions\"><button type=\"button\" data-scan-done>完成</button></div>";
+      "<div class=\"manage-actions\"><button type=\"button\" class=\"secondary\" data-scan-done>完成</button></div>";
     var ctrl = C.openManageDialog({
       title: "扫码添加",
       size: "sm",
@@ -1277,7 +1277,7 @@
       "<label>粘贴内容<textarea data-io-text rows=\"4\">" + esc(preset.content || "") + "</textarea></label>" +
       "<label data-io-pw-row hidden>文件口令<input type=\"password\" data-io-password autocomplete=\"off\" /></label>" +
       "<p class=\"field-error\" data-io-error hidden></p>" +
-      "<div class=\"totp-io-actions\"><button type=\"button\" data-io-preview>识别</button></div>" +
+      "<div class=\"totp-io-actions\"><button type=\"button\" class=\"secondary\" data-io-preview>识别</button></div>" +
       "<div data-io-confirm></div>" +
       "</div>" +
       "<div data-io-pane=\"export\"" + (mode === "export" ? "" : " hidden") + ">" +

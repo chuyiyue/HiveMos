@@ -219,7 +219,7 @@
   line-height: 1;
 }
 
-.sidebar-add:hover { color: var(--accent-text); }
+.sidebar-add:hover { color: var(--sidebar-text-strong); }
 
 .device-list { display: grid; gap: 2px; }
 
@@ -286,7 +286,7 @@
   border: 0;
   border-radius: var(--r-sm);
   background: transparent;
-  color: var(--accent-text);
+  color: var(--sidebar-text-strong);
   cursor: pointer;
   opacity: 0;
   pointer-events: none;
@@ -295,7 +295,7 @@
 .device-item:hover .device-unpin,
 .device-item:focus-within .device-unpin { opacity: 1; pointer-events: auto; }
 .device-item .device-unpin:hover { background: var(--surface-hover); }
-.device-item .device-unpin:disabled { opacity: 0.4; }
+.device-item .device-unpin:disabled { opacity: .5; }
 
 .sidebar-footer {
   display: flex;
@@ -395,12 +395,7 @@ button.account-logout:hover { background: var(--sidebar-bg-hover); color: var(--
 
 .topbar .icon-btn[data-theme-toggle] { color: var(--text-2); }
 
-/* Topbar icon buttons are standalone controls: give them the same bordered
-   surface container as .secondary instead of floating bare (overrides .ghost). */
-.topbar .icon-btn {
-  background: var(--surface);
-  border-color: var(--border-strong);
-}
+.topbar .icon-btn { background: transparent; border: 0; }
 
 .topbar .icon-btn:hover { background: var(--surface-hover); }
 
@@ -446,7 +441,7 @@ button.account-logout:hover { background: var(--sidebar-bg-hover); color: var(--
   width: 100%;
   max-width: none;
   border-radius: var(--r-pill);
-  background: var(--surface);
+  background: var(--field-bg);
 }
 
 .q-count {
@@ -532,8 +527,8 @@ button.account-logout:hover { background: var(--sidebar-bg-hover); color: var(--
   width: min(400px, 100%);
   padding: 32px;
   background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: var(--r-lg);
-  box-shadow: var(--shadow-2);
 }
 
 .auth-card .brand { padding: 0; }

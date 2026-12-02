@@ -243,10 +243,10 @@
       ".agent-avatar-tile img.agent-avatar-img{width:100%;height:100%;object-fit:cover;display:block;border-radius:0}",
       ".agent-avatar-tile svg{width:20px;height:20px}",
       ".manage-avatar-btn{position:relative;overflow:hidden;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:var(--r-md);background:var(--bg-sunken);color:var(--text-2);cursor:pointer}",
-      ".manage-avatar-btn:hover{box-shadow:0 0 0 2px var(--accent)}",
+      ".manage-avatar-btn:hover{box-shadow:0 0 0 2px var(--text)}",
       ".manage-avatar-btn .icon{width:24px;height:24px}",
       ".manage-avatar-btn img.agent-avatar-img{width:44px;height:44px;border-radius:inherit;object-fit:cover;display:block}",
-      ".manage-avatar-edit{position:absolute;inset:0;display:grid;place-items:center;background:rgba(28,25,23,.38);color:#fff;opacity:0;pointer-events:none;transition:opacity var(--dur-base) var(--ease)}",
+      ".manage-avatar-edit{position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb, var(--text) 45%, transparent);color:var(--bg);opacity:0;pointer-events:none;transition:opacity var(--dur-base) var(--ease)}",
       ".manage-avatar-btn:hover .manage-avatar-edit,.manage-avatar-btn:focus-visible .manage-avatar-edit{opacity:1}",
       ".manage-avatar-edit .icon{width:18px;height:18px}",
       ".avatar-search-label{display:block}",
@@ -254,8 +254,8 @@
       ".avatar-cat{margin:16px 0 8px;font-size:var(--fs-sm);font-weight:600;color:var(--text-2)}",
       ".avatar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px}",
       ".avatar-cell{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 2px 8px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);color:var(--text-2);cursor:pointer;font-size:var(--fs-xs);line-height:1.2}",
-      ".avatar-cell:hover{border-color:var(--accent);color:var(--text)}",
-      ".avatar-cell.is-current{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);color:var(--accent-text)}",
+      ".avatar-cell:hover{border-color:var(--border-strong);color:var(--text)}",
+      ".avatar-cell.is-current{border-color:var(--text);box-shadow:0 0 0 1px var(--text);color:var(--text)}",
       ".avatar-cell .icon{width:28px;height:28px}",
       ".avatar-preview{display:grid;place-items:center;padding:14px 0 6px}",
       ".avatar-preview img{width:96px;height:96px;border-radius:var(--r-lg);object-fit:cover;border:1px solid var(--border)}",
@@ -787,7 +787,7 @@
       '<div class="perm-mrow perm-mhead"><span class="perm-mname">功能</span><span class="perm-mcol">读取</span><span class="perm-mcol">写入</span></div>' +
       advanced +
       "</div></div>" +
-      '<div class="perm-foot"><button type="button" class="secondary perm-clear" data-perm-clear>全部关闭</button><button type="button" class="perm-save" data-perm-save disabled>保存权限</button></div>' +
+      '<div class="perm-foot"><button type="button" class="secondary perm-clear" data-perm-clear>全部关闭</button><button type="button" class="secondary perm-save" data-perm-save disabled>保存权限</button></div>' +
       "</div>"
     );
   }

@@ -64,14 +64,15 @@ p { margin: 0 0 12px; }
 
 button, input, textarea, select { font: inherit; color: inherit; }
 
-button, .button, a.button {
+button, .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   min-height: 38px;
+  font-weight: 500;
   padding: 0 14px;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: var(--r-md);
   background: var(--accent-button);
   color: var(--on-accent);
@@ -82,13 +83,13 @@ button, .button, a.button {
     border-color var(--dur-fast) var(--ease);
 }
 
-button:hover, .button:hover, a.button:hover { background: var(--accent-button-hover); }
+:where(button:not([class]), button[class=""], :is(button.add-button, .button):not(.secondary, .ghost, .danger)):hover { background: var(--accent-button-hover); }
 /* press feedback lives in pages.css (interaction polish); no transform here */
 
 button.secondary, a.button.secondary, .secondary {
-  background: var(--surface);
+  background: var(--field-bg);
   color: var(--text);
-  border-color: var(--border-strong);
+  border: 1px solid var(--border-strong);
 }
 
 button.secondary:hover, a.button.secondary:hover, .secondary:hover {
@@ -103,26 +104,28 @@ button.ghost, a.ghost, .ghost {
 
 button.ghost:hover, a.ghost:hover, .ghost:hover { background: var(--surface-hover); }
 
-button.danger, .danger {
-  background: var(--danger);
-  color: var(--on-danger);
-  border-color: transparent;
+:is(button, .button).danger {
+  background: transparent;
+  color: var(--danger-text);
+  border: 1px solid color-mix(in srgb, var(--danger) 45%, transparent);
 }
 
-button.danger:hover { background: var(--danger-text); }
+:is(button, .button).danger:where(:hover, :active) { background: var(--danger-soft); }
 
 button:disabled, .button:disabled {
-  opacity: 0.5;
+  opacity: .5;
   cursor: not-allowed;
   transform: none;
 }
 
-a { color: var(--accent-text); }
+:where(a) { color: var(--text); text-decoration: underline; }
+a:where(:hover) { color: var(--accent-text); }
+a.button { text-decoration: none; }
 
 :focus { outline: none; }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
   box-shadow: 0 0 0 3px var(--focus-ring);
 }

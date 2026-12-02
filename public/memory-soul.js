@@ -904,7 +904,7 @@
     }
     var buttons = "";
     if (versionStatusOf(v) === "pending") {
-      buttons += '<button type="button" data-ver-act="approve" data-version="' + version + '">批准</button>';
+      buttons += '<button type="button" class="secondary" data-ver-act="approve" data-version="' + version + '">批准</button>';
       buttons += '<button type="button" class="secondary" data-ver-act="reject" data-version="' + version + '">拒绝</button>';
     }
     if (ctx.renaming !== v.version) {

@@ -603,10 +603,8 @@
     return (
       '<article class="session-row' +
       (current ? " is-current" : "") +
-      '"><div class="session-main"><div class="session-title"><h3>' +
-      (current ? "当前会话" : "登录会话") +
-      "</h3>" +
-      (current ? C.badge("当前", "accent") : "") +
+      '"><div class="session-main"><div class="session-title"><h3>登录会话</h3>' +
+      (current ? C.badge("当前会话", "accent") : "") +
       '</div><p class="subtle">' +
       C.escapeHtml(sessionMeta(session)) +
       "</p></div>" +

@@ -4,12 +4,15 @@ input, textarea, select {
   width: 100%;
   min-height: 38px;
   padding: 8px 12px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--r-sm);
-  background: var(--surface);
+  border: 1px solid var(--field-border);
+  border-radius: var(--r-md);
+  background: var(--field-bg);
   color: var(--text);
   touch-action: manipulation;
 }
+
+input::placeholder, textarea::placeholder { color: var(--text-3); opacity: 1; }
+input[type="checkbox"] { accent-color: var(--text); }
 
 textarea { min-height: 88px; resize: vertical; }
 
@@ -17,7 +20,7 @@ textarea { min-height: 88px; resize: vertical; }
 input[type="radio"], input[type="checkbox"] { width: auto; min-height: 0; padding: 0; }
 
 input:focus, textarea:focus, select:focus {
-  border-color: var(--accent);
+  border-color: var(--focus);
   box-shadow: 0 0 0 3px var(--focus-ring);
   outline: none;
 }
@@ -31,11 +34,14 @@ input:focus, textarea:focus, select:focus {
   right: 4px;
   bottom: 4px;
   width: 36px;
+  min-width: 36px;
+  height: 32px;
   min-height: 32px;
   padding: 0;
   background: transparent;
-  border-color: transparent;
+  border: 0;
 }
+.password-field .icon-btn:hover { background: transparent; color: var(--text); }
 
 .icon-btn {
   width: 38px;
@@ -70,17 +76,17 @@ input:focus, textarea:focus, select:focus {
   border: 0;
 }
 
-/* Keep the generic accent hover out: a pressed segment reads as the surface. */
 .segment:hover { background: var(--surface-hover); color: var(--text); }
-.segment[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow-1); }
+.segment[aria-pressed="true"] { background: var(--bg); color: var(--text); font-weight: 600; box-shadow: var(--shadow-1); }
 
 .card, .panel {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
-  box-shadow: var(--shadow-1);
   padding: 20px;
 }
+
+.panel { background: var(--bg); padding: 24px; }
 
 .callout {
   display: flex;
@@ -99,6 +105,7 @@ input:focus, textarea:focus, select:focus {
 .callout.warn { background: var(--warning-soft); color: var(--warning-text); }
 .callout.danger, .error { color: var(--danger-text); }
 .callout.danger { background: var(--danger-soft); }
+.callout.info { background: var(--info-soft); color: var(--info-text); }
 .callout.ok { background: var(--success-soft); color: var(--success-text); }
 
 .badge .flag-big { font-size: 18px; line-height: 1; vertical-align: -3px; margin-right: 5px; }
@@ -110,25 +117,28 @@ input:focus, textarea:focus, select:focus {
   border-radius: var(--r-pill);
   background: var(--bg-sunken);
   color: var(--text-2);
-  font-size: var(--fs-xs);
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.2;
 }
 
 .badge.is-accent, .tag.is-accent {
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  background: var(--bg-sunken);
+  color: var(--text);
 }
 
-.badge.is-warn {
+:is(.badge, .tag, .status-pill).is-warn {
   background: var(--warning-soft);
   color: var(--warning-text);
 }
 
-.badge.is-danger {
+:is(.badge, .tag, .status-pill).is-danger {
   background: var(--danger-soft);
   color: var(--danger-text);
 }
+
+:is(.badge, .tag, .status-pill).is-info { background: var(--info-soft); color: var(--info-text); }
+:is(.badge, .tag, .status-pill).is-ok { background: var(--success-soft); color: var(--success-text); }
 
 .status-indicator {
   display: inline-flex;
@@ -183,8 +193,9 @@ input:focus, textarea:focus, select:focus {
 
 .panel .empty-state { padding: 12px 0 0; }
 
-.empty-title { font-size: var(--fs-lg); margin: 0; }
-.empty-state p { margin: 0; color: var(--text-2); max-width: 36rem; }
+.empty-title { font-size: 20px; margin: 0; }
+.empty-state p { margin: 0; max-width: 36rem; }
+.empty-state p:not(.empty-title) { color: var(--text-2); }
 
 @keyframes breathe { 50% { opacity: 0.35; } }
 
@@ -193,11 +204,7 @@ input:focus, textarea:focus, select:focus {
    in the page body. */
 .add-button {
   width: 100%;
-  min-height: 52px;
-  padding: 12px 20px;
   font-size: var(--fs-md);
-  font-weight: 600;
-  border-radius: var(--r-lg);
 }
 
 /* Form dialog on the native <dialog> element, project styling only. */
@@ -230,7 +237,8 @@ dialog.modal.size-sm { width: min(50vw, 640px); }
 dialog.modal::backdrop { background: var(--overlay); }
 
 .modal-card {
-  background: var(--surface);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-3);
   padding: 24px;
@@ -259,6 +267,7 @@ dialog.modal::backdrop { background: var(--overlay); }
   dialog.modal.size-sm {
     width: calc(100vw - 24px);
   }
+  .modal-card { padding: 16px; }
 }
 
 /* Top action row: primary add button grows, add-group sits beside it. */
@@ -295,9 +304,10 @@ dialog.action-menu {
 dialog.action-menu::backdrop { background: var(--overlay); }
 
 .action-menu-card {
-  background: var(--surface);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
   border-radius: var(--r-lg);
-  box-shadow: var(--shadow-3);
+  box-shadow: var(--shadow-2);
   padding: 10px;
   max-height: min(80dvh, 560px);
   overflow-y: auto;
@@ -326,7 +336,8 @@ dialog.action-menu::backdrop { background: var(--overlay); }
 
 .action-menu-item:hover { background: var(--surface-hover); }
 
-.action-menu-item.danger { color: var(--danger-text); }
+.action-menu-item.danger { border: 0; color: var(--danger-text); }
+.action-menu-item.danger:hover { background: var(--surface-hover); }
 
 .action-menu-item.cancel {
   justify-content: center;
@@ -372,22 +383,8 @@ dialog.action-menu::backdrop { background: var(--overlay); }
   box-shadow: var(--shadow-1);
   transition: left var(--dur-fast) var(--ease);
 }
-.switch[aria-checked="true"] { background: var(--accent-button); border-color: transparent; }
-.switch[aria-checked="true"] .switch-knob { left: 20px; background: var(--on-accent); }
-
-/* 分段轨道：选项并排放在凹陷轨道上，选中项抬起；标签不换行 */
-.segmented { display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 3px; background: var(--bg-sunken); border-radius: var(--r-md); }
-.segment {
-  flex: 0 0 auto;
-  white-space: nowrap;
-  min-height: 34px;
-  padding: 0 12px;
-  background: transparent;
-  color: var(--text-2);
-  border: 0;
-}
-.segment:hover { background: var(--surface-hover); color: var(--text); }
-.segment[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow-1); }
+.switch[aria-checked="true"] { background: var(--text); border-color: transparent; }
+.switch[aria-checked="true"] .switch-knob { left: 20px; background: var(--bg); }
 
 @media (max-width: 639px) {
   .segment { min-height: 44px; }
@@ -397,9 +394,9 @@ dialog.action-menu::backdrop { background: var(--overlay); }
 .manage-info-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 .manage-info-icon { flex: none; width: 44px; height: 44px; border-radius: var(--r-md); background: var(--bg-sunken); display: grid; place-items: center; color: var(--text-2); }
 .manage-info-icon .icon { width: 24px; height: 24px; }
-.manage-info-name { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.25; word-break: break-all; }
+.manage-info-name { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.25; word-break: break-all; }
 .manage-info-sub { margin: 2px 0 0; color: var(--text-3); font-size: var(--fs-sm); }
-.manage-info-card { border: 1px solid var(--border); border-radius: var(--r-md); padding: 6px 14px; margin-bottom: 16px; }
+.manage-info-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-md); padding: 6px 14px; margin-bottom: 16px; }
 .manage-tabs { margin-bottom: 14px; }
 .manage-danger-zone { margin-top: 18px; border-top: 1px solid var(--border); padding-top: 14px; }
 .manage-danger-zone .danger { width: 100%; }
@@ -418,14 +415,16 @@ dialog.action-menu::backdrop { background: var(--overlay); }
 .perm-item-sub { color: var(--text-3); font-size: var(--fs-sm); }
 .perm-menu-empty { margin: 2px 4px; width: 100%; color: var(--text-3); font-size: var(--fs-sm); }
 .perm-tags { display: flex; flex-wrap: wrap; gap: 8px; min-height: 30px; align-items: center; }
-.perm-tag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 4px 4px 12px; border-radius: 999px; background: var(--bg-sunken); border: 1px solid var(--accent); font-size: var(--fs-sm); font-weight: 500; }
+.perm-tag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 4px 4px 12px; border-radius: 999px; background: var(--bg-sunken); border: 1px solid var(--text); font-size: var(--fs-sm); font-weight: 500; }
 .perm-tag-x { border: 0; background: transparent; width: 22px; height: 22px; min-height: 22px; padding: 0; border-radius: 50%; cursor: pointer; color: var(--text-3); font-size: 14px; line-height: 1; }
 .perm-tag-x:hover { background: var(--surface-hover); color: var(--text); }
 .perm-foot { display: flex; align-items: center; gap: 10px; }
-.perm-foot > button { flex: 1 1 0; min-height: 40px; }
-.perm-save.is-dirty { background: var(--accent-button); color: var(--on-accent); border-color: transparent; }
+.perm-foot > button { flex: 1 1 0; }
+.perm-save.is-dirty { background: var(--accent-button); color: var(--on-accent); border: 0; }
+.perm-save.is-dirty:hover { background: var(--accent-button-hover); }
+.perm-save.is-dirty:active { background: var(--accent-button-active); }
 .perm-save.is-saved { background: var(--success-soft); color: var(--success-text); border-color: transparent; }
-.perm-clear.is-open { background: var(--accent-button); color: var(--on-accent); border-color: transparent; }
+.perm-clear.is-open { background: var(--text); color: var(--bg); border-color: transparent; }
 
 /* Permission matrix: one row per domain with read/write checkboxes and
    an advanced section below. Changes stay local until save commits. */
@@ -439,7 +438,7 @@ dialog.action-menu::backdrop { background: var(--overlay); }
 .perm-mhead .perm-mname { font-weight: 400; }
 .perm-mcol { text-align: center; }
 .perm-check { display: inline-flex; align-items: center; justify-content: center; justify-self: center; width: 40px; height: 40px; margin: 0; cursor: pointer; }
-.perm-check input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.perm-check input { width: 18px; height: 18px; margin: 0; accent-color: var(--text); cursor: pointer; }
 .perm-check input:disabled { cursor: default; opacity: 0.55; }
 
 /* Reference device-card layout (SMSinBox): one column — head row, meta
@@ -473,7 +472,7 @@ article.record {
 .record-name {
   margin: 0;
   font-size: var(--fs-lg);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.25;
   white-space: nowrap;
   overflow: hidden;
@@ -505,7 +504,7 @@ article.record {
 
 .pin-btn:hover { background: var(--surface-hover); color: var(--text-2); }
 
-.pin-btn[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); }
+.pin-btn[aria-pressed="true"] { color: var(--text); background: var(--bg-sunken); }
 
 .pin-btn[aria-pressed="true"] .icon { fill: currentColor; }
 
@@ -533,7 +532,6 @@ article.record {
 .card-actions { display: flex; gap: 8px; }
 
 .card-actions > button { flex: 1 1 0; min-width: 0; min-height: 38px; white-space: nowrap; }
-.card-actions > button.accent { background: var(--accent); border-color: var(--accent); color: #fff; }
 /* Soul 卡片三个等宽按钮：窄屏收一点左右内边距，避免「历史版本 / 确认删除」拆成两行。 */
 @media (max-width: 639px) {
   article.soul-card .card-actions > button { padding-left: 6px; padding-right: 6px; white-space: nowrap; }
@@ -546,7 +544,7 @@ article.soul-version .ver-rename { flex: 1 0 100%; display: grid; gap: 8px; }
 article.soul-version .ver-rename .manage-actions { margin-top: 0; }
 .wp-tabs { display: flex; flex-wrap: wrap; width: fit-content; max-width: 100%; padding: 3px; gap: 3px; margin-bottom: 16px; background: var(--bg-sunken); border-radius: var(--r-md); }
 .wp-tab { flex: 0 0 auto; min-height: 34px; appearance: none; background: transparent; border: 0; border-radius: calc(var(--r-md) - 3px); color: var(--text-2); font: inherit; padding: 6px 14px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.wp-tab[aria-selected="true"] { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: var(--shadow-1); }
+.wp-tab[aria-selected="true"] { background: var(--bg); color: var(--text); font-weight: 600; box-shadow: var(--shadow-1); }
 
 /* The info zone is the management entry: pointer + hover wash on devices
    that can hover, inset focus ring for keyboards. The negative margins
@@ -595,7 +593,6 @@ article.soul-version .ver-rename .manage-actions { margin-top: 0; }
 .manage-actions > button { min-width: 0; white-space: nowrap; }
 .manage-actions:not(.avatar-picker-foot) > button { flex: 1 1 0; padding-left: 6px; padding-right: 6px; }
 
-.manage-actions button { min-height: 36px; }
 
 .manage-subhead {
   margin: 18px 0 4px;
@@ -628,12 +625,8 @@ dialog.side-panel {
 dialog.side-panel .modal-card {
   height: 100%;
   max-height: none;
-  border-radius: 0;
+  border-radius: var(--r-lg) 0 0 var(--r-lg);
   overflow-y: auto;
-}
-
-@media (min-width: 640px) {
-  dialog.side-panel .modal-card { border-radius: var(--r-xl) 0 0 var(--r-xl); }
 }
 
 @media (max-width: 639px) {
@@ -716,7 +709,8 @@ dialog.side-panel[open] { animation: side-panel-in 0.22s ease; }
 }
 
 /* Two-step delete (common.js confirm-arm): armed button state. */
-button.is-armed, .is-armed {
+:is(button, .button).is-armed,
+.unsaved-actions button.danger {
   background: var(--danger);
   color: var(--on-danger);
   border-color: transparent;
@@ -738,10 +732,10 @@ button.is-armed, .is-armed {
   padding: 6px;
   display: grid;
   gap: 2px;
-  background: var(--surface);
+  background: var(--surface-raised);
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
-  box-shadow: 0 12px 32px rgb(0 0 0 / 0.16);
+  box-shadow: var(--shadow-2);
 }
 
 .pop-menu-item {
@@ -766,7 +760,7 @@ button.is-armed, .is-armed {
 
 /* base.css paints every .danger solid red; a menu row is text-only until
    it arms, so the background is explicitly cleared here. */
-.pop-menu-item.danger { color: var(--danger-text); background: transparent; }
+.pop-menu-item.danger { border: 0; color: var(--danger-text); background: transparent; }
 
 .pop-menu-item.danger:hover,
 .pop-menu-item.danger:focus-visible { background: var(--surface-hover); }
@@ -780,7 +774,7 @@ button.is-armed, .is-armed {
 
 .manage-info-name { display: flex; align-items: center; gap: 6px; }
 .manage-name-edit { display: inline-grid; place-items: center; width: 26px; height: 26px; flex: none; padding: 0; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--text-3); cursor: pointer; }
-.manage-name-edit:hover { background: var(--surface-hover); color: var(--accent-text); }
+.manage-name-edit:hover { background: var(--surface-hover); color: var(--text); text-decoration: underline; }
 .manage-name-edit .icon { width: 15px; height: 15px; }
 
 .copy-text {
@@ -797,7 +791,7 @@ button.is-armed, .is-armed {
 .card-meta dd .copy-text { display: block; }
 .kv dd .fact-note,
 .card-meta dd .fact-note { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.copy-text:hover { color: var(--accent); }
+.copy-text:hover { color: var(--text); text-decoration: underline; }
 
 .pager { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 14px; }
 .pager-size { display: inline-flex; align-items: center; gap: 6px; color: var(--text-2); font-size: var(--fs-sm); }
@@ -805,10 +799,30 @@ button.is-armed, .is-armed {
 .pager-info { color: var(--text-3); font-size: var(--fs-sm); }
 .pager-btns { display: inline-flex; gap: 8px; margin-left: auto; }
 
-.toasts { position: fixed; right: 16px; bottom: 16px; z-index: 200; display: grid; gap: 8px; width: min(360px, calc(100% - 32px)); }
-.toast { display: flex; align-items: center; padding: 12px 14px; border-radius: 12px; background: #292524; color: #fafaf9; box-shadow: 0 10px 30px rgba(28, 25, 23, 0.28); font-size: var(--fs-sm); cursor: pointer; animation: toast-in 0.18s ease-out; }
+.toasts {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: var(--z-toast);
+  display: grid;
+  gap: 8px;
+  width: min(360px, calc(100% - 32px));
+  pointer-events: none;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--toast-bg);
+  color: var(--toast-ink);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  pointer-events: auto;
+  animation: toast-in 0.18s ease-out;
+}
 .toast > span { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
-.toast.is-danger { background: var(--danger); color: #fff; }
+.toast.is-danger { background: var(--danger); color: var(--on-danger); }
 .toast.is-out { opacity: 0; transform: translateY(4px); transition: opacity 0.25s ease, transform 0.25s ease; }
 @keyframes toast-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
@@ -879,9 +893,9 @@ a.alert-row:hover { background: var(--surface-hover); }
   width: 100%;
   min-height: 38px;
   padding: 8px 12px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--r-sm);
-  background: var(--surface);
+  border: 1px solid var(--field-border);
+  border-radius: var(--r-md);
+  background: var(--field-bg);
   color: var(--text);
   font: inherit;
   text-align: left;
@@ -889,8 +903,11 @@ a.alert-row:hover { background: var(--surface-hover); }
   touch-action: manipulation;
 }
 .cs-btn:hover { border-color: var(--text-3); }
-.cs-btn:focus-visible, .cs-btn[aria-expanded="true"] { border-color: var(--accent); }
-.cs-btn:disabled { opacity: 0.55; cursor: default; }
+.cs-btn:focus-visible, .cs-btn[aria-expanded="true"] {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+.cs-btn:disabled { opacity: .5; cursor: default; }
 .cs-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cs-chevron { flex: none; width: 16px; height: 16px; color: var(--text-3); }
 .cs-wrap .cs-list {
@@ -903,9 +920,9 @@ a.alert-row:hover { background: var(--surface-hover); }
   max-height: 260px;
   overflow-y: auto;
   padding: 6px;
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: 12px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
   box-shadow: var(--shadow-2);
 }
 .cs-opt {
@@ -924,10 +941,10 @@ a.alert-row:hover { background: var(--surface-hover); }
   cursor: pointer;
 }
 .cs-opt:hover { background: var(--bg-sunken); }
-.cs-opt.is-selected { background: var(--accent-soft); font-weight: 600; }
+.cs-opt.is-selected { background: var(--bg-sunken); font-weight: 600; }
 .cs-opt:disabled { opacity: 0.5; cursor: default; }
 .cs-opt-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cs-check { flex: none; width: 16px; height: 16px; color: var(--accent); }
+.cs-check { flex: none; width: 16px; height: 16px; color: var(--text); }
 .cs-empty { padding: 8px 10px; color: var(--text-3); font-size: var(--fs-sm); }
 /* The pager's compact size select keeps its inline, auto-width shape. */
 .pager-size .cs-wrap { display: inline-block; }
@@ -1008,7 +1025,7 @@ article.record .card-actions { margin-top: auto; }
 @media (max-width: 639px) {
   .wp-tabs { width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .wp-tabs::-webkit-scrollbar { display: none; }
-  .wp-tab { flex: 0 0 auto; white-space: nowrap; }
+  .wp-tab { flex: 1 0 auto; white-space: nowrap; }
 }
 
 /* Agent 卡片的「管理Agent」按钮：手机端隐藏（点卡片信息区即打开管理弹窗，功能相同），电脑端保留 */
@@ -1028,9 +1045,9 @@ article.record .card-actions { margin-top: auto; }
 
 /* 未保存提示弹窗：按钮一列排，按重要级配色（保存=主题填充、继续编辑=描边、不保存=危险填充） */
 .unsaved-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
-.unsaved-actions button { width: 100%; min-height: 40px; }
+.unsaved-actions button { width: 100%; }
 /* 强弹窗：深色遮罩，只能点按钮关闭 */
-.unsaved-dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
+.unsaved-dialog::backdrop { background: color-mix(in srgb, var(--text) 62%, transparent); }
 
 /* 管理弹窗底部按钮行：手机收紧间距与字号，缓解拥挤（保持一行） */
 @media (max-width: 639px) {
@@ -1042,7 +1059,7 @@ article.record .card-actions { margin-top: auto; }
    分组管理 button. Rows: drag handle | name (rename) + count | ↑ ↓ |
    round delete; footer creates a group. The list keeps the project's
    thin scrollbar (it is not a modal card). */
-.group-manager-pop { position: fixed; z-index: 70; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow-2); padding: 10px; }
+.group-manager-pop { position: fixed; z-index: 70; background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow-2); padding: 10px; }
 .gm-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
 .gm-title { font-weight: 700; font-size: var(--fs-md); }
 .gm-close { width: 28px; height: 28px; min-height: 0; padding: 0; display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; color: var(--text-3); cursor: pointer; }
@@ -1063,7 +1080,7 @@ article.record .card-actions { margin-top: auto; }
 .gm-count { color: var(--text-3); font-size: var(--fs-sm); flex: 0 0 auto; }
 .gm-move { width: 28px; height: 28px; min-height: 0; padding: 0; display: inline-flex; align-items: center; justify-content: center; background: none; border: 1px solid var(--border); border-radius: var(--r-md); color: var(--text-2); cursor: pointer; flex: 0 0 auto; }
 .gm-move .icon { width: 15px; height: 15px; }
-.gm-move:disabled { opacity: 0.35; cursor: default; }
+.gm-move:disabled { opacity: .5; cursor: default; }
 .gm-del { width: 28px; height: 28px; min-height: 0; padding: 0; display: inline-flex; align-items: center; justify-content: center; background: none; border: 1px solid var(--border); border-radius: 50%; color: var(--danger); cursor: pointer; flex: 0 0 auto; }
 .gm-del .icon { width: 14px; height: 14px; }
 .gm-del:hover { border-color: var(--danger); }
