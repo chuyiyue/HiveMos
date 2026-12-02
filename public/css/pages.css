@@ -997,3 +997,54 @@ article.node-card .card-meta {
 .misub-never .manage-actions { justify-content: center; }
 .misub-sub-card .card-meta dd { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
 .misub-sub-card .card-meta dd .copy-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* MCP project list and its management dialog. */
+[data-project-list] > .panel,
+.mcp-project-dialog .modal-card {
+  background: var(--bg);
+}
+
+[data-project-list] > .panel { box-shadow: none; }
+
+input.mcp-project-search {
+  width: 100%;
+  max-width: 22rem;
+}
+
+article.mcp-project-card {
+  cursor: pointer;
+  border-radius: var(--r-lg);
+}
+
+.mcp-project-card .record-info { flex: 1; }
+.mcp-project-card .record-head { align-items: baseline; }
+.mcp-project-card .record-name {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.mcp-project-card .record-corner { margin-left: 0; }
+
+article.mcp-project-card .card-actions {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.mcp-project-card .card-actions > button {
+  flex: 0 0 auto;
+  width: auto;
+  min-height: 44px;
+}
+
+.mcp-project-dialog .tag-human {
+  background: var(--bg-sunken);
+  color: var(--text-2);
+}
+
+.mcp-project-dialog [data-mpanel][hidden] { display: none; }
+
+.mcp-project-dialog :is(.manage-info-name, h3) {
+  font-family: var(--font-serif);
+  font-weight: 400;
+}

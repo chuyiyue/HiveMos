@@ -8,6 +8,8 @@
     loading: true,
     loadError: "",
     servers: [],
+    query: "",
+    refreshing: new Set(),
     groups: [],
     audit: [],
     selectedId: "",
@@ -177,31 +179,27 @@
 
   function card(server) {
     var meta = snapshotMeta(server);
-    var time = C.formatMinute(server.snapshot_at);
     var id = C.escapeHtml(server.id);
+    var refreshing = state.refreshing.has(server.id);
     return C.record({
       id: server.id,
-      className: server.id === state.selectedId ? "is-selected" : "",
+      className: "mcp-project-card",
       icon: "plug",
       title: server.title,
-      pill: server.transport || "",
-      status: server.status === "active" ? "enabled" : "disabled",
-      extra: "<p class=\"mono\">" + C.escapeHtml(server.name) + "</p>" + tagsHtml(server.tags),
-      facts: [
-        ["分类", C.escapeHtml(server.category || "未分类")],
-        ["快照", pill(meta[0], meta[1]) + (time ? " <span class=\"subtle\">" + C.escapeHtml(time) + "</span>" : "")],
-        ["版本", "<span class=\"mono\">v" + C.escapeHtml(String(server.version)) + "</span>"],
-      ],
+      corner: '<span class="mono subtle">v' + C.escapeHtml(String(server.version)) + "</span>",
+      extra: '<div>' + pill(meta[0], meta[1]) + "</div>",
       actions:
-        "<button type=\"button\" class=\"secondary\" data-action=\"refresh\" data-id=\"" + id + "\">刷新快照</button>" +
-        "<button type=\"button\" class=\"secondary\" data-copy=\"" + C.escapeHtml(server.endpoint_url || "") + "\" data-label=\"复制地址\">复制地址</button>",
+        '<button type="button" class="secondary" data-action="refresh" data-id="' + id + '"' +
+        (refreshing ? ' disabled aria-busy="true">刷新中…' : '>刷新快照') + "</button>" +
+        '<button type="button" class="secondary" data-copy="' + C.escapeHtml(server.endpoint_url || "") +
+        '" data-label="复制地址"' + (server.endpoint_url ? "" : " disabled") + '>复制地址</button>',
       manage: "mcp:" + server.id,
     });
   }
 
   // ---- 管理弹窗（点卡片信息区打开） ----
 
-  function openManage(key) {
+  function openManage(key, entry) {
     if (!key) return;
     var sep = key.indexOf(":");
     var kind = key.slice(0, sep);
@@ -210,98 +208,17 @@
       var server = state.servers.find(function (item) {
         return item.id === id;
       });
-      if (server) openServerManage(server);
+      if (server) openServerManage(server, entry);
     } else if (kind === "skills" || kind === "api") {
       var item = findLocalItem(kind, id);
       if (item) openLocalManage(kind, item);
     }
   }
 
-  function openServerManage(server) {
+  function openServerManage(server, entry) {
     var id = C.escapeHtml(server.id);
     var meta = snapshotMeta(server);
     var aiMap = { pending: "打标中", done: "已打标", failed: "打标失败", skipped: "未打标" };
-    var tools = server.snapshot && server.snapshot.tools ? server.snapshot.tools : [];
-    var toolList = tools.length
-      ? '<ul class="tool-list">' +
-        tools
-          .map(function (tool) {
-            return "<li><p class=\"mono tool-name\">" + C.escapeHtml(tool.name) + "</p></li>";
-          })
-          .join("") +
-        "</ul>"
-      : C.emptyState("还没有工具快照", "http 与 sse 可以用卡片上的刷新快照探活，stdio 请用手填快照");
-    var ctrl = C.openManageDialog({
-      size: "lg",
-      hideHead: true,
-      title: server.title,
-      bodyHtml:
-        C.manageInfoHead({
-          icon: "plug",
-          title: server.title,
-          sub: (server.status === "active" ? "已启用" : "已停用") + " · " + (server.transport || "") + " · MCP",
-        }) +
-        "<div class=\"manage-info-card\"><dl class=\"kv\">" +
-        kv(
-          "端点",
-          "<span class=\"mono\">" +
-            C.escapeHtml(server.endpoint_url || "") +
-            "</span> <button type=\"button\" class=\"copy-btn\" data-copy=\"" +
-            C.escapeHtml(server.endpoint_url || "") +
-            "\" data-label=\"复制\">复制</button>"
-        ) +
-        kv("状态", pill(server.status === "active" ? "ok" : "idle", server.status === "active" ? "已启用" : "已停用")) +
-        "</dl></div>" +
-        "<div class=\"page-tabs manage-tabs\" role=\"tablist\" aria-label=\"MCP 管理\">" +
-        "<button type=\"button\" class=\"page-tab\" role=\"tab\" data-mtab=\"overview\" aria-selected=\"true\">概览</button>" +
-        "<button type=\"button\" class=\"page-tab\" role=\"tab\" data-mtab=\"snapshot\" aria-selected=\"false\">快照</button>" +
-        "<button type=\"button\" class=\"page-tab\" role=\"tab\" data-mtab=\"settings\" aria-selected=\"false\">设置</button>" +
-        "</div>" +
-        "<div data-mpanel=\"overview\">" +
-        "<dl class=\"kv\">" +
-        kv("传输", C.escapeHtml(server.transport)) +
-        kv("鉴权", C.escapeHtml(server.auth_type)) +
-        kv("分类", C.escapeHtml(server.category || "未分类")) +
-        kv("快照", meta[1] + " · " + (C.formatMinute(server.snapshot_at) || "尚无")) +
-        kv("AI 打标", aiMap[server.ai_status] || "未打标") +
-        "</dl>" +
-        "<div class=\"manage-actions\">" +
-        "<button type=\"button\" class=\"secondary\" data-copy=\"" +
-        C.escapeHtml(server.endpoint_url || "") +
-        "\" data-label=\"复制地址\">复制地址</button>" +
-        "</div>" +
-        "</div>" +
-        "<div data-mpanel=\"snapshot\" hidden>" +
-        "<dl class=\"kv\">" +
-        kv("快照状态", meta[1]) +
-        kv("快照时间", C.formatMinute(server.snapshot_at) || "尚无") +
-        kv("工具数量", String(tools.length) + " 个") +
-        "</dl>" +
-        toolList +
-        "<div class=\"manage-actions\">" +
-        "<button type=\"button\" class=\"secondary\" data-action=\"snapshot\" data-id=\"" + id + "\">手填快照</button>" +
-        "<button type=\"button\" class=\"secondary\" data-action=\"open\" data-id=\"" + id + "\">查看详情</button>" +
-        "</div>" +
-        "</div>" +
-        "<div data-mpanel=\"settings\" hidden>" +
-        "<div class=\"manage-actions\">" +
-        "<button type=\"button\" class=\"secondary\" data-action=\"edit\" data-id=\"" + id + "\">编辑条目</button>" +
-        "<button type=\"button\" class=\"danger\" data-confirm-delete data-action=\"delete\" data-id=\"" + id + "\">删除条目</button>" +
-        "</div>" +
-        "</div>",
-    });
-    wireDialog(ctrl);
-    C.wireManageTabs(ctrl);
-  }
-
-  function detailHtml(server) {
-    if (!server) {
-      return C.section("详情", "", C.emptyState("还没有选中条目", ""));
-    }
-    var meta = snapshotMeta(server);
-    var time = C.formatMinute(server.snapshot_at) || "尚无";
-    var aiMap = { pending: ["warn", "打标中"], done: ["ok", "已打标"], failed: ["danger", "打标失败"], skipped: ["idle", "未打标"] };
-    var ai = aiMap[server.ai_status] || aiMap.skipped;
     var tools = server.snapshot && server.snapshot.tools ? server.snapshot.tools : [];
     var toolList = tools.length
       ? '<ul class="tool-list">' +
@@ -318,7 +235,7 @@
           .join("") +
         "</ul>" +
         copyBlock(JSON.stringify(server.snapshot, null, 2), "复制快照")
-      : C.emptyState("还没有工具快照", "http 与 sse 可以刷新探活，stdio 请用手填快照");
+      : C.emptyState("还没有工具快照", "http 与 sse 可以用卡片上的刷新快照探活，stdio 请用手填快照");
     var audits = state.audit.filter(function (item) {
       return item.server_id === server.id;
     });
@@ -333,46 +250,88 @@
           .join("") +
         "</ul>"
       : C.emptyState("还没有获取记录", "");
-    return (
-      '<section class="panel" id="mcp-detail"><div class="section-head"><h2>' +
-      C.escapeHtml(server.title) +
-      '</h2><p class="subtle mono">' +
-      C.escapeHtml(server.name) +
-      "</p></div>" +
-      '<dl class="kv">' +
-      kv("状态", pill(server.status === "active" ? "ok" : "idle", server.status === "active" ? "已启用" : "已停用")) +
-      kv("传输", C.escapeHtml(server.transport)) +
-      kv("鉴权", C.escapeHtml(server.auth_type)) +
-      kv("分类", C.escapeHtml(server.category || "未分类")) +
-      kv("版本", '<span class="mono">v' + C.escapeHtml(String(server.version)) + "</span>") +
-      kv("存活", '<span class="mono">' + C.escapeHtml(String(server.ttl_seconds)) + "</span> 秒") +
-      kv("快照", pill(meta[0], meta[1]) + " " + C.escapeHtml(time)) +
-      kv("打标", pill(ai[0], ai[1])) +
-      "</dl>" +
-      "<h3>端点</h3>" +
-      copyBlock(server.endpoint_url, "复制端点") +
-      "<h3>配置</h3>" +
-      copyBlock(server.config_json, "复制配置") +
-      "<h3>启动配置</h3>" +
-      copyBlock(server.launch_config_json, "复制启动配置") +
-      "<h3>标签</h3>" +
-      tagsHtml(server.tags) +
-      "<h3>简介</h3>" +
-      (server.summary
-        ? "<p>" + C.escapeHtml(server.summary) + ' <span class="subtle">' + (server.summary_source === "human" ? "人工" : "AI") + "</span></p>"
-        : '<p class="subtle">还没有简介</p>') +
-      "<h3>工具快照</h3>" +
-      toolList +
-      "<h3>最近获取</h3>" +
-      auditHtml +
-      '<div class="row-actions"><button type="button" data-action="refresh" data-id="' +
-      C.escapeHtml(server.id) +
-      '">刷新快照</button><button type="button" class="secondary" data-action="snapshot" data-id="' +
-      C.escapeHtml(server.id) +
-      '">手填快照</button><button type="button" class="danger" data-confirm-delete data-action="delete" data-id="' +
-      C.escapeHtml(server.id) +
-      '">删除</button></div></section>'
-    );
+    var scrollX = window.scrollX;
+    var scrollY = window.scrollY;
+    var ctrl = C.openManageDialog({
+      size: "lg",
+      hideHead: true,
+      title: server.title,
+      onClose: function () {
+        if (document.querySelector("dialog[open]")) {
+          document.body.classList.add("modal-open");
+          return;
+        }
+        var currentEntry = serverEntry(server.id) || entry;
+        if (currentEntry) currentEntry.focus({ preventScroll: true });
+        window.scrollTo(scrollX, scrollY);
+      },
+      bodyHtml:
+        C.manageInfoHead({
+          icon: "plug",
+          title: server.title,
+          sub: server.name,
+        }) +
+        '<div class="manage-info-card"><dl class="kv">' +
+        kv("端点",
+          '<span class="mono">' + C.escapeHtml(server.endpoint_url || "未填写") + "</span>" +
+          (server.endpoint_url ? ' <button type="button" class="copy-btn" data-copy="' +
+            C.escapeHtml(server.endpoint_url) + '" data-label="复制">复制</button>' : "")
+        ) +
+        kv("状态", pill(server.status === "active" ? "ok" : "idle", server.status === "active" ? "已启用" : "已停用")) +
+        "</dl></div>" +
+        '<div class="page-tabs manage-tabs" role="tablist" aria-label="MCP 管理">' +
+        '<button type="button" class="page-tab" role="tab" data-mtab="overview" aria-selected="true">概览</button>' +
+        '<button type="button" class="page-tab" role="tab" data-mtab="snapshot" aria-selected="false">快照</button>' +
+        '<button type="button" class="page-tab" role="tab" data-mtab="settings" aria-selected="false">设置</button>' +
+        "</div>" +
+        '<div class="stack-tight" data-mpanel="overview">' +
+        '<dl class="kv">' +
+        kv("传输", C.escapeHtml(server.transport)) +
+        kv("鉴权", C.escapeHtml(server.auth_type)) +
+        kv("分类", C.escapeHtml(server.category || "未分类")) +
+        kv("版本", '<span class="mono">v' + C.escapeHtml(String(server.version)) + "</span>") +
+        kv("存活", C.escapeHtml(String(server.ttl_seconds)) + " 秒") +
+        kv("AI 打标", aiMap[server.ai_status] || "未打标") +
+        kv("快照状态", pill(meta[0], meta[1])) +
+        snapshotTimeHtml(server) +
+        (server.snapshot_error ? kv("探活失败原因", C.escapeHtml(server.snapshot_error)) : "") +
+        "</dl>" +
+        "<h3>标签</h3>" + tagsHtml(server.tags) +
+        "<h3>简介</h3>" +
+        (server.summary
+          ? "<p>" + C.escapeHtml(server.summary) + ' <span class="subtle">' + (server.summary_source === "human" ? "人工" : "AI") + "</span></p>"
+          : '<p class="subtle">还没有简介</p>') +
+        "<h3>最近获取</h3>" + auditHtml +
+        "</div>" +
+        '<div class="stack-tight" data-mpanel="snapshot" hidden>' +
+        '<dl class="kv">' + kv("工具数量", String(tools.length) + " 个") + "</dl>" +
+        toolList +
+        '<div class="manage-actions">' +
+        '<button type="button" class="secondary" data-action="snapshot" data-id="' + id + '">手填快照</button>' +
+        "</div></div>" +
+        '<div class="stack-tight" data-mpanel="settings" hidden>' +
+        "<h3>配置</h3>" + copyBlock(server.config_json, "复制配置") +
+        "<h3>启动配置</h3>" + copyBlock(server.launch_config_json, "复制启动配置") +
+        '<div class="manage-actions">' +
+        '<button type="button" class="secondary" data-action="edit" data-id="' + id + '">编辑条目</button>' +
+        '<button type="button" class="danger" data-confirm-delete data-action="delete" data-id="' + id + '">删除条目</button>' +
+        "</div></div>",
+    });
+    ctrl.dialog.classList.add("mcp-project-dialog");
+    wireDialog(ctrl);
+    C.wireManageTabs(ctrl);
+  }
+
+  function snapshotTimeHtml(server) {
+    var label = "快照时间";
+    if (server.snapshot_status === "manual") label = "手填时间";
+    if (server.snapshot_status === "ok" || server.snapshot_status === "failed") label = "最近检测";
+    return kv(label, C.formatMinute(server.snapshot_at) || "尚无");
+  }
+
+  function serverEntry(id) {
+    var card = document.getElementById(id);
+    return card && card.querySelector(".record-info[data-manage]");
   }
 
   // Fields only: the dialog supplies the <form>, title and actions.
@@ -567,7 +526,7 @@
 
   function activateTab(name) {
     activeTab = name;
-    document.querySelectorAll(".page-tab").forEach(function (btn) {
+    document.querySelectorAll(".page-tab[data-tab]").forEach(function (btn) {
       btn.setAttribute("aria-selected", btn.getAttribute("data-tab") === name ? "true" : "false");
     });
     document.querySelectorAll("[data-panel]").forEach(function (panel) {
@@ -579,13 +538,34 @@
     history.replaceState(null, "", "#" + name);
   }
 
+  function projectListHtml() {
+    var query = state.query.trim().toLowerCase();
+    var items = state.servers;
+    var groups = state.groups;
+    if (query && items.length) {
+      items = items.filter(function (server) {
+        return [server.title, server.name].some(function (name) {
+          return (name || "").toLowerCase().includes(query);
+        });
+      });
+      if (!items.length) return C.emptyState("没有符合条件的项目", "请调整搜索条件");
+      groups = groups.filter(function (group) {
+        return items.some(function (server) { return server.group_id === group.id; });
+      });
+    }
+    return groupedHtml("mcp", groups, items, card, "点上方「添加条目」登记第一条");
+  }
+
   function render() {
     var body = noticeHtml();
     if (state.loading) body += C.section("服务", "", C.emptyState("正在读取", ""));
     else if (state.loadError) body += C.section("服务", "", '<p class="callout danger" role="alert">' + C.escapeHtml(state.loadError) + "</p>");
     else {
-      body += groupedHtml("mcp", state.groups, state.servers, card, "点上方「添加条目」登记第一条");
-      body += detailHtml(selected());
+      if (state.servers.length) {
+        body += '<input type="search" class="mcp-project-search" data-project-search aria-label="搜索项目" placeholder="搜索项目" value="' +
+          C.escapeHtml(state.query) + '">';
+      }
+      body += '<div class="stack" data-project-list>' + projectListHtml() + "</div>";
     }
     var head =
       '<div class="page-head"><div class="page-tabs" role="tablist">' +
@@ -649,6 +629,11 @@
   function onInput(event) {
     var target = event.target;
     if (!(target instanceof HTMLElement)) return;
+    if (target.hasAttribute("data-project-search")) {
+      state.query = target.value;
+      document.querySelector("[data-project-list]").innerHTML = projectListHtml();
+      return;
+    }
     var key = target.getAttribute("data-field");
     if (!key) return;
     if (key === "snapshotText") state.snapshotText = target.value;
@@ -658,7 +643,7 @@
   function onClick(event) {
     var target = event.target;
     if (!(target instanceof Element)) return;
-    var tab = target.closest(".page-tab");
+    var tab = target.closest(".page-tab[data-tab]");
     if (tab) {
       activateTab(tab.getAttribute("data-tab"));
       return;
@@ -677,18 +662,19 @@
       return;
     }
     var zone = target.closest("[data-manage]");
+    var projectCard = target.closest(".mcp-project-card");
+    if (!zone && projectCard) zone = serverEntry(projectCard.id);
     if (zone && !target.closest("button, a, input, select, textarea")) {
-      openManage(zone.getAttribute("data-manage"));
+      openManage(zone.getAttribute("data-manage"), zone);
       return;
     }
     var button = target.closest("[data-action]");
     if (!button || state.busy) return;
     var action = button.getAttribute("data-action");
     var id = button.getAttribute("data-id") || state.selectedId;
-    if (action === "open") { openServer(id, true); C.closeCurrentOverlay(); }
-    else if (action === "add") openCreateDialog();
-    else if (action === "edit") { openEditDialog(id); C.closeCurrentOverlay(); }
-    else if (action === "snapshot") { openSnapshotDialog(id); C.closeCurrentOverlay(); }
+    if (action === "add") openCreateDialog();
+    else if (action === "edit") openEditDialog(id);
+    else if (action === "snapshot") openSnapshotDialog(id);
     else if (action === "refresh") refresh(id);
     else if (action === "delete") removeServer(id, button);
     else if (action === "add-group") openBackendGroupManager(button);
@@ -744,7 +730,7 @@
     state.mode = "edit";
     state.draft = draftFrom(server);
     state.snapshotText = server.snapshot ? JSON.stringify(server.snapshot, null, 2) : "";
-    render();
+    C.closeCurrentOverlay();
     openServerDialog();
   }
 
@@ -753,7 +739,9 @@
       return item.id === id;
     });
     if (!server || state.busy) return;
-    if (state.selectedId !== id) openServer(id, false);
+    state.selectedId = id;
+    state.snapshotText = server.snapshot ? JSON.stringify(server.snapshot, null, 2) : "";
+    C.closeCurrentOverlay();
     var ctrl = C.openFormDialog({
       title: "手填快照",
       bodyHtml:
@@ -770,23 +758,7 @@
     wireDialog(ctrl);
   }
 
-  function openServer(id, scroll) {
-    var server = state.servers.find(function (item) {
-      return item.id === id;
-    });
-    if (!server) return;
-    state.selectedId = id;
-    state.mode = "edit";
-    state.draft = draftFrom(server);
-    state.snapshotText = server.snapshot ? JSON.stringify(server.snapshot, null, 2) : "";
-    render();
-    if (history.replaceState) history.replaceState(null, "", "#" + encodeURIComponent(id));
-    if (!scroll) return;
-    var detail = document.getElementById("mcp-detail");
-    if (detail) detail.scrollIntoView({ block: "start" });
-  }
-
-  function replaceServer(server, keepDraft) {
+  function replaceServer(server) {
     var found = false;
     state.servers = state.servers.map(function (item) {
       if (item.id !== server.id) return item;
@@ -796,7 +768,7 @@
     if (!found) state.servers.unshift(server);
     state.selectedId = server.id;
     state.mode = "edit";
-    if (!keepDraft) state.draft = draftFrom(server);
+    state.draft = draftFrom(server);
     if (server.snapshot) state.snapshotText = JSON.stringify(server.snapshot, null, 2);
   }
 
@@ -822,9 +794,9 @@
     return true;
   }
 
-  function showResult(result, okText, keepDraft) {
+  function showResult(result, okText) {
     if (authRedirect(result.status)) return false;
-    if (result.data && result.data.server) replaceServer(result.data.server, keepDraft);
+    if (result.data && result.data.server) replaceServer(result.data.server);
     if (result.data && result.data.probe_error) {
       state.notice = okText + "。" + result.data.probe_error;
       state.noticeKind = "warn";
@@ -919,19 +891,40 @@
   }
 
   function refresh(id) {
-    if (state.busy) return;
-    state.busy = true;
+    if (state.refreshing.has(id)) return;
+    state.refreshing.add(id);
+    var entry = document.getElementById(id);
+    var button = entry.querySelector('[data-action="refresh"]');
+    button.disabled = true;
+    button.setAttribute("aria-busy", "true");
+    button.textContent = "刷新中…";
     api("POST", "/api/mcp-servers/" + encodeURIComponent(id) + "/refresh-snapshot")
       .then(function (result) {
-        state.busy = false;
-        showResult(result, "已刷新工具快照", true);
-        render();
+        if (authRedirect(result.status)) return;
+        var data = result.data;
+        var updated = data.server;
+        // 探活失败时接口也会返回新检测结果，并保留已有工具快照。
+        if (updated && updated.id === id) {
+          state.servers = state.servers.map(function (server) {
+            return server.id === id && updated.version >= server.version ? updated : server;
+          });
+        }
+        C.toast(data.ok ? "已刷新工具快照" : data.error || "刷新失败，请重试", data.ok ? "ok" : "danger");
       })
       .catch(function () {
-        state.busy = false;
-        state.notice = "网络异常，请重试";
-        state.noticeKind = "danger";
-        render();
+        C.toast("网络异常，请重试", "danger");
+      })
+      .finally(function () {
+        state.refreshing.delete(id);
+        var node = document.getElementById(id);
+        var server = state.servers.find(function (item) { return item.id === id; });
+        if (!node || !server) return;
+        var currentButton = node.querySelector('[data-action="refresh"]');
+        currentButton.disabled = false;
+        currentButton.removeAttribute("aria-busy");
+        currentButton.textContent = "刷新快照";
+        var meta = snapshotMeta(server);
+        node.querySelector(".record-info .status-indicator").outerHTML = pill(meta[0], meta[1]);
       });
   }
 
@@ -1389,7 +1382,7 @@
           hash = "";
         }
         render();
-        if (hash) openServer(hash, false);
+        if (activeTab === "mcp" && hash) openManage("mcp:" + hash, serverEntry(hash));
       })
       .catch(function () {
         state.loading = false;
