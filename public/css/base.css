@@ -20,18 +20,47 @@ body {
 
 body.nav-open { overflow: hidden; }
 
-h2, h3, .empty-title {
+h3 {
   font-family: var(--font-sans);
   font-weight: 600;
   line-height: var(--lh-tight);
   letter-spacing: -0.01em;
 }
 
-h1, .brand-name, .topbar-title, .auth-title {
+:where(.topbar-title) {
   font-family: var(--font-serif);
   font-weight: 500;
   line-height: var(--lh-tight);
   letter-spacing: -0.02em;
+}
+
+h1, h2, .empty-title, .modal-title, .brand-name, .auth-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.02em;
+}
+
+h2, .empty-title { letter-spacing: -0.01em; }
+
+html:lang(zh) :is(h1, h2, h3, .empty-title, .modal-title, .brand-name, .auth-title, .topbar-title) {
+  letter-spacing: 0;
+}
+
+body .record-name,
+body .manage-info-name {
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+.prose {
+  font-family: var(--font-serif);
+  font-size: var(--fs-read);
+  line-height: var(--lh-read);
+  max-width: 38em;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 h1 { font-size: var(--fs-xl); margin: 0; }

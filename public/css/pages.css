@@ -27,9 +27,9 @@
 .stat-value {
   margin: 6px 0 4px;
   font-size: var(--fs-2xl);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1;
-  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
 }
 .stat .subtle { margin: 0; }
 
@@ -767,14 +767,14 @@ img, svg, video, canvas { max-width: 100%; }
   padding: 0;
   background: none;
   border: none;
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 24px;
   font-weight: 700;
   letter-spacing: 1px;
   color: var(--text);
   cursor: pointer;
 }
-.totp-next { margin-left: auto; color: var(--text-3); font-size: var(--fs-sm); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.totp-next { margin-left: auto; color: var(--text-3); font-size: var(--fs-sm); font-family: var(--font-mono); }
 .totp-card.is-danger .totp-next { color: var(--text); font-weight: 700; }
 .totp-retry { justify-self: start; }
 .totp-empty-actions { display: flex; gap: 8px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
@@ -786,7 +786,7 @@ img, svg, video, canvas { max-width: 100%; }
   border: 1px solid var(--border);
   line-height: 0;
 }
-.totp-preview { min-height: 1.2em; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.totp-preview { min-height: 1.2em; font-family: var(--font-mono); }
 .totp-more { display: grid; gap: 12px; }
 .totp-switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .secret-field { position: relative; display: block; }
