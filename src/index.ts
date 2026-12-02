@@ -245,7 +245,7 @@ export default {
 };
 
 function isPublicAsset(path: string): boolean {
-  return PUBLIC_ASSETS.has(path) || path.startsWith("/css/");
+  return PUBLIC_ASSETS.has(path) || path.startsWith("/css/") || path.startsWith("/fonts/");
 }
 
 function wantsCrossSiteCheck(path: string): boolean {

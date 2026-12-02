@@ -7,11 +7,38 @@
 /* Flag glyphs come from the bundled Twemoji Country Flags font (Twemoji, CC-BY 4.0):
    Windows ships no flag emoji, so the OS alone would render letter pairs. */
 
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* Claude-inspired warm palette on the SMSinBox token names.
    Light surfaces are warm ivory. Dark surfaces are warm gray, not cool black.
    Terracotta is reserved for primary buttons, the selected nav state, and emphasis.
    The sidebar follows the theme: ivory in light mode, warm gray in dark mode.
-   Semantic success / warning / danger values are copied from SMSinBox.
 
    ==========================================================================
    响应式断点统一口径表 (Responsive Breakpoints Specification)
@@ -34,62 +61,70 @@
 
   /* Surfaces */
   --bg: #FAF9F5;
-  --bg-sunken: #F0EEE6;
-  --surface: #FFFFFF;
-  --surface-hover: #F3F1E8;
-  --overlay: rgba(31, 30, 29, 0.42);
+  --bg-sunken: #E6DFD0;
+  --surface: #EFE9DE;
+  --surface-hover: #E8E1D3;
+  --surface-raised: #FAF9F5;
+  --field-bg: #FAF9F5;
+  --overlay: rgba(20,20,19,.42);
 
   /* Lines */
-  --border: #E6E3D8;
-  --border-strong: #D8D4C4;
+  --border: #DDD5C4;
+  --border-strong: #CFC6B3;
+  --field-border: #857E6D;
 
   /* Ink */
-  --text: #1F1E1D;
-  --text-2: #57554E;
-  --text-3: #86837A;
+  --text: #141413;
+  --text-2: #4D4A42;
+  --text-3: #625E53;
 
   /* Terracotta accent. Names match SMSinBox so shared components keep working. */
-  --accent: #D97757;
-  --accent-hover: #C6613F;
-  --accent-button: #D97757;
-  --accent-button-hover: #C6613F;
+  --accent: #CC785C;
+  --accent-hover: #B5573A;
+  --accent-button: #B5573A;
+  --accent-button-hover: #A04A30;
+  --accent-button-active: #8F4128;
   --on-accent: #FFFFFF;
-  --accent-soft: #F7E8E0;
-  --accent-text: #C6613F;
-  --focus-ring: rgba(217,119,87,.35);
+  --accent-soft: #F1DDD2;
+  --accent-text: #9C4A30;
+  --focus: #A94F34;
+  --focus-ring: rgba(204,120,92,.30);
 
-  /* Semantic colors, same values as SMSinBox light theme. */
-  --success: #16a34a;
-  --success-text: #15803d;
-  --success-soft: #dcfce7;
-  --warning: #d97706;
-  --warning-text: #b45309;
-  --warning-soft: #fef3c7;
-  --danger: #dc2626;
-  --danger-text: #b91c1c;
-  --danger-soft: #fee2e2;
-  --on-danger: #ffffff;
+  /* Semantic colors. */
+  --success: #5E7F3B;
+  --success-text: #3E5F25;
+  --success-soft: #E3E9CF;
+  --warning: #A8731B;
+  --warning-text: #7A5210;
+  --warning-soft: #F2E3BE;
+  --danger: #B3382B;
+  --danger-text: #9A2E22;
+  --danger-soft: #F3D9D2;
+  --info: #4F6D8A;
+  --info-text: #38556E;
+  --info-soft: #DCE5EB;
+  --on-danger: #FFFFFF;
 
-  --danger-bg: #fde8e4;
-  --ok-bg: #e7f5ef;
-  --warn-bg: #fff7e8;
+  --danger-bg: var(--danger-soft);
+  --ok-bg: var(--success-soft);
+  --warn-bg: var(--warning-soft);
 
-  --switch-knob: #ffffff;
-  --toast-bg: #1F1E1D;
+  --switch-knob: #FAF9F5;
+  --toast-bg: #141413;
   --toast-ink: #FAF9F5;
 
-  /* Sidebar follows the page theme. Selected item uses the soft accent. */
+  /* Sidebar follows the page theme. Selected item uses the sunken surface. */
   --sidebar-bg: #FAF9F5;
-  --sidebar-bg-hover: #F0EEE6;
-  --sidebar-active-bg: #F7E8E0;
-  --sidebar-border: #E6E3D8;
-  --sidebar-text: #57554E;
-  --sidebar-text-strong: #1F1E1D;
-  --sidebar-text-muted: #86837A;
-  --sidebar-icon: #86837A;
-  --sidebar-active-ink: #C6613F;
-  --sidebar-mark-bg: #F7E8E0;
-  --sidebar-mark-border: #E4C8B8;
+  --sidebar-bg-hover: #EFE9DE;
+  --sidebar-active-bg: #E6DFD0;
+  --sidebar-border: #DDD5C4;
+  --sidebar-text: #4D4A42;
+  --sidebar-text-strong: #141413;
+  --sidebar-text-muted: #625E53;
+  --sidebar-icon: #625E53;
+  --sidebar-active-ink: #141413;
+  --sidebar-mark-bg: transparent;
+  --sidebar-mark-border: transparent;
 
   --avatar-1: #F7E8E0;
   --avatar-2: #E7E4D8;
@@ -98,23 +133,29 @@
   --avatar-5: #EDE6DC;
   --avatar-6: #E2E0D4;
 
-  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.04);
-  --shadow-2: 0 4px 12px rgba(0, 0, 0, 0.08);
-  --shadow-3: 0 16px 48px rgba(0, 0, 0, 0.18);
+  --shadow-1: 0 1px 1px rgba(20, 20, 19, 0.04);
+  --shadow-2: 0 4px 16px rgba(20, 20, 19, 0.08);
+  --shadow-3: 0 12px 40px rgba(20, 20, 19, 0.14);
 
-  /* Type. Body stays on the SMSinBox sans stack. Brand and page titles use serif. */
-  --font-sans: "Twemoji Country Flags", "Inter", "Inter var", system-ui, -apple-system, "Segoe UI", Roboto,
-    "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
-  --font-serif: "Twemoji Country Flags", Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* Type. Interface text uses sans; brand and page titles use serif. */
+  --font-sans: "Twemoji Country Flags", "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+    "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+  --font-serif: "Twemoji Country Flags", "Newsreader", "Songti SC", "Source Han Serif SC",
+    "Noto Serif CJK SC", "Noto Serif SC", "STSong", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
   --fs-xs: 0.75rem;
   --fs-sm: 0.8125rem;
   --fs-base: 0.9375rem;
   --fs-md: 1.0625rem;
   --fs-lg: 1.25rem;
-  --fs-xl: 1.625rem;
+  --fs-xl: 1.5rem;
   --fs-2xl: 2.25rem;
+  --fs-display: clamp(2.25rem, 1.7rem + 2vw, 3rem);
+  --fs-read: 1.0625rem;
+  --fs-poster: 4rem;
   --lh-tight: 1.25;
+  --lh-display: 1.25;
+  --lh-read: 1.7;
   --lh-normal: 1.55;
 
   --space-1: 4px;
@@ -129,9 +170,9 @@
 
   --r-xs: 4px;
   --r-sm: 8px;
-  --r-md: 10px;
+  --r-md: 12px;
   --r-lg: 12px;
-  --r-xl: 16px;
+  --r-xl: 12px;
   --r-pill: 999px;
 
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -158,53 +199,61 @@
   --bg-sunken: #1F1E1D;
   --surface: #30302E;
   --surface-hover: #3A3A36;
+  --surface-raised: #30302E;
+  --field-bg: #1F1E1D;
   --overlay: rgba(20, 19, 18, 0.62);
 
   --border: #3E3E3A;
   --border-strong: #524E48;
+  --field-border: #8A8576;
 
   --text: #ECEAE2;
   --text-2: #C4C0B4;
-  --text-3: #8F8C83;
+  --text-3: #ABA79B;
 
   --accent: #D97757;
   --accent-hover: #E08A6C;
   --accent-button: #D97757;
   --accent-button-hover: #E08A6C;
-  --on-accent: #FFFFFF;
+  --accent-button-active: #C9694A;
+  --on-accent: #141413;
   --accent-soft: #453630;
   --accent-text: #E7A08A;
-  --focus-ring: rgba(217,119,87,.45);
+  --focus: #E7A08A;
+  --focus-ring: rgba(217, 119, 87, 0.40);
 
-  --success: #4ade80;
-  --success-text: #86efac;
-  --success-soft: rgba(74, 222, 128, 0.14);
-  --warning: #fbbf24;
-  --warning-text: #fcd34d;
-  --warning-soft: rgba(251, 191, 36, 0.14);
-  --danger: #f87171;
-  --danger-text: #fca5a5;
-  --danger-soft: rgba(248, 113, 113, 0.14);
+  --success: #86B26A;
+  --success-text: #A5C98B;
+  --success-soft: rgba(134, 178, 106, 0.16);
+  --warning: #D9A441;
+  --warning-text: #E3BE72;
+  --warning-soft: rgba(217, 164, 65, 0.16);
+  --danger:  #E8776A;
+  --danger-text:  #F0968B;
+  --danger-soft:  rgba(232, 119, 106, 0.16);
+  --info:    #8FB0CC;
+  --info-text:    #A9C4DB;
+  --info-soft:    rgba(143, 176, 204, 0.16);
   --danger-bg: var(--danger-soft);
   --ok-bg: var(--success-soft);
   --warn-bg: var(--warning-soft);
-  --on-danger: #171717;
+  --on-danger: #141413;
 
   --switch-knob: #ECEAE2;
   --toast-bg: #ECEAE2;
-  --toast-ink: #1F1E1D;
+  --toast-ink: #141413;
 
   --sidebar-bg: #262624;
   --sidebar-bg-hover: #30302E;
-  --sidebar-active-bg: #453630;
+  --sidebar-active-bg: #3A3A36;
   --sidebar-border: #3E3E3A;
   --sidebar-text: #C4C0B4;
   --sidebar-text-strong: #ECEAE2;
-  --sidebar-text-muted: #8F8C83;
-  --sidebar-icon: #8F8C83;
-  --sidebar-active-ink: #E7A08A;
-  --sidebar-mark-bg: #453630;
-  --sidebar-mark-border: #6A4E43;
+  --sidebar-text-muted: #ABA79B;
+  --sidebar-icon: #ABA79B;
+  --sidebar-active-ink: #ECEAE2;
+  --sidebar-mark-bg: transparent;
+  --sidebar-mark-border: transparent;
 
   --avatar-1: #453630;
   --avatar-2: #3A3832;
@@ -213,9 +262,9 @@
   --avatar-5: #3A342E;
   --avatar-6: #32322E;
 
-  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-1: 0 1px 1px rgba(0, 0, 0, 0.30);
   --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.45);
-  --shadow-3: 0 16px 48px rgba(0, 0, 0, 0.6);
+  --shadow-3: 0 16px 48px rgba(0, 0, 0, 0.60);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -227,53 +276,61 @@
     --bg-sunken: #1F1E1D;
     --surface: #30302E;
     --surface-hover: #3A3A36;
+    --surface-raised: #30302E;
+    --field-bg: #1F1E1D;
     --overlay: rgba(20, 19, 18, 0.62);
 
     --border: #3E3E3A;
     --border-strong: #524E48;
+    --field-border: #8A8576;
 
     --text: #ECEAE2;
     --text-2: #C4C0B4;
-    --text-3: #8F8C83;
+    --text-3: #ABA79B;
 
     --accent: #D97757;
     --accent-hover: #E08A6C;
     --accent-button: #D97757;
     --accent-button-hover: #E08A6C;
-    --on-accent: #FFFFFF;
+    --accent-button-active: #C9694A;
+    --on-accent: #141413;
     --accent-soft: #453630;
     --accent-text: #E7A08A;
-    --focus-ring: rgba(217,119,87,.45);
+    --focus: #E7A08A;
+    --focus-ring: rgba(217, 119, 87, 0.40);
 
-    --success: #4ade80;
-    --success-text: #86efac;
-    --success-soft: rgba(74, 222, 128, 0.14);
-    --warning: #fbbf24;
-    --warning-text: #fcd34d;
-    --warning-soft: rgba(251, 191, 36, 0.14);
-    --danger: #f87171;
-    --danger-text: #fca5a5;
-    --danger-soft: rgba(248, 113, 113, 0.14);
+    --success: #86B26A;
+    --success-text: #A5C98B;
+    --success-soft: rgba(134, 178, 106, 0.16);
+    --warning: #D9A441;
+    --warning-text: #E3BE72;
+    --warning-soft: rgba(217, 164, 65, 0.16);
+    --danger:  #E8776A;
+    --danger-text:  #F0968B;
+    --danger-soft:  rgba(232, 119, 106, 0.16);
+    --info:    #8FB0CC;
+    --info-text:    #A9C4DB;
+    --info-soft:    rgba(143, 176, 204, 0.16);
     --danger-bg: var(--danger-soft);
     --ok-bg: var(--success-soft);
     --warn-bg: var(--warning-soft);
-    --on-danger: #171717;
+    --on-danger: #141413;
 
     --switch-knob: #ECEAE2;
     --toast-bg: #ECEAE2;
-    --toast-ink: #1F1E1D;
+    --toast-ink: #141413;
 
     --sidebar-bg: #262624;
     --sidebar-bg-hover: #30302E;
-    --sidebar-active-bg: #453630;
+    --sidebar-active-bg: #3A3A36;
     --sidebar-border: #3E3E3A;
     --sidebar-text: #C4C0B4;
     --sidebar-text-strong: #ECEAE2;
-    --sidebar-text-muted: #8F8C83;
-    --sidebar-icon: #8F8C83;
-    --sidebar-active-ink: #E7A08A;
-    --sidebar-mark-bg: #453630;
-    --sidebar-mark-border: #6A4E43;
+    --sidebar-text-muted: #ABA79B;
+    --sidebar-icon: #ABA79B;
+    --sidebar-active-ink: #ECEAE2;
+    --sidebar-mark-bg: transparent;
+    --sidebar-mark-border: transparent;
 
     --avatar-1: #453630;
     --avatar-2: #3A3832;
@@ -282,8 +339,8 @@
     --avatar-5: #3A342E;
     --avatar-6: #32322E;
 
-    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-1: 0 1px 1px rgba(0, 0, 0, 0.30);
     --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.45);
-    --shadow-3: 0 16px 48px rgba(0, 0, 0, 0.6);
+    --shadow-3: 0 16px 48px rgba(0, 0, 0, 0.60);
   }
 }
