@@ -8,127 +8,100 @@
 
 - **外壳先行。** 每个业务页都有同一套侧栏和顶栏。导航从 `public/registry.js` 读出，由 `public/shell.js` 画进空的 `nav.sidebar-nav`，页面 HTML 不手写导航链接。
 - **类名平移。** 沿用 SMSinBox 的 `.app-layout`、`.sidebar`、`.sidebar-nav`、`.sidebar-devices`、`.sidebar-footer`、`.main`、`.topbar`、`.page`、`.card`、`.panel`、`.callout`、`.empty-state`、`.status-indicator`。侧栏里的 Agent 轨复用 `.device-link`，避免另起一套轨。
-- **配色只换值。** `tokens.css` 的变量名与 SMSinBox 同名同义。浅色是暖象牙，深色是暖深灰，陶土橙只用于主按钮、导航选中态和强调。侧栏跟随主题，不拼色，没有渐变，没有彩色装饰条。
-- **扁平、可复制。** 关键字段直接铺在卡片上，不用折叠面板藏内容，不用 `alert`、`confirm`、`prompt` 或 `<select>`。密钥、令牌和设备标识只显示末四位，旁边有复制按钮，复制出去的也是脱敏字符串。
+- **主题由 token 驱动。** 共用变量沿用 SMSinBox 的名称与语义，浮层、表单和焦点使用各自的 token。浅色是暖纸，深色是暖深灰，陶土用于品牌标志、主按钮家族和焦点色相。导航选中项使用中性色底与主文字色。侧栏跟随主题，不拼色，没有渐变，没有彩色装饰条。
+- **扁平、可复制。** 关键字段直接铺在卡片上，不用折叠面板藏内容，不用 `alert`、`confirm`、`prompt` 或 `<select>`。按 2026-11-13 已落地的决策，服务商凭据、MiSub 令牌、邮箱密钥、SSH 密码与私钥、保险库条目、模型网关凭据、边缘 API 令牌、备份凭据及 TOTP 弹窗中的凭据，按界面明文展示并可点击复制，或在编辑时通过 reveal 预填明文。机器卡片上的 Worker 令牌仅显示末四位。
 - **空状态与有数据同时在场。** 每页主列表用静态示例画成真实卡片；列表之外另有一块此刻为空的区域，空态文案说明这里以后会出现什么。
 - **整页加载。** 注册表里的 `script` 字段记下该页脚本，供以后做成 SMSinBox 那种壳内换页。这一阶段每个 HTML 自己引入脚本，点击导航是一次完整跳转。
 
 ## 2. 配色 token
 
-正文用无衬线栈，与 SMSinBox 相同。品牌名（`.brand-name`）和页面大标题（`h1`、`.topbar-title`、`.auth-title`）使用：
+`public/css/tokens.css` 的浅色值声明在 `:root`。纸色用于页面与容器，羊皮纸色用于叶子卡片，输入框使用独立的底色和边框 token。暗色显式主题与系统暗色分支使用同一组声明。
 
-```css
---font-serif: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
-```
+### 2.1 表面、边界与文字
 
-`--font-serif` 是相对 SMSinBox 新增的唯一 token 名。其余名字保持不变。
-
-### 2.1 浅色
-
-简报指定的值原样写入 `:root`。
-
-| Token | 值 | 用途 |
+| Token | 浅色 | 暗色 |
 | --- | --- | --- |
-| `--bg` | `#FAF9F5` | 页面与侧栏底 |
-| `--bg-sunken` | `#F0EEE6` | 下沉底、侧栏悬停 |
-| `--surface` | `#FFFFFF` | 卡片、输入框、顶栏按钮 |
-| `--border` | `#E6E3D8` | 分割线、卡片边 |
-| `--border-strong` | `#D8D4C4` | 输入框与次按钮边 |
-| `--text` | `#1F1E1D` | 主文字 |
-| `--text-2` | `#57554E` | 次文字、侧栏默认字 |
-| `--text-3` | `#86837A` | 辅助说明、图标 |
-| `--accent` | `#D97757` | 陶土橙，焦点与强调 |
-| `--accent-hover` | `#C6613F` | 主按钮悬停 |
-| `--accent-button` | `#D97757` | 主按钮底 |
-| `--accent-soft` | `#F7E8E0` | 选中底、弱强调 |
-| `--on-accent` | `#FFFFFF` | 主按钮上的字 |
-| `--focus-ring` | `rgba(217,119,87,.35)` | 焦点环 |
+| `--bg` | `#FAF9F5` | `#262624` |
+| `--bg-sunken` | `#E6DFD0` | `#1F1E1D` |
+| `--surface` | `#EFE9DE` | `#30302E` |
+| `--surface-hover` | `#E8E1D3` | `#3A3A36` |
+| `--surface-raised` | `#FAF9F5` | `#30302E` |
+| `--field-bg` | `#FAF9F5` | `#1F1E1D` |
+| `--overlay` | `rgba(20,20,19,.42)` | `rgba(20, 19, 18, 0.62)` |
+| `--border` | `#DDD5C4` | `#3E3E3A` |
+| `--border-strong` | `#CFC6B3` | `#524E48` |
+| `--field-border` | `#857E6D` | `#8A8576` |
+| `--text` | `#141413` | `#ECEAE2` |
+| `--text-2` | `#4D4A42` | `#C4C0B4` |
+| `--text-3` | `#625E53` | `#ABA79B` |
 
-由上面的值推导、没有在简报里逐个点名的浅色 token：
+### 2.2 陶土与焦点
 
-| Token | 值 | 推导 |
+| Token | 浅色 | 暗色 |
 | --- | --- | --- |
-| `--surface-hover` | `#F3F1E8` | 比白卡片略沉一档的象牙 |
-| `--overlay` | `rgba(31, 30, 29, 0.42)` | 用 `--text` 做抽屉遮罩 |
-| `--accent-button-hover` | `#C6613F` | 等于 `--accent-hover` |
-| `--accent-text` | `#C6613F` | 链接和选中字，比按钮色更深一档以便落在浅底上 |
-| `--sidebar-bg` | `#FAF9F5` | 等于 `--bg` |
-| `--sidebar-bg-hover` | `#F0EEE6` | 等于 `--bg-sunken` |
-| `--sidebar-active-bg` | `#F7E8E0` | 等于 `--accent-soft` |
-| `--sidebar-border` | `#E6E3D8` | 等于 `--border` |
-| `--sidebar-text` | `#57554E` | 等于 `--text-2` |
-| `--sidebar-text-strong` | `#1F1E1D` | 等于 `--text` |
-| `--sidebar-text-muted` / `--sidebar-icon` | `#86837A` | 等于 `--text-3` |
-| `--sidebar-active-ink` | `#C6613F` | 选中项用陶土色字 |
-| `--sidebar-mark-bg` | `#F7E8E0` | 品牌方块底 |
-| `--sidebar-mark-border` | `#E4C8B8` | 品牌方块边，浅陶土 |
-| `--toast-bg` / `--toast-ink` | `#1F1E1D` / `#FAF9F5` | 深字浅底对调，这一阶段还没有吐司 |
-| `--avatar-1` … `--avatar-6` | 象牙到淡陶土 | 只作头像底，不引入冷色 |
+| `--accent` | `#CC785C` | `#D97757` |
+| `--accent-hover` | `#B5573A` | `#E08A6C` |
+| `--accent-button` | `#B5573A` | `#D97757` |
+| `--accent-button-hover` | `#A04A30` | `#E08A6C` |
+| `--accent-button-active` | `#8F4128` | `#C9694A` |
+| `--on-accent` | `#FFFFFF` | `#141413` |
+| `--accent-soft` | `#F1DDD2` | `#453630` |
+| `--accent-text` | `#9C4A30` | `#E7A08A` |
+| `--focus` | `#A94F34` | `#E7A08A` |
+| `--focus-ring` | `rgba(204,120,92,.30)` | `rgba(217, 119, 87, 0.40)` |
 
-### 2.2 深色
+### 2.3 状态色
 
-写在 `:root[data-theme="dark"]`，并在 `@media (prefers-color-scheme: dark)` 里对 `data-theme="system"` 和未设置主题再写一份相同的值，这样「跟随系统」不用等脚本改属性。
-
-简报指定：
-
-| Token | 值 |
-| --- | --- |
-| `--bg` | `#262624` |
-| `--bg-sunken` | `#1F1E1D` |
-| `--surface` | `#30302E` |
-| `--border` | `#3E3E3A` |
-| `--text` | `#ECEAE2` |
-| `--accent` | `#D97757` |
-| `--accent-soft` | `#453630` |
-
-按同一暖深灰方向推导：
-
-| Token | 值 | 推导 |
+| Token | 浅色 | 暗色 |
 | --- | --- | --- |
-| `--surface-hover` | `#3A3A36` | 比 `--surface` 亮一档 |
-| `--border-strong` | `#524E48` | 比 `--border` 更清晰 |
-| `--text-2` | `#C4C0B4` | 暖灰中间档 |
-| `--text-3` | `#8F8C83` | 暖灰弱档 |
-| `--overlay` | `rgba(20, 19, 18, 0.62)` | 暖黑遮罩 |
-| `--accent-hover` / `--accent-button-hover` | `#E08A6C` | 深底上把陶土提亮，悬停才看得见 |
-| `--accent-button` | `#D97757` | 与浅色相同 |
-| `--on-accent` | `#FFFFFF` | 主按钮白字 |
-| `--accent-text` / `--sidebar-active-ink` | `#E7A08A` | 深底上的陶土字 |
-| `--focus-ring` | `rgba(217,119,87,.45)` | 比浅色略实 |
-| `--sidebar-bg` | `#262624` | 等于 `--bg`，不另做一条更黑的轨 |
-| `--sidebar-bg-hover` | `#30302E` | 等于 `--surface` |
-| `--sidebar-active-bg` | `#453630` | 等于 `--accent-soft` |
-| `--sidebar-border` | `#3E3E3A` | 等于 `--border` |
-| `--sidebar-text` | `#C4C0B4` | 等于 `--text-2` |
-| `--sidebar-text-strong` | `#ECEAE2` | 等于 `--text` |
-| `--sidebar-text-muted` / `--sidebar-icon` | `#8F8C83` | 等于 `--text-3` |
-| `--sidebar-mark-bg` | `#453630` | 等于 `--accent-soft` |
-| `--sidebar-mark-border` | `#6A4E43` | 深陶土边 |
+| `--success` | `#5E7F3B` | `#86B26A` |
+| `--success-text` | `#3E5F25` | `#A5C98B` |
+| `--success-soft` | `#E3E9CF` | `rgba(134, 178, 106, 0.16)` |
+| `--warning` | `#A8731B` | `#D9A441` |
+| `--warning-text` | `#7A5210` | `#E3BE72` |
+| `--warning-soft` | `#F2E3BE` | `rgba(217, 164, 65, 0.16)` |
+| `--danger` | `#B3382B` | `#E8776A` |
+| `--danger-text` | `#9A2E22` | `#F0968B` |
+| `--danger-soft` | `#F3D9D2` | `rgba(232, 119, 106, 0.16)` |
+| `--info` | `#4F6D8A` | `#8FB0CC` |
+| `--info-text` | `#38556E` | `#A9C4DB` |
+| `--info-soft` | `#DCE5EB` | `rgba(143, 176, 204, 0.16)` |
+| `--on-danger` | `#FFFFFF` | `#141413` |
+| `--danger-bg` | `var(--danger-soft)` | `var(--danger-soft)` |
+| `--ok-bg` | `var(--success-soft)` | `var(--success-soft)` |
+| `--warn-bg` | `var(--warning-soft)` | `var(--warning-soft)` |
 
-深色头像底是同一组暖灰褐，没有蓝色。
+### 2.4 侧栏、头像与浮层
 
-### 2.3 语义色
-
-成功、警告、危险沿用 SMSinBox，不改。
-
-| Token | 浅色 | 深色 |
+| Token | 浅色 | 暗色 |
 | --- | --- | --- |
-| `--success` | `#16a34a` | `#4ade80` |
-| `--success-text` | `#15803d` | `#86efac` |
-| `--success-soft` | `#dcfce7` | `rgba(74, 222, 128, 0.14)` |
-| `--warning` | `#d97706` | `#fbbf24` |
-| `--warning-text` | `#b45309` | `#fcd34d` |
-| `--warning-soft` | `#fef3c7` | `rgba(251, 191, 36, 0.14)` |
-| `--danger` | `#dc2626` | `#f87171` |
-| `--danger-text` | `#b91c1c` | `#fca5a5` |
-| `--danger-soft` | `#fee2e2` | `rgba(248, 113, 113, 0.14)` |
-| `--on-danger` | `#ffffff` | `#171717` |
+| `--switch-knob` | `#FAF9F5` | `#ECEAE2` |
+| `--toast-bg` | `#141413` | `#ECEAE2` |
+| `--toast-ink` | `#FAF9F5` | `#141413` |
+| `--sidebar-bg` | `#FAF9F5` | `#262624` |
+| `--sidebar-bg-hover` | `#EFE9DE` | `#30302E` |
+| `--sidebar-active-bg` | `#E6DFD0` | `#3A3A36` |
+| `--sidebar-border` | `#DDD5C4` | `#3E3E3A` |
+| `--sidebar-text` | `#4D4A42` | `#C4C0B4` |
+| `--sidebar-text-strong` | `#141413` | `#ECEAE2` |
+| `--sidebar-text-muted` | `#625E53` | `#ABA79B` |
+| `--sidebar-icon` | `#625E53` | `#ABA79B` |
+| `--sidebar-active-ink` | `#141413` | `#ECEAE2` |
+| `--sidebar-mark-bg` | `transparent` | `transparent` |
+| `--sidebar-mark-border` | `transparent` | `transparent` |
+| `--avatar-1` | `#F7E8E0` | `#453630` |
+| `--avatar-2` | `#E7E4D8` | `#3A3832` |
+| `--avatar-3` | `#E3E8DE` | `#343832` |
+| `--avatar-4` | `#E8E2D6` | `#3E3832` |
+| `--avatar-5` | `#EDE6DC` | `#3A342E` |
+| `--avatar-6` | `#E2E0D4` | `#32322E` |
+| `--shadow-1` | `0 1px 1px rgba(20, 20, 19, 0.04)` | `0 1px 1px rgba(0, 0, 0, 0.30)` |
+| `--shadow-2` | `0 4px 16px rgba(20, 20, 19, 0.08)` | `0 8px 24px rgba(0, 0, 0, 0.45)` |
+| `--shadow-3` | `0 12px 40px rgba(20, 20, 19, 0.14)` | `0 16px 48px rgba(0, 0, 0, 0.60)` |
 
-浅色状态条背景同样照搬：`--danger-bg: #fde8e4`、`--ok-bg: #e7f5ef`、`--warn-bg: #fff7e8`。深色这三项改指向上面的 soft token。
+### 2.5 主题怎么切换
 
-### 2.4 主题怎么切换
-
-`public/theme-boot.js` 在样式表之前运行，读取 `localStorage["hivemos-theme"]`（`light`、`dark` 或 `system`，缺省 `system`），写到 `<html data-theme>`。顶栏按钮按「跟随系统 → 浅色 → 深色」循环，并把同一键写回。按钮的 `aria-label` 与图标一起换：显示器、太阳、月亮。
+`public/theme-boot.js` 在样式表之前运行，读取 `localStorage["hivemos-theme"]`（`light`、`dark` 或 `system`，缺省 `light`），写到 `<html data-theme>`。顶栏按钮按「跟随系统 → 浅色 → 深色」循环，并把同一键写回。按钮的 `aria-label` 与图标一起换。
 
 ## 3. 布局与断点
 
@@ -259,27 +232,25 @@
 
 ## 5. 组件清单
 
-| 组件 | 类名 | 出现位置 |
+| 组件 | 类名 | 当前呈现 |
 | --- | --- | --- |
-| 应用壳 | `.app-layout` `.sidebar` `.main` | 全部业务页 |
-| 品牌 | `.brand` `.mark` `.brand-name` | 侧栏、404。方块里是衬线字母 H |
-| 主导航 | `.sidebar-nav` `a.active` | `shell.js` 按注册表生成 |
-| 收起按钮 | `.sidebar-collapse` | 桌面把侧栏收成 64px |
-| Agent 轨 | `.sidebar-devices` `.device-link` `.ui-status-dot` | 侧栏底部以上。状态点用 success / warning / danger / idle |
-| 账号区 | `.sidebar-footer` `.account-btn` `.account-avatar` `.account-logout` | 已登录：管理员名与退出。未登录：登录 |
-| 顶栏 | `.topbar` `.topbar-title` `.live-status` `.icon-btn` | 标题、静态骨架标记、主题 |
-| 抽屉 | `#menu-toggle` `.sidebar-backdrop` `.is-open` | 仅 639px 以下显示菜单按钮 |
-| 页面栈 | `.page` `.lede` `.stack` `.section-head` | 每页导语和分节 |
-| 统计卡 | `.stat-grid` `.card.stat` | 总览。桌面三列，1023 以下两列，767 以下一列 |
-| 记录卡 | `.list` `.record` `.kv` | 各模块列表。宽屏左右两栏，767 以下上下堆叠 |
-| 状态 | `.status-indicator[data-status]` | `ok` `warn` `danger` `idle`。文案由 `common.js` 的状态表给出，不只靠颜色 |
-| 空态 | `.empty-state` `.empty-title` | 每页至少一处，左对齐，不把信息藏进折叠 |
-| 提示条 | `.callout` 及 `.warn` `.danger` `.ok` | 登录说明。危险色留给以后的请求错误 |
-| 复制行 | `.copy-line` `button.copy-btn` | 保险库末四位、MCP 入口、设置里的令牌和设备标识 |
-| 表单 | `label` `input` `.password-field` `.field-error` | 登录 |
-| 认证卡 | `.auth-body` `.auth-card` | 仅 404。背景里有一枚很淡的「巢」 |
+| 应用壳与页头 | `.app-layout` `.sidebar` `.main` `.topbar` `.topbar-title` | 侧栏与页面同底。桌面页头与正文左对齐，窄屏保留紧凑顶栏。页面标题使用 Newsreader 400，中文由衬线回退字体渲染 |
+| 品牌 | `.brand` `.brand-name` `.mark` | 自托管陶土标志；侧栏品牌块使用透明底和边框 |
+| 导航、账号与 Agent 轨 | `.sidebar-nav` `.account-btn` `.device-link` `.ui-status-dot` | 选中使用中性色底与主文字色；Agent 名称旁显示状态点 |
+| 收起按钮与抽屉 | `.sidebar-collapse` `#menu-toggle` `.sidebar-backdrop` | 桌面可收成 64px 图标轨，639px 以下使用移动抽屉 |
+| 页面栈与容器 | `.page` `.stack` `.section-head` `.panel` | 容器用页面底色、细边框、12px 圆角，无阴影 |
+| 叶子卡片 | `.card` `.card.stat` `article.record` `.auth-card` `.totp-card` `.oauth-card` | 使用 `--surface`、细边框；主要卡片圆角 12px，无阴影。卡片内嵌块用纸色或凹槽色 |
+| 会话行 | `.session-row` | 普通行用页面底，当前会话用凹槽底与主文字色描边 |
+| 状态与提示 | `.status-indicator` `.badge` `.tag` `.callout` | 状态点配文字；徽标和提示用中性色或对应语义色，信息提示使用 `--info-soft` 与 `--info-text` |
+| 空态 | `.empty-state` `.empty-title` | 面板内透明底、左对齐，衬线标题配简短说明 |
+| 输入与下拉 | `input` `textarea` `.cs-btn` `.cs-list` `.password-field` `.secret-field` | 输入底和边框用 `--field-bg` 与 `--field-border`，焦点用 `--focus` 与 `--focus-ring`；下拉列表使用浮层底与阴影 |
+| 分段与页签 | `.segmented` `.page-tabs` | 凹槽轨道，选中项用页面底、主文字色、600 字重与轻微阴影 |
+| 弹窗与菜单 | `.modal-card` `.pop-menu` `.action-menu-card` `.group-manager-pop` | 浮层用 `--surface-raised` 和细边框，弹窗使用 `--shadow-3`，菜单使用 `--shadow-2` |
+| 复制与凭据 | `.copy-text` `.copy-line` `.copy-btn` `[data-secret-input]` | 等宽值；按界面点击复制或编辑预填。明文复制显示短暂的「已复制 ✓」和吐司 |
+| 吐司 | `.toasts` `.toast` | 右下角，使用 `--toast-bg` 与 `--toast-ink`，无阴影，可点击关闭 |
+| 日历与阅读 | `.cal-cell` `.cal-today` `.prose` | 日历单元格用叶子卡片底，当日用主文字色描边；记忆、Soul 和指引的阅读正文用衬线排版 |
 
-按钮分三档：默认是陶土主按钮，`.secondary` 是白底描边，`.ghost` 是透明。顶栏图标按钮在 `.topbar .icon-btn` 上收回描边表面，和 SMSinBox 一样。
+主按钮浅色为陶土底配白字，暗色为陶土底配墨字。`.secondary` 使用中性描边，`.ghost` 使用透明底。危险操作使用语义色。
 
 状态文案表（`common.js`）：
 
