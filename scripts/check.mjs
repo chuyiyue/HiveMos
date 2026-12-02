@@ -10,6 +10,7 @@
 //      tokenizer (comments and strings are skipped) and must end at
 //      brace depth 0 without ever dipping below it.
 //   2. Every script under public/ must parse (vm.Script compile check).
+//   3. Explicit dark mode and system dark mode must declare the same tokens.
 //
 // Run directly (`node scripts/check.mjs`, extra CSS files may be passed
 // as arguments to check them too) or via scripts/deploy.sh, which refuses
@@ -75,10 +76,27 @@ function checkJs(path) {
   }
 }
 
+function checkDarkThemeTokens(path) {
+  const src = readFileSync(path, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const explicit = src.match(/:root\[data-theme="dark"\]\s*\{([^{}]+)\}/);
+  const system = src.match(/@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*:root\[data-theme="system"\],\s*:root:not\(\[data-theme\]\)\s*\{([^{}]+)\}\s*\}/);
+  const declarations = (block) => [...new Set(block.split(";").map((declaration) =>
+    declaration.trim().replace(/\s*:\s*/, ":").replace(/\s+/g, " "),
+  ).filter(Boolean))].sort();
+
+  if (!explicit || !system || JSON.stringify(declarations(explicit[1])) !== JSON.stringify(declarations(system[1]))) {
+    console.error(`CSS FAIL ${path}: explicit and system dark theme declarations must match`);
+    failures++;
+  } else {
+    console.log(`CSS ok ${path}: explicit and system dark theme declarations match`);
+  }
+}
+
 const cssDir = join(root, "public", "css");
 for (const name of readdirSync(cssDir).filter((n) => n.endsWith(".css")).sort()) {
   checkCss(join(cssDir, name));
 }
+checkDarkThemeTokens(join(cssDir, "tokens.css"));
 for (const extra of process.argv.slice(2)) checkCss(extra);
 
 const publicDir = join(root, "public");

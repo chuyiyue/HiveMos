@@ -228,16 +228,16 @@
   --warning: #D9A441;
   --warning-text: #E3BE72;
   --warning-soft: rgba(217, 164, 65, 0.16);
-  --danger:  #E8776A;
-  --danger-text:  #F0968B;
-  --danger-soft:  rgba(232, 119, 106, 0.16);
-  --info:    #8FB0CC;
-  --info-text:    #A9C4DB;
-  --info-soft:    rgba(143, 176, 204, 0.16);
+  --danger: #E8776A;
+  --danger-text: #F0968B;
+  --danger-soft: rgba(232, 119, 106, 0.16);
+  --info: #8FB0CC;
+  --info-text: #A9C4DB;
+  --info-soft: rgba(143, 176, 204, 0.16);
+  --on-danger: #141413;
   --danger-bg: var(--danger-soft);
   --ok-bg: var(--success-soft);
   --warn-bg: var(--warning-soft);
-  --on-danger: #141413;
 
   --switch-knob: #ECEAE2;
   --toast-bg: #ECEAE2;
@@ -305,16 +305,16 @@
     --warning: #D9A441;
     --warning-text: #E3BE72;
     --warning-soft: rgba(217, 164, 65, 0.16);
-    --danger:  #E8776A;
-    --danger-text:  #F0968B;
-    --danger-soft:  rgba(232, 119, 106, 0.16);
-    --info:    #8FB0CC;
-    --info-text:    #A9C4DB;
-    --info-soft:    rgba(143, 176, 204, 0.16);
+    --danger: #E8776A;
+    --danger-text: #F0968B;
+    --danger-soft: rgba(232, 119, 106, 0.16);
+    --info: #8FB0CC;
+    --info-text: #A9C4DB;
+    --info-soft: rgba(143, 176, 204, 0.16);
+    --on-danger: #141413;
     --danger-bg: var(--danger-soft);
     --ok-bg: var(--success-soft);
     --warn-bg: var(--warning-soft);
-    --on-danger: #141413;
 
     --switch-knob: #ECEAE2;
     --toast-bg: #ECEAE2;
