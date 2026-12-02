@@ -1,4 +1,4 @@
-/* SMSinBox shell layout: fixed sidebar, sticky topbar, 64px icon rail, mobile drawer.
+/* SMSinBox shell layout: fixed sidebar, responsive topbar, 64px icon rail, mobile drawer.
    Colors come only from tokens. */
 .app-layout { min-height: 100dvh; }
 
@@ -79,12 +79,16 @@
 .sidebar-nav a:hover { background: var(--sidebar-bg-hover); color: var(--sidebar-text-strong); }
 .sidebar-nav a:hover .icon { color: var(--sidebar-text-strong); }
 
-.sidebar-nav a.active {
+.sidebar-nav a.active,
+.sidebar .device-link.is-active,
+.account-btn.active {
   background: var(--sidebar-active-bg);
   color: var(--sidebar-active-ink);
+  font-weight: 600;
 }
 
-.sidebar-nav a.active .icon { color: var(--sidebar-active-ink); }
+.sidebar-nav a.active .icon,
+.sidebar .device-link.is-active .icon { color: var(--sidebar-active-ink); }
 
 /* Collapse control injected by sidebar-boot.js. */
 .sidebar-collapse {
@@ -263,13 +267,7 @@
   white-space: nowrap;
 }
 
-.sidebar .device-link:hover { background: var(--surface-hover); }
-.sidebar .device-link.is-active {
-  background: var(--accent-soft);
-  color: var(--accent-text);
-}
-.sidebar .device-link.is-active .icon,
-.sidebar .device-link.is-active .device-state { color: var(--accent-text); }
+.sidebar .device-link:hover { background: var(--sidebar-bg-hover); }
 
 .sidebar-empty { margin: 8px; color: var(--text-3); font-size: var(--fs-sm); }
 
@@ -325,14 +323,6 @@
 }
 
 .account-btn:hover { background: var(--sidebar-bg-hover); color: var(--sidebar-text-strong); }
-
-/* Current-page state for the account button: it is the system-management
-   entry (the module no longer renders in the nav), so it reuses the nav
-   active colors rather than inventing its own. */
-.account-btn.active {
-  background: var(--sidebar-active-bg);
-  color: var(--sidebar-active-ink);
-}
 
 .account-avatar {
   width: 36px;
@@ -423,20 +413,27 @@ button.account-logout:hover { background: var(--sidebar-bg-hover); color: var(--
 }
 
 .topbar {
-  position: sticky;
-  top: 0;
-  z-index: 20;
   display: flex;
-  align-items: center;
   gap: 12px;
-  min-height: var(--topbar-height);
-  padding: 12px 32px;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(12px);
 }
 
-.topbar-title { flex: none; font-size: var(--fs-xl); }
+.topbar-title { flex: none; }
+
+@media (min-width: 640px) {
+  :root { --topbar-height: 0px; }
+
+  .topbar {
+    align-items: flex-end;
+    width: min(1080px, calc(100% - 64px));
+    margin: 0 auto;
+    padding: 40px 0 8px;
+  }
+
+  .topbar-title {
+    font-size: var(--fs-display);
+    line-height: var(--lh-display);
+  }
+}
 
 .search-wrap {
   position: relative;
@@ -596,8 +593,7 @@ button.account-logout:hover { background: var(--sidebar-bg-hover); color: var(--
     color: var(--bg);
     z-index: 50;
   }
-  .page { width: min(1080px, calc(100% - 40px)); }
-  .topbar { padding-left: 20px; padding-right: 20px; }
+  .page, .topbar { width: min(1080px, calc(100% - 40px)); }
 }
 
 @media (max-width: 639px) {
@@ -615,7 +611,16 @@ button.account-logout:hover { background: var(--sidebar-bg-hover); color: var(--
   }
   .sidebar.is-open { transform: translateX(0); }
   .main { margin-left: 0; }
-  .topbar { padding: calc(10px + env(safe-area-inset-top)) 16px 10px; }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    align-items: center;
+    min-height: var(--topbar-height);
+    padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
   .topbar-title { font-size: var(--fs-lg); }
   #menu-toggle, #search-toggle { display: inline-grid; }
   .search-wrap { display: none; }
