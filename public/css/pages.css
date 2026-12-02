@@ -133,6 +133,26 @@ button.copy-btn:hover { background: var(--surface-hover); }
 }
 
 /* 日历占位页（静态示意） */
+.calendar-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+
+button.calendar-swatch {
+  width: 28px;
+  min-width: 0;
+  height: 28px;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid var(--field-border);
+  border-radius: var(--r-sm);
+  background: var(--swatch-color);
+}
+
+button.calendar-swatch:hover { background: var(--swatch-color); }
+
 .cal-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);

@@ -566,13 +566,38 @@
     }).join("");
   }
 
+  function calendarColorField(value) {
+    var swatches = [
+      ["accent", "陶土"],
+      ["calendar-moss", "苔绿"],
+      ["calendar-ochre", "赭黄"],
+      ["calendar-dusty-blue", "尘蓝"],
+      ["calendar-muted-purple", "暗紫"],
+      ["text-3", "灰褐"],
+    ];
+    return '<label>颜色<input name="color" maxlength="7" value="' + C.escapeHtml(value) + '" autocomplete="off" /></label>' +
+      '<div class="calendar-palette" role="group" aria-label="预设颜色">' +
+      swatches.map(function (swatch) {
+        return '<button type="button" class="calendar-swatch" style="--swatch-color: var(--' + swatch[0] +
+          ')" aria-label="' + swatch[1] + '" title="' + swatch[1] + '"></button>';
+      }).join("") + "</div>";
+  }
+
+  function wireCalendarPalette(form) {
+    form.querySelector(".calendar-palette").addEventListener("click", function (event) {
+      var swatch = event.target.closest(".calendar-swatch");
+      if (!swatch) return;
+      form.elements.color.value = getComputedStyle(swatch).getPropertyValue("--swatch-color").trim();
+    });
+  }
+
   function openAddCalendar() {
     var ctrl = C.openFormDialog({
       title: "添加日历",
       bodyHtml:
         "<label>类型<select name=\"kind\"><option value=\"native\">新建日历</option><option value=\"mirror\">订阅外部日历</option><option value=\"import\">导入 ICS</option></select></label>" +
         "<label>名称<input name=\"name\" maxlength=\"80\" autocomplete=\"off\" /></label>" +
-        "<div data-kind-fields=\"native import\"><label>颜色<input name=\"color\" maxlength=\"7\" value=\"#CC785C\" autocomplete=\"off\" /></label>" +
+        "<div data-kind-fields=\"native import\">" + calendarColorField("#CC785C") +
         "<label>时区<input name=\"timezone\" maxlength=\"64\" value=\"" + C.escapeHtml(browserTz) + "\" autocomplete=\"off\" /></label></div>" +
         "<div data-kind-fields=\"mirror\" hidden><label>ICS 订阅链接<input name=\"source_url\" maxlength=\"2000\" autocomplete=\"off\" placeholder=\"https://…\" /></label></div>" +
         "<div data-kind-fields=\"import\" hidden><label>ICS 内容<textarea name=\"ics\" rows=\"6\" placeholder=\"把 .ics 文件内容粘贴到这里\"></textarea></label>" +
@@ -625,6 +650,7 @@
         });
       },
     });
+    wireCalendarPalette(ctrl.form);
     var kindSelect = ctrl.form.querySelector("[name=\"kind\"]");
     var fileInput = ctrl.form.querySelector("[name=\"ics_file\"]");
     function syncKind() {
@@ -650,11 +676,11 @@
   }
 
   function openEditCalendar(item) {
-    C.openFormDialog({
+    var ctrl = C.openFormDialog({
       title: "编辑日历",
       bodyHtml:
         "<label>名称<input name=\"name\" maxlength=\"80\" value=\"" + C.escapeHtml(item.name) + "\" autocomplete=\"off\" /></label>" +
-        "<label>颜色<input name=\"color\" maxlength=\"7\" value=\"" + C.escapeHtml(item.color || "#CC785C") + "\" autocomplete=\"off\" /></label>" +
+        calendarColorField(item.color || "#CC785C") +
         "<label>时区<input name=\"timezone\" maxlength=\"64\" value=\"" + C.escapeHtml(item.timezone || browserTz) + "\" autocomplete=\"off\" /></label>",
       submitLabel: "保存",
       onSubmit: function (c) {
@@ -671,6 +697,7 @@
         });
       },
     });
+    wireCalendarPalette(ctrl.form);
   }
 
   var DOW_CODE = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"];

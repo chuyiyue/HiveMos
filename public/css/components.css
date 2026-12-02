@@ -811,6 +811,10 @@ dialog.side-panel[open] { animation: side-panel-in 0.22s ease; }
 }
 .copy-text[data-copy]:is(:hover, :focus-visible) { color: var(--text); text-decoration: underline; }
 .copy-text[data-copy]:is(:hover, :focus-visible)::after { opacity: 1; }
+.copy-text[data-copy]:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
 .copy-text[data-copy].is-copied { color: var(--success-text); text-decoration: none; }
 .copy-text[data-copy].is-copied::after { opacity: 0; }
 

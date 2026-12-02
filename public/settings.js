@@ -2307,5 +2307,6 @@
   window.addEventListener("resize", scheduleSettingsNav);
   window.addEventListener("hashchange", scheduleSettingsNav);
 
+  C.mount();
   load();
 })();

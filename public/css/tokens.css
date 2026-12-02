@@ -56,6 +56,12 @@
         - CSS: @media (min-width: 1024px)
         - 行为: 248px 完整固定侧栏，支持手动收起/展开；内容区居中最大 1080px
    ========================================================================== */
+/* Keep these two palette choices fixed when the theme changes. */
+.calendar-palette {
+  --accent: var(--calendar-terracotta);
+  --text-3: var(--calendar-taupe);
+}
+
 :root {
   color-scheme: light;
 
@@ -76,10 +82,18 @@
   /* Ink */
   --text: #141413;
   --text-2: #4D4A42;
-  --text-3: #625E53;
+  --text-3: var(--calendar-taupe);
+
+  /* Fixed calendar colors also supply the light theme ink and accent. */
+  --calendar-terracotta: #CC785C;
+  --calendar-moss: #5E7F3B;
+  --calendar-ochre: #A8731B;
+  --calendar-dusty-blue: #4F6D8A;
+  --calendar-muted-purple: #7A5C8A;
+  --calendar-taupe: #625E53;
 
   /* Terracotta accent. Names match SMSinBox so shared components keep working. */
-  --accent: #CC785C;
+  --accent: var(--calendar-terracotta);
   --accent-hover: #B5573A;
   --accent-button: #B5573A;
   --accent-button-hover: #A04A30;

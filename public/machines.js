@@ -139,7 +139,7 @@
         row(
           "主机 IP",
           item.ip
-            ? "<span class=\"copy-text\" data-copy=\"" + C.escapeHtml(item.ip) + "\" data-label=\"" + C.escapeHtml(item.ip) + "\" title=\"点击复制\">" + C.escapeHtml(item.ip) + "</span>"
+            ? "<span class=\"copy-text\" tabindex=\"0\" role=\"button\" data-copy=\"" + C.escapeHtml(item.ip) + "\" data-label=\"" + C.escapeHtml(item.ip) + "\" title=\"点击复制\">" + C.escapeHtml(item.ip) + "</span>"
             : "未填写"
         );
     } else if (kind === "worker") {
@@ -501,7 +501,7 @@
     if (uiKind === "server") {
       return card("server", item, [
         ["主机名", C.escapeHtml(item.hostname || "尚未探活")],
-        ["主机 IP", item.ip ? "<span class=\"copy-text\" data-copy=\"" + C.escapeHtml(item.ip) + "\" data-label=\"" + C.escapeHtml(item.ip) + "\" title=\"点击复制\">" + C.escapeHtml(item.ip) + "</span>" : "未填写"],
+        ["主机 IP", item.ip ? "<span class=\"copy-text\" tabindex=\"0\" role=\"button\" data-copy=\"" + C.escapeHtml(item.ip) + "\" data-label=\"" + C.escapeHtml(item.ip) + "\" title=\"点击复制\">" + C.escapeHtml(item.ip) + "</span>" : "未填写"],
         ["规格", C.escapeHtml(item.spec || "—")],
         ["系统", C.escapeHtml(item.os || "尚未探活")],
       ]);
@@ -2445,7 +2445,7 @@
     var full = String(url || "").trim();
     if (!full) return "—";
     var shown = urlHost(full);
-    return "<span class=\"copy-text\" data-copy=\"" + C.escapeHtml(full) + "\" data-label=\"" + C.escapeHtml(shown) + "\" title=\"点击复制\">" + C.escapeHtml(shown) + "</span>";
+    return "<span class=\"copy-text\" tabindex=\"0\" role=\"button\" data-copy=\"" + C.escapeHtml(full) + "\" data-label=\"" + C.escapeHtml(shown) + "\" title=\"点击复制\">" + C.escapeHtml(shown) + "</span>";
   }
   function vercelAccountText(stats, key) {
     if (!stats || !stats.account) return "—";
@@ -2524,7 +2524,7 @@
         actions: entry.url ? "<button type=\"button\" class=\"secondary\" data-wopen=\"" + C.escapeHtml(entry.url) + "\">打开</button>" : "",
       });
     }
-    return C.record({ id: entry.id, title: entry.title || entry.id, facts: [["ID", "<span class=\"copy-text\" data-copy=\"" + C.escapeHtml(entry.id) + "\" data-label=\"" + C.escapeHtml(entry.id) + "\" title=\"点击复制\">" + C.escapeHtml(entry.id) + "</span>"]] });
+    return C.record({ id: entry.id, title: entry.title || entry.id, facts: [["ID", "<span class=\"copy-text\" tabindex=\"0\" role=\"button\" data-copy=\"" + C.escapeHtml(entry.id) + "\" data-label=\"" + C.escapeHtml(entry.id) + "\" title=\"点击复制\">" + C.escapeHtml(entry.id) + "</span>"]] });
   }
   function copyWorkerConfig(item, btn) {
     btn.disabled = true;

@@ -401,7 +401,7 @@
       bodyHtml:
         C.manageInfoHead({ icon: "lock", title: item.name, sub: "外部指引 · " + providerName(item.provider_id) }) +
         '<div class="manage-info-card"><dl class="kv">' +
-        "<div><dt>引用</dt><dd><span class=\"copy-text mono guide-ref\" data-copy=\"" + esc(item.ref) + "\" title=\"点击复制\">" + esc(item.ref) + '</span> <button type="button" class="copy-btn" data-copy="' + esc(item.ref) + '">复制</button></dd></div>' +
+        "<div><dt>引用</dt><dd><span class=\"copy-text mono guide-ref\" tabindex=\"0\" role=\"button\" data-copy=\"" + esc(item.ref) + "\" title=\"点击复制\">" + esc(item.ref) + '</span> <button type="button" class="copy-btn" data-copy="' + esc(item.ref) + '">复制</button></dd></div>' +
         "<div><dt>用途</dt><dd>" + esc(item.purpose || "未填写") + "</dd></div>" +
         "<div><dt>状态</dt><dd>" + (item.enabled ? "已启用" : "已停用") + "</dd></div>" +
         "</dl></div>" +
