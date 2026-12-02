@@ -685,7 +685,7 @@ function readName(value: unknown, label: string): string {
 }
 
 function readColor(value: unknown): string {
-  if (value == null) return "#D97757";
+  if (value == null) return "#CC785C";
   if (typeof value !== "string" || !/^#[0-9a-fA-F]{6}$/.test(value.trim())) throw new CalError(400, "颜色格式不正确");
   return value.trim();
 }

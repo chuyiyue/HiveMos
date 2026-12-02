@@ -51,32 +51,27 @@
 
   // 渲染一整张矩阵：普通域在前、高级域在后，全是同一种勾选框，没有
   // 只读灰化和上限钳制——管理员勾什么，应用就是什么权限。
-  function matrixHtml() {
-    let html = "";
-    html += "<div class=\"oauth-matrix\">";
-    html += "<span class=\"mhead mname\">功能</span><span class=\"mhead\">读取</span><span class=\"mhead\">写入</span>";
-    for (const key of domains) {
-      html +=
-        "<span>" + esc(DOMAIN_LABELS[key] || key) + "</span>" +
-        "<label><input type=\"checkbox\" data-m=\"conn\" data-key=\"" + esc(key) + "\" data-op=\"read\"></label>" +
-        "<label><input type=\"checkbox\" data-m=\"conn\" data-key=\"" + esc(key) + "\" data-op=\"write\"></label>";
-    }
-    html += "</div>";
-    if (advancedKeys.length) {
-      html += "<div style=\"font-weight:700;margin:14px 0 6px\">高级权限</div>";
-      html += "<div class=\"oauth-matrix\">";
-      html += "<span class=\"mhead mname\">功能</span><span class=\"mhead\">读取</span><span class=\"mhead\">写入</span>";
-      for (const key of advancedKeys) {
-        html +=
-          "<span>" + esc(ADV_LABELS[key] || key) + "</span>" +
-          "<label><input type=\"checkbox\" data-m=\"conn-adv\" data-key=\"" + esc(key) + "\" data-op=\"read\"></label>" +
-          "<label><input type=\"checkbox\" data-m=\"conn-adv\" data-key=\"" + esc(key) + "\" data-op=\"write\"></label>";
+  function matrixHtml(keys, labels, mode) {
+    let html = '<div class="oauth-matrix perm-mgrid">' +
+      '<div class="perm-mrow perm-mhead"><span class="perm-mname">功能</span>' +
+      '<span class="perm-mcol">读取</span><span class="perm-mcol">写入</span></div>';
+    for (const key of keys) {
+      const label = esc(labels[key] || key);
+      html += '<div class="perm-mrow"><span class="perm-mname">' + label + '</span>';
+      for (const [op, title] of [["read", "读取"], ["write", "写入"]]) {
+        html += '<label class="perm-check"><input type="checkbox" data-m="' + mode +
+          '" data-key="' + esc(key) + '" data-op="' + op + '" aria-label="' + label + ' · ' + title + '"></label>';
       }
       html += "</div>";
     }
-    return html;
+    return html + "</div>";
   }
-  if (matrixEl) matrixEl.innerHTML = matrixHtml();
+  if (matrixEl) {
+    matrixEl.innerHTML = matrixHtml(domains, DOMAIN_LABELS, "conn") +
+      (advancedKeys.length
+        ? '<div class="oauth-sec-title">高级权限</div>' + matrixHtml(advancedKeys, ADV_LABELS, "conn-adv")
+        : "");
+  }
   if (appNameInput) appNameInput.value = page.appName || "";
 
   function syncMatrix() {

@@ -1146,7 +1146,10 @@
     if (state.backupPending) {
       return '<p class="subtle">正在读取备份状态</p>';
     }
+    var github = backupTargetOf("github");
+    var webdav = backupTargetOf("webdav");
     return (
+      ((github && github.has_token) || (webdav && webdav.has_password) ? C.credentialNotice() : "") +
       '<div class="stack" id="backup-status"><h3>备份状态</h3>' +
         backupStatusBlock() +
         "</div>" +

@@ -788,7 +788,7 @@
       "<button type=\"button\" class=\"danger\" data-confirm-delete data-totp-delete=\"" + esc(entry.id) + "\">删除</button>" +
       "<button type=\"button\" data-totp-save>保存</button>" +
       "</div>";
-    var ctrl = C.openManageDialog({ title: entry.issuer || "验证码", size: "sm", bodyHtml: body });
+    var ctrl = C.openManageDialog({ title: entry.issuer || "验证码", size: "sm", bodyHtml: C.credentialNotice() + body });
     var dialog = ctrl.dialog;
     C.refreshSelects(dialog);
     wireFormBits(dialog, null);

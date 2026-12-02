@@ -2397,6 +2397,15 @@
     });
   }
 
+  function credentialNotice() {
+    try {
+      if (localStorage.getItem("hivemos-credential-notice:" + location.pathname)) return "";
+    } catch (_) {}
+    return '<div class="callout info credential-notice">' +
+      '<span>凭据以明文显示，每次查看都会写入访问记录</span>' +
+      '<button type="button" class="ghost" data-dismiss-credential-notice aria-label="关闭凭据提示">×</button></div>';
+  }
+
   function copyText(value) {
     if (navigator.clipboard && window.isSecureContext) {
       return navigator.clipboard.writeText(value);
@@ -2690,13 +2699,12 @@
     return ctrl;
   }
 
-    // Info zones (record manage targets) are focusable buttons: Enter and
-  // Space open the management dialog through the page click delegation.
+  // Route keyboard activation of focusable record and copy targets through click.
   document.addEventListener("keydown", function (event) {
     if (event.key !== "Enter" && event.key !== " ") return;
     var target = event.target;
     if (!(target instanceof Element)) return;
-    if (!target.hasAttribute("data-manage")) return;
+    if (!target.matches("[data-manage], .copy-text[data-copy][role=button]")) return;
     event.preventDefault();
     target.click();
   });
@@ -2704,24 +2712,38 @@
   document.addEventListener("click", function (event) {
     var target = event.target;
     if (!(target instanceof Element)) return;
+    if (target.closest("[data-dismiss-credential-notice]")) {
+      try {
+        localStorage.setItem("hivemos-credential-notice:" + location.pathname, "1");
+      } catch (_) {}
+      document.querySelectorAll(".credential-notice").forEach(function (notice) { notice.remove(); });
+      return;
+    }
     var button = target.closest("[data-copy]");
     if (!button) return;
     var value = button.getAttribute("data-copy") || "";
-    var label = button.getAttribute("data-label") || "复制";
+    var isCopyText = button.classList.contains("copy-text");
+    var label = button.getAttribute("data-label") ||
+      (isCopyText ? (button._copyOriginal ?? button.textContent) : "复制");
+    function showFeedback(message, copied) {
+      if ((button.getAttribute("data-copy") || "") !== value) return;
+      button._copyOriginal = label;
+      button.textContent = message;
+      button.classList.toggle("is-copied", copied);
+      window.clearTimeout(button._copyTimer);
+      button._copyTimer = window.setTimeout(function () {
+        if ((button.getAttribute("data-copy") || "") === value) button.textContent = label;
+        button.classList.remove("is-copied");
+        delete button._copyOriginal;
+      }, isCopyText && copied ? 1200 : 1500);
+    }
     copyText(value).then(
       function () {
-        button.textContent = "已复制";
-        window.clearTimeout(button._copyTimer);
-        button._copyTimer = window.setTimeout(function () {
-          button.textContent = label;
-        }, 1500);
+        if (isCopyText) toast("已复制");
+        showFeedback(isCopyText ? "已复制 ✓" : "已复制", isCopyText);
       },
       function () {
-        button.textContent = "请手动复制";
-        window.clearTimeout(button._copyTimer);
-        button._copyTimer = window.setTimeout(function () {
-          button.textContent = label;
-        }, 1500);
+        showFeedback("请手动复制", false);
       },
     );
   });
@@ -3235,6 +3257,7 @@
     openGroupManager: openGroupManager,
     openMenu: openMenu,
     copyText: copyText,
+    credentialNotice: credentialNotice,
     openManageDialog: openManageDialog,
     closeCurrentOverlay: closeCurrentOverlay,
     openSidePanel: openSidePanel,

@@ -147,7 +147,7 @@
         "<div><dt>更新时间</dt><dd>" + C.escapeHtml(C.formatMinute(item.updated_at) || "未知") + "</dd></div>" +
         "</dl>" +
         "<h3 class=\"manage-subhead\">内容</h3>" +
-        "<p>" + C.escapeHtml(excerptOf(item.content)) + "</p>" +
+        "<p class=\"prose\">" + C.escapeHtml(excerptOf(item.content)) + "</p>" +
         "<h3 class=\"manage-subhead\">权重</h3>" +
         "<label>权重（0–100，组内高权重排前面，不改变置顶）<input name=\"mem-weight\" type=\"number\" min=\"0\" max=\"100\" step=\"1\" value=\"" + (item.weight || 0) + "\" /></label>" +
         "<div class=\"manage-actions\">" +

@@ -649,7 +649,7 @@ img, svg, video, canvas { max-width: 100%; }
 }
 
 /* 保险库「验证码」页签：卡片只留图标、名称账号、验证码、倒计时圆环。
-   陶土橙只用于主按钮、选中分组与最后 5 秒状态；颜色全部取现有变量。 */
+   最后 5 秒使用危险色；颜色全部取现有变量。 */
 .totp-wrap { display: grid; gap: 12px; }
 .totp-banner {
   margin: 0;
@@ -681,7 +681,7 @@ img, svg, video, canvas { max-width: 100%; }
   background: var(--surface);
   padding: 14px 16px;
 }
-.totp-card.is-danger { background: var(--accent-soft); }
+.totp-card.is-danger { background: var(--danger-soft); }
 .totp-card-main { display: grid; gap: 10px; outline: none; border-radius: var(--r-md); }
 .totp-card-main:focus-visible { box-shadow: 0 0 0 3px var(--focus-ring); }
 .totp-card-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -731,7 +731,7 @@ img, svg, video, canvas { max-width: 100%; }
 .totp-ring circle { fill: none; stroke-width: 3; }
 .totp-ring-bg { stroke: var(--border); }
 .totp-ring-arc { stroke: var(--text-3); stroke-linecap: round; stroke-dasharray: 100; transition: stroke-dashoffset 0.2s linear; }
-.totp-card.is-danger .totp-ring-arc { stroke: var(--accent); }
+.totp-card.is-danger .totp-ring-arc { stroke: var(--danger); }
 .totp-ring-secs {
   position: absolute;
   inset: 0;

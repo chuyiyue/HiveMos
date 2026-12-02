@@ -121,7 +121,7 @@
   // 与服务器卡片 IP 相同：data-copy / data-label 都是完整值，视觉省略由 .copy-text 负责。
   function copyValueHtml(value) {
     var shown = C.escapeHtml(value);
-    return "<span class=\"copy-text\" data-copy=\"" + shown + "\" data-label=\"" + shown + "\" title=\"点击复制\">" + shown + "</span>";
+    return "<span class=\"copy-text\" tabindex=\"0\" role=\"button\" data-copy=\"" + shown + "\" data-label=\"" + shown + "\" title=\"点击复制\">" + shown + "</span>";
   }
 
   function findGateway(id) {
@@ -304,6 +304,7 @@
         size: "sm",
         title: item.name,
         bodyHtml:
+          C.credentialNotice() +
           C.manageInfoHead({ icon: "lock", title: item.name, sub: "保险库" }) + entryManageBody(item),
       })
     );
@@ -316,6 +317,7 @@
         size: "sm",
         title: item.name,
         bodyHtml:
+          (item.tail ? C.credentialNotice() : "") +
           C.manageInfoHead({ icon: "gateway", title: item.name, sub: "模型网关" }) +
           "<div class=\"manage-info-card\"><dl class=\"kv\">" +
           vaultFact("协议", item.proto || "未填写") +
@@ -471,6 +473,7 @@
         size: "sm",
         title: item.address,
         bodyHtml:
+          (emailSecretSet(item) ? C.credentialNotice() : "") +
           C.manageInfoHead({ icon: "lock", title: item.address, sub: "邮箱", titleSuffix: " " + C.badge(emailTypeLabel(item)) }) +
           "<div class=\"manage-info-card\"><dl class=\"kv\">" +
           vaultFact("用途", item.purpose || "未标注") +
@@ -640,6 +643,7 @@
     var gatewayBody = gatewaysGroupedBody();
     var gatewayHtml =
       "<div class=\"stack\">" +
+      (GATEWAYS && GATEWAYS.some(function (item) { return item.tail; }) ? C.credentialNotice() : "") +
       gatewayBody +
       C.section("模型路由", "", C.emptyState("还没有路由规则", "")) +
       C.section("用量", "", C.emptyState("还没有用量数据", "")) +
@@ -757,7 +761,7 @@
     var revealedPassword = null;
     var ctrl = C.openFormDialog({
       title: editing ? "编辑条目" : "添加条目",
-      bodyHtml: secretFields(item),
+      bodyHtml: (editing && item.tail ? C.credentialNotice() : "") + secretFields(item),
       submitLabel: editing ? "保存" : "添加",
       onSubmit: function (ctrl) {
         var name = val(ctrl, "name");
@@ -847,7 +851,7 @@
     var revealedKey = null;
     var ctrl = C.openFormDialog({
       title: editing ? "编辑网关" : "添加网关",
-      bodyHtml: gatewayFields(item),
+      bodyHtml: (editing && item.tail ? C.credentialNotice() : "") + gatewayFields(item),
       submitLabel: editing ? "保存" : "添加",
       onSubmit: function (ctrl) {
         var name = val(ctrl, "name");
@@ -1008,7 +1012,7 @@
     var revealedSecret = null;
     var ctrl = C.openFormDialog({
       title: editing ? "编辑邮箱" : "添加邮箱",
-      bodyHtml: emailFields(item),
+      bodyHtml: (editing && emailSecretSet(item) ? C.credentialNotice() : "") + emailFields(item),
       submitLabel: editing ? "保存" : "添加",
       onSubmit: function (ctrl) {
         var address = val(ctrl, "address");
@@ -1088,7 +1092,7 @@
         return;
       }
       var value = result.data.reveal.value;
-      ctrl.setBody(C.record({
+      ctrl.setBody((value ? C.credentialNotice() : "") + C.record({
         id: item.id,
         title: item.name,
         facts: [

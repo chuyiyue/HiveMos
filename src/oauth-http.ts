@@ -197,20 +197,13 @@ function pageShell(title: string, bodyHtml: string, scriptJson?: string): Respon
     "<style>\n" +
     ".oauth-wrap{max-width:520px;margin:0 auto;padding:28px 16px 72px}\n" +
     ".oauth-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}\n" +
-    ".oauth-head img{width:40px;height:40px;border-radius:10px}\n" +
-    ".oauth-head h1{font-size:22px;margin:0}\n" +
-    ".oauth-sub{margin:6px 0 18px;line-height:1.6}\n" +
-    ".oauth-card{border:1px solid rgba(128,128,128,.35);border-radius:12px;padding:14px;margin:0 0 12px}\n" +
-    ".oauth-card label{display:block;font-weight:600;margin-bottom:6px}\n" +
-    ".oauth-card .hint{font-weight:400}\n" +
-    ".oauth-wrap input[type=text],.oauth-wrap textarea,.oauth-wrap select{width:100%;box-sizing:border-box;padding:9px 10px;border-radius:8px;border:1px solid rgba(128,128,128,.45);background:transparent;color:inherit;font:inherit}\n" +
-    ".oauth-matrix{display:grid;grid-template-columns:1fr 52px 52px;gap:6px 8px;align-items:center}\n" +
-    ".oauth-matrix .mhead{font-weight:600;text-align:center}\n" +
-    ".oauth-matrix .mname{text-align:left}\n" +
-    ".oauth-matrix label{text-align:center;margin:0}\n" +
-    ".oauth-matrix input[type=checkbox]{width:20px;height:20px}\n" +
+    ".oauth-head img{width:40px;height:40px;border-radius:var(--r-lg)}\n" +
+    ".oauth-head h1{font-family:var(--font-serif);font-size:var(--fs-xl);margin:0}\n" +
+    ".oauth-sub{margin:6px 0 18px;line-height:var(--lh-normal);color:var(--text-2)}\n" +
+    ".oauth-card{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:14px;margin:0 0 12px}\n" +
+    ".oauth-wrap input[type=text],.oauth-wrap textarea,.oauth-wrap select{width:100%;box-sizing:border-box;padding:9px 10px;border-radius:var(--r-md);border:1px solid var(--field-border);background:var(--field-bg);color:inherit;font:inherit}\n" +
     ".oauth-foot{display:flex;gap:10px;margin-top:20px}\n" +
-    ".oauth-foot button{flex:1;padding:12px;border-radius:10px;font:inherit;cursor:pointer}\n" +
+    ".oauth-foot button{flex:1}\n" +
     ".oauth-msg{min-height:1.4em;margin-top:12px}\n" +
     ".oauth-sec-title{font-weight:700;margin:20px 0 8px}\n" +
     "</style>\n</head>\n<body>\n<main class=\"oauth-wrap\">\n" +
@@ -296,7 +289,7 @@ async function authorizePage(request: Request, env: Env): Promise<Response> {
     "<div class=\"oauth-sec-title\">这个应用的权限</div>" +
     "<div class=\"oauth-card\"><div id=\"permMatrix\"></div>" +
     "<p class=\"hint\">勾选的就是这个应用的全部权限，随时可以在 Agents 板块的「应用」页签里修改</p></div>" +
-    "<div class=\"oauth-foot\"><button type=\"button\" id=\"denyBtn\">拒绝</button>" +
+    "<div class=\"oauth-foot\"><button type=\"button\" id=\"denyBtn\" class=\"secondary\">拒绝</button>" +
     "<button type=\"button\" id=\"allowBtn\">允许访问</button></div>" +
     "<p class=\"oauth-msg\" id=\"msg\" role=\"status\"></p>";
   return pageShell("应用授权", body, scriptJson);

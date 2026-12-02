@@ -792,6 +792,31 @@ dialog.side-panel[open] { animation: side-panel-in 0.22s ease; }
 .kv dd .fact-note,
 .card-meta dd .fact-note { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .copy-text:hover { color: var(--text); text-decoration: underline; }
+.copy-text[data-copy] {
+  position: relative;
+  padding: 4px 3em 4px 8px;
+  border-radius: var(--r-sm);
+  background: var(--bg-sunken);
+  font: var(--fs-sm)/var(--lh-normal) var(--font-mono);
+}
+.copy-text[data-copy]::after {
+  content: "复制";
+  position: absolute;
+  inset-inline-end: 8px;
+  color: var(--text-3);
+  font-family: var(--font-sans);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+.copy-text[data-copy]:is(:hover, :focus-visible) { color: var(--text); text-decoration: underline; }
+.copy-text[data-copy]:is(:hover, :focus-visible)::after { opacity: 1; }
+.copy-text[data-copy].is-copied { color: var(--success-text); text-decoration: none; }
+.copy-text[data-copy].is-copied::after { opacity: 0; }
+
+.credential-notice { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.credential-notice .ghost { flex: none; color: inherit; }
+
 
 .pager { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 14px; }
 .pager-size { display: inline-flex; align-items: center; gap: 6px; color: var(--text-2); font-size: var(--fs-sm); }
@@ -855,7 +880,10 @@ a.alert-row:hover { background: var(--surface-hover); }
 .mem-card { position: relative; }
 .mem-card .record-info { padding-right: 42px; min-height: 52px; }
 .mem-card .pin-btn { position: absolute; top: 8px; right: 8px; }
-.mem-one-line {
+.lede.mem-one-line {
+  font-family: var(--font-serif);
+  font-size: var(--fs-read);
+  line-height: var(--lh-read);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;

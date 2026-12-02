@@ -764,7 +764,8 @@
     var workerTokenOriginal = null;
     var dlg = C.openFormDialog({
       title: (editing ? "编辑" : "添加") + TITLE_FOR[kind],
-      bodyHtml: itemFields(kind, item),
+      bodyHtml: (editing && ((kind === "server" && item.ssh_tail) ||
+        (kind === "worker" && item.api_token_tail)) ? C.credentialNotice() : "") + itemFields(kind, item),
       submitLabel: editing ? "保存" : "添加",
       onSubmit: function (ctrl) {
         var name = val(ctrl, "name");
@@ -974,7 +975,7 @@
     var serverSecretOriginal = null;
     var ctrl = C.openFormDialog({
       title: (editing ? "编辑" : "添加") + "服务器",
-      bodyHtml: serverFields(item),
+      bodyHtml: (editing && item.ssh_tail ? C.credentialNotice() : "") + serverFields(item),
       submitLabel: editing ? "保存" : "添加",
       onSubmit: function (c) {
         var ip = val(c, "ip");
@@ -1611,7 +1612,7 @@
 
   function copyValueHtml(value) {
     var shown = C.escapeHtml(value);
-    return "<span class=\"copy-text\" data-copy=\"" + shown + "\" data-label=\"" + shown + "\" title=\"点击复制\">" + shown + "</span>";
+    return "<span class=\"copy-text\" tabindex=\"0\" role=\"button\" data-copy=\"" + shown + "\" data-label=\"" + shown + "\" title=\"点击复制\">" + shown + "</span>";
   }
 
   function connCredInner(conn, kick) {
@@ -1935,6 +1936,7 @@
     var cid = C.escapeHtml(conn.id);
     return (
       '<div class="conn-detail">' +
+      C.credentialNotice() +
       C.manageInfoHead({
         iconHtml: HMIcons.svg(connProviderIconId(conn), "icon"),
         title: conn.name,
@@ -2395,7 +2397,7 @@
           ["密码", C.escapeHtml(value || "无")],
           ["更新时间", C.escapeHtml(C.formatMinute(item.updated_at) || "—")],
         ];
-        ctrl.setBody(secretHtml + C.record({ id: item.id, title: item.name, facts: facts }));
+        ctrl.setBody((value ? C.credentialNotice() : "") + secretHtml + C.record({ id: item.id, title: item.name, facts: facts }));
       })
       .catch(function () {
         ctrl.setBody(C.emptyState("读取失败", "网络异常，请重试"));
@@ -2602,6 +2604,7 @@
           "<div><dt>域名数量</dt><dd>" + workerStatSpan(item, "zones") + "</dd></div>";
       var stats = "<div class=\"manage-info-card\"><dl class=\"kv\">" + statRows + "</dl></div>";
       pane.innerHTML =
+        (item.api_token_tail ? C.credentialNotice() : "") +
         "<div class=\"manage-info-card\"><dl class=\"kv\">" + facts + "</dl></div>" + stats +
         "<div class=\"manage-actions\">" +
         "<button type=\"button\" class=\"secondary\" data-mact=\"group\" data-kind=\"worker\" data-id=\"" + id + "\">设置分组</button>" +
@@ -3441,6 +3444,7 @@
     var hours = conn.auto_interval_hours == null ? 0 : conn.auto_interval_hours;
     return (
       '<div class="conn-detail">' +
+      C.credentialNotice() +
       C.manageInfoHead({ iconHtml: HMIcons.svg("icon-plug", "icon"), title: conn.name || "未命名连接", sub: "" }) +
       '<dl class="kv">' + rows.map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>"; }).join("") + "</dl>" +
       '<div class="manage-actions">' +

@@ -453,7 +453,7 @@
       title: item.name,
       status: item.kind === "mirror" ? "idle" : "active",
       lede: item.kind === "mirror" ? "只读 · 外部订阅" : "",
-      extra: "<span class=\"cal-dot\" style=\"background:" + C.escapeHtml(item.color || "#D97757") + "\"></span>",
+      extra: "<span class=\"cal-dot\" style=\"background:" + C.escapeHtml(item.color || "#CC785C") + "\"></span>",
       facts: facts,
       manage: "cal:" + item.id,
     });
@@ -488,7 +488,7 @@
       var chips = "";
       (byDay[key] || []).slice(0, 3).forEach(function (inst) {
         var owner = calById(inst.calendar_id);
-        var color = owner ? owner.color : "#D97757";
+        var color = owner ? owner.color : "#CC785C";
         chips += "<span class=\"cal-event\" data-event-key=\"" + C.escapeHtml(instKey(inst)) + "\" style=\"background:" + C.escapeHtml(color) + "2e;border-left:3px solid " + C.escapeHtml(color) + "\">" + C.escapeHtml(inst.title) + "</span>";
       });
       if ((byDay[key] || []).length > 3) chips += "<span class=\"cal-more\">还有 " + ((byDay[key] || []).length - 3) + " 条</span>";
@@ -572,7 +572,7 @@
       bodyHtml:
         "<label>类型<select name=\"kind\"><option value=\"native\">新建日历</option><option value=\"mirror\">订阅外部日历</option><option value=\"import\">导入 ICS</option></select></label>" +
         "<label>名称<input name=\"name\" maxlength=\"80\" autocomplete=\"off\" /></label>" +
-        "<div data-kind-fields=\"native import\"><label>颜色<input name=\"color\" maxlength=\"7\" value=\"#D97757\" autocomplete=\"off\" /></label>" +
+        "<div data-kind-fields=\"native import\"><label>颜色<input name=\"color\" maxlength=\"7\" value=\"#CC785C\" autocomplete=\"off\" /></label>" +
         "<label>时区<input name=\"timezone\" maxlength=\"64\" value=\"" + C.escapeHtml(browserTz) + "\" autocomplete=\"off\" /></label></div>" +
         "<div data-kind-fields=\"mirror\" hidden><label>ICS 订阅链接<input name=\"source_url\" maxlength=\"2000\" autocomplete=\"off\" placeholder=\"https://…\" /></label></div>" +
         "<div data-kind-fields=\"import\" hidden><label>ICS 内容<textarea name=\"ics\" rows=\"6\" placeholder=\"把 .ics 文件内容粘贴到这里\"></textarea></label>" +
@@ -615,7 +615,7 @@
           return;
         }
         c.setBusy(true);
-        api("POST", "/api/calendar/calendars", { name: name, kind: "native", color: val(c, "color") || "#D97757", timezone: val(c, "timezone") || browserTz }).then(function (res) {
+        api("POST", "/api/calendar/calendars", { name: name, kind: "native", color: val(c, "color") || "#CC785C", timezone: val(c, "timezone") || browserTz }).then(function (res) {
           c.setBusy(false);
           if (!res.data.ok) { c.setError(res.data.error || "添加失败"); return; }
           setNotice("日历已添加", false);
@@ -654,7 +654,7 @@
       title: "编辑日历",
       bodyHtml:
         "<label>名称<input name=\"name\" maxlength=\"80\" value=\"" + C.escapeHtml(item.name) + "\" autocomplete=\"off\" /></label>" +
-        "<label>颜色<input name=\"color\" maxlength=\"7\" value=\"" + C.escapeHtml(item.color || "#D97757") + "\" autocomplete=\"off\" /></label>" +
+        "<label>颜色<input name=\"color\" maxlength=\"7\" value=\"" + C.escapeHtml(item.color || "#CC785C") + "\" autocomplete=\"off\" /></label>" +
         "<label>时区<input name=\"timezone\" maxlength=\"64\" value=\"" + C.escapeHtml(item.timezone || browserTz) + "\" autocomplete=\"off\" /></label>",
       submitLabel: "保存",
       onSubmit: function (c) {
