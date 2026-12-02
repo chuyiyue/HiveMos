@@ -191,7 +191,7 @@ function pageShell(title: string, bodyHtml: string, scriptJson?: string): Respon
     "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n" +
     "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n" +
     "<title>" + escapeHtml(title) + " · HiveMos</title>\n" +
-    "<link rel=\"icon\" href=\"/logo.png\">\n" +
+    "<link rel=\"icon\" href=\"/logo-mark.png\">\n" +
     "<link rel=\"stylesheet\" href=\"/style.css\">\n" +
     "<script src=\"/theme-boot.js\"></script>\n" +
     "<style>\n" +
@@ -226,7 +226,7 @@ function pageShell(title: string, bodyHtml: string, scriptJson?: string): Respon
 function authorizeErrorPage(description: string): Response {
   return pageShell(
     "应用授权",
-    "<div class=\"oauth-head\"><img src=\"/logo.png\" alt=\"\"><h1>应用授权</h1></div>" +
+    "<div class=\"oauth-head\"><img src=\"/logo-mark.png\" alt=\"\"><h1>应用授权</h1></div>" +
       "<p class=\"oauth-sub\">这个授权请求无法继续：" + escapeHtml(description) + "</p>" +
       "<p class=\"oauth-sub\">请回到发起授权的客户端，重新发起一次</p>",
   );
@@ -286,7 +286,7 @@ async function authorizePage(request: Request, env: Env): Promise<Response> {
   };
   const scriptJson = JSON.stringify(payload).replaceAll("<", "\\u003c");
   const body =
-    "<div class=\"oauth-head\"><img src=\"/logo.png\" alt=\"\"><h1>应用授权</h1></div>" +
+    "<div class=\"oauth-head\"><img src=\"/logo-mark.png\" alt=\"\"><h1>应用授权</h1></div>" +
     "<p class=\"oauth-sub\"><strong>" + escapeHtml(client.client_name) + "</strong>" +
     (clientHost ? "（" + escapeHtml(clientHost) + "）" : "") +
     " 正在请求创建一个应用，代表它访问你的 HiveMos</p>" +
