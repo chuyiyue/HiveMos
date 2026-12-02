@@ -477,10 +477,6 @@ img, svg, video, canvas { max-width: 100%; }
   .system-facts { grid-template-columns: 1fr; }
 
 
-  .settings { grid-template-columns: 1fr; }
-
-  .settings-nav { display: none; }
-
   .settings-section {
     padding: var(--space-4);
     border: 1px solid var(--border);
@@ -498,7 +494,7 @@ img, svg, video, canvas { max-width: 100%; }
 /* System management: settings-center layout (left anchors, right config). */
 .settings {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: 220px minmax(0, 1fr);
   gap: 24px;
   align-items: start;
 }
@@ -530,8 +526,8 @@ img, svg, video, canvas { max-width: 100%; }
 
 .settings-nav a.is-active,
 .settings-nav a[aria-current="true"] {
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  background: var(--bg-sunken);
+  color: var(--text);
   font-weight: 600;
 }
 
@@ -549,7 +545,29 @@ img, svg, video, canvas { max-width: 100%; }
 }
 
 .settings-section:target {
-  box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow-1);
+  border-color: var(--border-strong);
+}
+
+/* Mobile: nav becomes a horizontal scrollable anchor row at the top
+   of the content (not sticky, no drawer). Placed after the base
+   .settings-nav rules so it wins at equal specificity. */
+@media (max-width: 639px) {
+  .settings { grid-template-columns: 1fr; }
+  .settings-nav {
+    position: static;
+    display: flex;
+    gap: 4px;
+    padding: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .settings-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .settings-nav a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
 }
 
 /* 功能设置：两项并排一行（对应 SMSinBox /users 的 feature 区），窄屏落成

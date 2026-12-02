@@ -240,22 +240,6 @@
     }, 2800);
   }
 
-  function panel(id, title, body) {
-    return (
-      '<section id="' +
-      id +
-      '" class="settings-section panel stack" aria-labelledby="' +
-      id +
-      '-title"><h2 id="' +
-      id +
-      '-title">' +
-      C.escapeHtml(title) +
-      "</h2>" +
-      body +
-      "</section>"
-    );
-  }
-
   function accountCallouts() {
     var html = "";
     if (state.accountError) {
@@ -269,16 +253,14 @@
 
   function accountPanel() {
     if (state.accountPending) {
-      return panel("account-panel", "管理员账号", '<p class="subtle">正在读取账号信息</p>');
+      return '<p class="subtle">正在读取账号信息</p>';
     }
     if (state.accountLoadError) {
-      return panel(
-        "account-panel",
-        "管理员账号",
+      return (
         '<p class="callout danger" role="alert">' +
           C.escapeHtml(state.accountLoadError) +
           "</p>" +
-          '<div class="row-actions"><button type="button" data-action="reload-account">重试</button></div>',
+          '<div class="row-actions"><button type="button" data-action="reload-account">重试</button></div>'
       );
     }
     var profile = state.profile || {};
@@ -300,9 +282,7 @@
         ["角色", C.escapeHtml(roleText(profile.role))],
         ["创建时间", C.escapeHtml(created)],
       ]);
-    return panel(
-      "account-panel",
-      "管理员账号",
+    return (
       accountCallouts() +
         '<div class="account-cols"><div class="stack account-col">' +
         profileForm +
@@ -310,7 +290,7 @@
         totpPanel() +
         githubPanel() +
         passwordForm() +
-        "</div></div>",
+        "</div></div>"
     );
   }
 
@@ -644,7 +624,7 @@
 
   function sessionsPanel() {
     if (state.sessionsPending) {
-      return panel("sessions-panel", "会话管理", '<p class="subtle">正在读取会话列表</p>');
+      return '<p class="subtle">正在读取会话列表</p>';
     }
     var others = state.sessions.some(function (item) {
       return !item.current;
@@ -663,10 +643,8 @@
       '<button type="button" class="ghost" data-action="refresh-sessions"' +
       (state.busy ? " disabled" : "") +
       ">刷新列表</button></div>";
-    return panel(
-      "sessions-panel",
-      "会话管理",
-      '<div class="confirm-slot" data-confirm-for="revoke-others"></div>' + error + list + actions,
+    return (
+      '<div class="confirm-slot" data-confirm-for="revoke-others"></div>' + error + list + actions
     );
   }
 
@@ -732,7 +710,7 @@
         })
         .join("") +
       "</dl>";
-    return panel("system-panel", "系统信息", body);
+    return body;
   }
 
   function featureDirty() {
@@ -770,7 +748,7 @@
 
   function featuresPanel() {
     if (state.featuresPending) {
-      return panel("features-panel", "功能设置", '<p class="subtle">正在读取功能设置</p>');
+      return '<p class="subtle">正在读取功能设置</p>';
     }
     var dirty = featureDirty();
     var body =
@@ -794,7 +772,7 @@
       (dirty ? "" : " hidden") +
       ">有改动尚未保存</span></div>" +
       "</form>";
-    return panel("features-panel", "功能设置", body);
+    return body;
   }
 
   function setCronInterval(control) {
@@ -1168,16 +1146,14 @@
 
   function backupPanel() {
     if (state.backupPending) {
-      return panel("backup-panel", "同步与备份", '<p class="subtle">正在读取备份状态</p>');
+      return '<p class="subtle">正在读取备份状态</p>';
     }
-    return panel(
-      "backup-panel",
-      "同步与备份",
+    return (
       '<div class="stack" id="backup-status"><h3>备份状态</h3>' +
         backupStatusBlock() +
         "</div>" +
         backupTargets() +
-        backupAutoPanel(),
+        backupAutoPanel()
     );
   }
 
@@ -1445,24 +1421,64 @@
     });
   }
 
-  // 无左侧导航的堆叠版式（管理员账号 / 会话管理 / 功能设置 / 同步与备份 / 系统信息）
-  function settingsLayout() {
-    return (
-      '<div class="settings"><div class="settings-body">' +
-      accountPanel() +
-      sessionsPanel() +
-      featuresPanel() +
-      backupPanel() +
-      systemPanel() +
-      "</div></div>"
-    );
+  var settingsNav = document.querySelector(".settings-nav");
+  var settingsLinks = Array.from(settingsNav.querySelectorAll("a"));
+  var settingsSections = settingsLinks.map(function (link) {
+    return document.getElementById(link.hash.slice(1));
+  });
+  var navFrame = 0;
+
+  function updateSettingsNav() {
+    navFrame = 0;
+    var offset = parseFloat(getComputedStyle(settingsSections[0]).scrollMarginTop);
+    var activeIndex = 0;
+    settingsSections.forEach(function (section, index) {
+      if (section.getBoundingClientRect().top <= offset + 1) activeIndex = index;
+    });
+    // The last section can never cross the offset line when the page
+    // ends before it reaches the top: pin it once scrolled to bottom.
+    var doc = document.documentElement;
+    if (
+      window.scrollY > 0 &&
+      doc.scrollHeight > window.innerHeight + 1 &&
+      window.scrollY + window.innerHeight >= doc.scrollHeight - 1
+    ) {
+      activeIndex = settingsSections.length - 1;
+    }
+    settingsLinks.forEach(function (link, index) {
+      var isActive = index === activeIndex;
+      link.classList.toggle("is-active", isActive);
+      if (isActive) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+
+    // Keep the current link visible without scrolling the page on mobile.
+    if (settingsNav.scrollWidth > settingsNav.clientWidth) {
+      var navRect = settingsNav.getBoundingClientRect();
+      var linkRect = settingsLinks[activeIndex].getBoundingClientRect();
+      if (linkRect.left < navRect.left) settingsNav.scrollLeft += linkRect.left - navRect.left;
+      else if (linkRect.right > navRect.right) settingsNav.scrollLeft += linkRect.right - navRect.right;
+    }
+  }
+
+  function scheduleSettingsNav() {
+    if (!navFrame) navFrame = window.requestAnimationFrame(updateSettingsNav);
   }
 
   function render() {
     var active = document.activeElement;
     var activeField = active && active.getAttribute ? active.getAttribute("data-field") : "";
     var selectionStart = active && typeof active.selectionStart === "number" ? active.selectionStart : null;
-    C.mount(C.layout(settingsLayout()));
+    var anchor = settingsSections.find(function (section) {
+      return "#" + section.id === location.hash;
+    });
+    var keepAnchor = anchor &&
+      Math.abs(anchor.getBoundingClientRect().top - parseFloat(getComputedStyle(anchor).scrollMarginTop)) <= 1;
+    [accountPanel, sessionsPanel, featuresPanel, backupPanel, systemPanel].forEach(function (renderPanel, index) {
+      settingsSections[index].querySelector(".settings-section-content").innerHTML = renderPanel();
+    });
+    if (keepAnchor) anchor.scrollIntoView();
+    scheduleSettingsNav();
     bind();
     paintAvatarBits();
     var focusSelector = state.focus;
@@ -2285,6 +2301,10 @@
     event.preventDefault();
     event.returnValue = "";
   });
+
+  window.addEventListener("scroll", scheduleSettingsNav, { passive: true });
+  window.addEventListener("resize", scheduleSettingsNav);
+  window.addEventListener("hashchange", scheduleSettingsNav);
 
   load();
 })();

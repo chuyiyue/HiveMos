@@ -51,7 +51,41 @@
             </button>
           </div>
         </header>
-        <div class="page" id="page"></div>
+        <div class="page" id="page">
+          <div class="settings">
+            <nav class="settings-nav" aria-label="设置分区">
+              <a href="#account-panel" class="is-active" aria-current="location">管理员账号</a>
+              <a href="#sessions-panel">会话管理</a>
+              <a href="#features-panel">功能设置</a>
+              <a href="#backup-panel">同步与备份</a>
+              <a href="#system-panel">系统信息</a>
+            </nav>
+            <div class="settings-body">
+              <section id="account-panel" class="settings-section panel stack" aria-labelledby="account-panel-title">
+                <h2 id="account-panel-title">管理员账号</h2>
+                <div class="stack settings-section-content"></div>
+              </section>
+              <section id="sessions-panel" class="settings-section panel stack" aria-labelledby="sessions-panel-title">
+                <h2 id="sessions-panel-title">会话管理</h2>
+                <div class="stack settings-section-content"></div>
+              </section>
+              <section id="features-panel" class="settings-section panel stack" aria-labelledby="features-panel-title">
+                <h2 id="features-panel-title">功能设置</h2>
+                <div class="stack settings-section-content"></div>
+              </section>
+              <section id="backup-panel" class="settings-section panel stack" aria-labelledby="backup-panel-title">
+                <h2 id="backup-panel-title">同步与备份</h2>
+                <div class="stack settings-section-content"></div>
+              </section>
+              <div class="settings-end">
+                <section id="system-panel" class="settings-section panel stack" aria-labelledby="system-panel-title">
+                  <h2 id="system-panel-title">系统信息</h2>
+                  <div class="stack settings-section-content"></div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
     <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
