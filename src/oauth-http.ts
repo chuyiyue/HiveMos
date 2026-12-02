@@ -198,7 +198,7 @@ function pageShell(title: string, bodyHtml: string, scriptJson?: string): Respon
     ".oauth-wrap{max-width:520px;margin:0 auto;padding:28px 16px 72px}\n" +
     ".oauth-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}\n" +
     ".oauth-head img{width:40px;height:40px;border-radius:var(--r-lg)}\n" +
-    ".oauth-head h1{font-family:var(--font-serif);font-size:var(--fs-xl);margin:0}\n" +
+    ".oauth-head h1{font-family:var(--font-serif);font-size:var(--fs-2xl);margin:0}\n" +
     ".oauth-sub{margin:6px 0 18px;line-height:var(--lh-normal);color:var(--text-2)}\n" +
     ".oauth-card{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:14px;margin:0 0 12px}\n" +
     ".oauth-wrap input[type=text],.oauth-wrap textarea,.oauth-wrap select{width:100%;box-sizing:border-box;padding:9px 10px;border-radius:var(--r-md);border:1px solid var(--field-border);background:var(--field-bg);color:inherit;font:inherit}\n" +
