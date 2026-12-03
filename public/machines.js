@@ -3216,7 +3216,7 @@
     return (
       '<label>名称<input name="name" maxlength="60" autocomplete="off" placeholder="选填" /></label>' +
       '<label>MiSub 地址<input name="base_url" maxlength="2048" autocomplete="off" placeholder="https://" /></label>' +
-      '<label>令牌<input name="token" maxlength="16384" autocomplete="off" data-1p-ignore="true" data-lpignore="true" data-bwignore="true" placeholder="MiSub 系统设置 → External Management API" /></label>' +
+      '<label>令牌<input name="token" data-secret-input maxlength="16384" autocomplete="off" data-1p-ignore="true" data-lpignore="true" data-bwignore="true" placeholder="MiSub 系统设置 → External Management API" /></label>' +
       '<label>同步间隔（小时，0 为不自动）<input name="auto_interval_hours" type="number" inputmode="numeric" min="0" max="168" step="1" value="0" /></label>'
     );
   }
@@ -3455,7 +3455,7 @@
       '<form data-misub-settings novalidate>' +
       '<label>名称<input name="name" maxlength="60" autocomplete="off" value="' + C.escapeHtml(conn.name || "") + '" /></label>' +
       '<label>MiSub 地址<input name="base_url" maxlength="2048" autocomplete="off" value="' + C.escapeHtml(conn.base_url || "") + '" /></label>' +
-      '<label>新令牌<input name="token" maxlength="16384" autocomplete="off" data-1p-ignore="true" data-lpignore="true" data-bwignore="true" placeholder="留空不改" /></label>' +
+      '<label>新令牌<input name="token" data-secret-input maxlength="16384" autocomplete="off" data-1p-ignore="true" data-lpignore="true" data-bwignore="true" placeholder="留空不改" /></label>' +
       '<label>同步间隔（小时，0 为不自动）<input name="auto_interval_hours" type="number" inputmode="numeric" min="0" max="168" step="1" value="' + C.escapeHtml(String(hours)) + '" /></label>' +
       '<label class="misub-check"><input type="checkbox" name="refresh_enabled"' + (conn.refresh_enabled ? " checked" : "") + " />允许让 MiSub 刷新订阅</label>" +
       '<div class="manage-actions"><button type="submit">保存</button></div>' +
