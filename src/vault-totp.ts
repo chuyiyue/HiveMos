@@ -922,11 +922,11 @@ function parse2Fas(root: JsonRecord): { format: string; entries: RawEntry[] } {
   return { format: "2fas", entries };
 }
 
-// ---- HiveMos JSON（明文或口令加密信封） ------------------------------------
+// ---- OpenMos JSON（明文或口令加密信封） ------------------------------------
 
-function parseHivemos(root: JsonRecord): { format: string; entries: RawEntry[] } {
+function parseOpenmos(root: JsonRecord): { format: string; entries: RawEntry[] } {
   const list = root["entries"];
-  if (!Array.isArray(list)) throw new VaultError("不是 HiveMos 验证码导出文件");
+  if (!Array.isArray(list)) throw new VaultError("不是 OpenMos 验证码导出文件");
   const entries: RawEntry[] = [];
   for (const item of list) {
     if (!isRecord(item)) continue;
@@ -946,13 +946,13 @@ function parseHivemos(root: JsonRecord): { format: string; entries: RawEntry[] }
       }),
     );
   }
-  if (entries.length === 0) throw new VaultError("HiveMos 导出文件里没有验证码条目");
-  return { format: "hivemos", entries };
+  if (entries.length === 0) throw new VaultError("OpenMos 导出文件里没有验证码条目");
+  return { format: "openmos", entries };
 }
 
 // 口令加密信封：{encrypted:true, kdf:"PBKDF2-SHA256", iter, salt, iv, data}
 // salt/iv/data 用 base64url（与 auth.ts 的编码一致），AES-GCM 整体加密。
-async function decryptHivemosEnvelope(root: JsonRecord, password: string): Promise<JsonRecord> {
+async function decryptOpenmosEnvelope(root: JsonRecord, password: string): Promise<JsonRecord> {
   const kdf = stringOf(root["kdf"]);
   if (kdf && kdf !== "PBKDF2-SHA256") throw new VaultError(`不支持的加密方式：${kdf}`);
   const iterations = numberOf(root["iter"], 100000);
@@ -1020,19 +1020,19 @@ export async function previewTotpImport(
       }
     }
     if (jsonOk && isRecord(json)) {
-      if (rootLooksHivemos(json)) {
+      if (rootLooksOpenmos(json)) {
         if (json["encrypted"] === true) {
           if (!password) throw new VaultError("该导出文件已加密，请填写导出时设置的口令");
-          parsed = parseHivemos(await decryptHivemosEnvelope(json, password));
+          parsed = parseOpenmos(await decryptOpenmosEnvelope(json, password));
         } else {
-          parsed = parseHivemos(json);
+          parsed = parseOpenmos(json);
         }
       } else if (isRecord(json["db"]) && Array.isArray((json["db"] as JsonRecord)["entries"])) {
         parsed = parseAegis(json);
       } else if (Array.isArray(json["services"])) {
         parsed = parse2Fas(json);
       } else {
-        throw new VaultError("无法识别的备份格式（既不是 HiveMos、Aegis 也不是 2FAS）");
+        throw new VaultError("无法识别的备份格式（既不是 OpenMos、Aegis 也不是 2FAS）");
       }
     } else if (text.includes("otpauth://")) {
       parsed = parseOtpauthLines(text);
@@ -1198,20 +1198,28 @@ export async function confirmTotpImport(
   return { imported, skipped };
 }
 
-// 判定的公共入口：`app:"hivemos"` / `kind:"totp-export"` 二选一即可，都对
-// never 认成别的格式。
-function rootLooksHivemos(root: JsonRecord): boolean {
-  return root["app"] === "hivemos" || root["kind"] === "totp-export" || (root["encrypted"] === true && !!root["data"]);
+// 判定的公共入口：`app:"openmos"`（改名前的导出是 `app:"hivemos"`）或
+// `kind:"totp-export"` 二选一即可，都对 never 认成别的格式。
+const LEGACY_TOTP_APP = "hivemos";
+
+function rootLooksOpenmos(root: JsonRecord): boolean {
+  return (
+    root["app"] === "openmos" ||
+    root["app"] === LEGACY_TOTP_APP ||
+    root["kind"] === "totp-export" ||
+    (root["encrypted"] === true && !!root["data"])
+  );
 }
 
 // ---- 导出生成（阶段 4） -----------------------------------------------------
 //
-// 三种格式：hivemos（本系统 JSON，可再导回，encrypt=true 走口令信封）、aegis
+// 三种格式：openmos（本系统 JSON，可再导回，encrypt=true 走口令信封；
+// 导入仍认改名前的 app/format 值 hivemos）、aegis
 // （Aegis 明文 vault 结构，可被 Aegis 导入）、otpauth（每行一条链接）。
 // 导出内容带密钥明文，所以调用方必须先重输管理员密码再调这里；本函数只
 // 负责「读库 → 解密 → 拼文件」，不验密码、不写审计。
 
-export type TotpExportFormat = "hivemos" | "aegis" | "otpauth";
+export type TotpExportFormat = "openmos" | "aegis" | "otpauth";
 
 export interface TotpExportOptions {
   scope: "all" | "group";
@@ -1227,8 +1235,10 @@ export interface TotpExportResult {
   count: number;
 }
 
-function isExportFormat(value: unknown): value is TotpExportFormat {
-  return value === "hivemos" || value === "aegis" || value === "otpauth";
+function canonicalExportFormat(value: unknown): TotpExportFormat | null {
+  if (value === LEGACY_TOTP_APP) return "openmos";
+  if (value === "openmos" || value === "aegis" || value === "otpauth") return value;
+  return null;
 }
 
 function pad(value: number): string {
@@ -1239,8 +1249,8 @@ function pad(value: number): string {
 function exportFilename(format: TotpExportFormat, now: number): string {
   const date = new Date(now);
   const stamp = `${date.getUTCFullYear()}${pad(date.getUTCMonth() + 1)}${pad(date.getUTCDate())}-${pad(date.getUTCHours())}${pad(date.getUTCMinutes())}`;
-  if (format === "otpauth") return `hivemos-totp-${stamp}.txt`;
-  return `hivemos-${format}-${stamp}.json`;
+  if (format === "otpauth") return `openmos-totp-${stamp}.txt`;
+  return `openmos-${format}-${stamp}.json`;
 }
 
 async function groupNameMap(db: D1Database): Promise<Map<string, string>> {
@@ -1266,7 +1276,7 @@ async function encryptExport(payload: JsonRecord, password: string, now: number)
     new TextEncoder().encode(JSON.stringify(payload)),
   );
   return {
-    app: "hivemos",
+    app: "openmos",
     kind: "totp-export",
     version: 1,
     exported_at: now,
@@ -1285,11 +1295,12 @@ export async function exportTotpEntries(
   options: TotpExportOptions,
   now: number,
 ): Promise<TotpExportResult> {
-  if (!isExportFormat(options.format)) throw new VaultError("导出格式只支持 hivemos、aegis、otpauth");
+  const format = canonicalExportFormat(options.format);
+  if (!format) throw new VaultError("导出格式只支持 openmos、aegis、otpauth");
   if (options.scope !== "all" && options.scope !== "group") throw new VaultError("导出范围不正确");
   // scope=group 且 groupId 为 null 表示只导未分组条目（面板 __none__ 口径）
-  if (options.encrypt && options.format !== "hivemos") {
-    throw new VaultError("只有 HiveMos 格式支持口令加密");
+  if (options.encrypt && format !== "openmos") {
+    throw new VaultError("只有 OpenMos 格式支持口令加密");
   }
   if (options.encrypt && (!options.password || options.password.length < 8)) {
     throw new VaultError("加密口令至少 8 个字符");
@@ -1333,7 +1344,7 @@ export async function exportTotpEntries(
   }
 
   let content: string;
-  if (options.format === "otpauth") {
+  if (format === "otpauth") {
     content =
       entries
         .map((entry) =>
@@ -1347,7 +1358,7 @@ export async function exportTotpEntries(
           }),
         )
         .join("\n") + "\n";
-  } else if (options.format === "aegis") {
+  } else if (format === "aegis") {
     // Aegis 明文导出结构：db.entries 里每条的 info 带密钥与参数，groups
     // 用 uuid 名单。uuid 每次导出随机生成，不影响导入。
     const groupUuids = new Map<string, string>();
@@ -1388,7 +1399,7 @@ export async function exportTotpEntries(
       ) + "\n";
   } else {
     const payload: JsonRecord = {
-      app: "hivemos",
+      app: "openmos",
       kind: "totp-export",
       version: 1,
       exported_at: now,
@@ -1409,5 +1420,5 @@ export async function exportTotpEntries(
     content = JSON.stringify(output, null, 2) + "\n";
   }
 
-  return { filename: exportFilename(options.format, now), content, count: entries.length };
+  return { filename: exportFilename(format, now), content, count: entries.length };
 }

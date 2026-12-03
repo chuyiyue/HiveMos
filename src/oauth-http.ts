@@ -190,7 +190,7 @@ function pageShell(title: string, bodyHtml: string, scriptJson?: string): Respon
   const html =
     "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n" +
     "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n" +
-    "<title>" + escapeHtml(title) + " · HiveMos</title>\n" +
+    "<title>" + escapeHtml(title) + " · OpenMos</title>\n" +
     "<link rel=\"icon\" href=\"/logo-mark.png\">\n" +
     "<link rel=\"stylesheet\" href=\"/style.css\">\n" +
     "<script src=\"/theme-boot.js\"></script>\n" +
@@ -282,7 +282,7 @@ async function authorizePage(request: Request, env: Env): Promise<Response> {
     "<div class=\"oauth-head\"><img src=\"/logo-mark.png\" alt=\"\"><h1>应用授权</h1></div>" +
     "<p class=\"oauth-sub\"><strong>" + escapeHtml(client.client_name) + "</strong>" +
     (clientHost ? "（" + escapeHtml(clientHost) + "）" : "") +
-    " 正在请求创建一个应用，代表它访问你的 HiveMos</p>" +
+    " 正在请求创建一个应用，代表它访问你的 OpenMos</p>" +
     "<div class=\"oauth-sec-title\">应用名</div>" +
     "<div class=\"oauth-card\"><input type=\"text\" id=\"appName\" maxlength=\"64\" autocomplete=\"off\">" +
     "<p class=\"hint\">这个名字就是应用在面板与调用记录里的身份名</p></div>" +

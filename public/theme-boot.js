@@ -1,5 +1,5 @@
 try {
-  var stored = localStorage.getItem("hivemos-theme");
+  var stored = localStorage.getItem("openmos-theme");
   var theme = stored === "light" || stored === "dark" || stored === "system" ? stored : "light";
   document.documentElement.setAttribute("data-theme", theme);
 } catch (error) {

@@ -13,7 +13,7 @@
 
 import type { D1Database } from "./env.ts";
 
-export const BACKUP_FORMAT = "hivemos.backup";
+export const BACKUP_FORMAT = "openmos.backup";
 export const BACKUP_FORMAT_VERSION = 1;
 
 export interface BackupFile {
@@ -42,9 +42,9 @@ export interface BackupPackage {
 
 type Row = Record<string, unknown>;
 
-const PACKAGE_README = `# HiveMos 系统配置备份
+const PACKAGE_README = `# OpenMos 系统配置备份
 
-本目录由 HiveMos 的「同步与备份」导出，供人工查看与将来的恢复使用。
+本目录由 OpenMos 的「同步与备份」导出，供人工查看与将来的恢复使用。
 
 - \`manifest.json\`：导出时间、格式版本与各板块条数（\`source_bytes\` 不含 manifest 自身）
 - \`settings/\`：系统设置与两个备份目标自身的配置
@@ -602,7 +602,7 @@ export async function buildBackupPackage(db: D1Database, now: number): Promise<B
     format_version: BACKUP_FORMAT_VERSION,
     exported_at: now,
     exported_at_iso: iso(now),
-    generated_by: "HiveMos",
+    generated_by: "OpenMos",
     secrets: "sealed_only",
     counts,
     file_count: files.length + 1, // manifest 自己也算一个文件

@@ -35,8 +35,8 @@ import { isCrossSite, json, readCookie, readJsonLimited, rejectsSensitiveWrite }
 import { logOp } from "./oplog";
 import { issueSession, requireAdminUser } from "./session";
 
-export const GITHUB_STATE_COOKIE = "hivemos_gh_state";
-export const GITHUB_INTENT_COOKIE = "hivemos_gh_intent";
+export const GITHUB_STATE_COOKIE = "openmos_gh_state";
+export const GITHUB_INTENT_COOKIE = "openmos_gh_intent";
 const GITHUB_COOKIE_PATH = "/api/v1/auth/github";
 const GITHUB_COOKIE_TTL_SECONDS = 600;
 
@@ -330,7 +330,7 @@ export async function fetchGithubIdentity(input: {
       headers: {
         accept: "application/json",
         "content-type": "application/x-www-form-urlencoded",
-        "user-agent": "HiveMos",
+        "user-agent": "OpenMos",
       },
       body: new URLSearchParams({
         client_id: input.clientId,
@@ -349,7 +349,7 @@ export async function fetchGithubIdentity(input: {
       headers: {
         accept: "application/json",
         authorization: `Bearer ${accessToken}`,
-        "user-agent": "HiveMos",
+        "user-agent": "OpenMos",
       },
     });
     if (!isHttpOk(userResponse)) return null;

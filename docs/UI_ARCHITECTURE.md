@@ -1,4 +1,4 @@
-# HiveMos UI 架构
+# OpenMos UI 架构
 
 控制面跑在 Cloudflare Workers 上，没有构建步骤，也没有 npm 依赖。页面外壳与 SMSinBox 对齐：`public/` 下每个模块是一个 HTML 加一个同名脚本。视觉只改配色和标题字体，布局、组件和交互保持 SMSinBox 的外壳。
 
@@ -101,7 +101,7 @@
 
 ### 2.5 主题怎么切换
 
-`public/theme-boot.js` 在样式表之前运行，读取 `localStorage["hivemos-theme"]`（`light`、`dark` 或 `system`，缺省 `light`），写到 `<html data-theme>`。顶栏按钮按「跟随系统 → 浅色 → 深色」循环，并把同一键写回。按钮的 `aria-label` 与图标一起换。
+`public/theme-boot.js` 在样式表之前运行，读取 `localStorage["openmos-theme"]`（`light`、`dark` 或 `system`，缺省 `light`），写到 `<html data-theme>`。顶栏按钮按「跟随系统 → 浅色 → 深色」循环，并把同一键写回。按钮的 `aria-label` 与图标一起换。
 
 ## 3. 布局与断点
 
@@ -110,7 +110,7 @@
 ```text
 .app-layout
   aside.sidebar
-    .sidebar-brand-row        品牌（H + HiveMos）+ 收起按钮
+    .sidebar-brand-row        品牌（标志 + OpenMos）+ 收起按钮
     nav.sidebar-nav           注册表渲染的主导航
     .sidebar-devices          侧栏区：Agent 名称与状态，类名与 SMSinBox 设备轨相同
     .sidebar-footer           账号区：链到设置。已登录显示管理员名和「退出登录」，未登录仍是「登录」
@@ -127,7 +127,7 @@
 | 移动抽屉 | 640px | `max-width: 639px` | 内容占满屏。顶栏汉堡打开左侧抽屉，宽 `min(84vw, 320px)`，遮罩点击或 Esc 关闭。抽屉里标签和 Agent 列表全部展开，不受桌面收起状态影响 |
 | 平板图标轨 | 768px 这一档的侧栏行为覆盖 640–1023 | `min-width: 640px` 且 `max-width: 1023px` | 侧栏固定 64px，只留图标。悬停或键盘聚焦时，用固定定位的标签当提示 |
 | 平板内容折叠 | 768px | `max-width: 767px` | 统计卡、记录卡改成单列。768–1023 仍是双列内容加 64px 图标轨 |
-| 桌面 | 1024px | `min-width: 1024px` | 侧栏 248px，可收成 64px 图标轨。收起状态记在 `localStorage["hivemos-sidebar"]`。内容区 `min(1080px, 100% - 64px)` 居中 |
+| 桌面 | 1024px | `min-width: 1024px` | 侧栏 248px，可收成 64px 图标轨。收起状态记在 `localStorage["openmos-sidebar"]`。内容区 `min(1080px, 100% - 64px)` 居中 |
 | 极窄 | 380px | `max-width: 380px` | 顶栏和页面再收一档水平留白 |
 
 侧栏 Agent 列表没有单独的折叠开关。关键字段不放进折叠面板。图标轨会按 SMSinBox 把整段 Agent 列表藏起来，因为 64px 轨只放得下图标；移动抽屉里这段列表是展开的。
@@ -212,7 +212,7 @@
 三块都展开，不用标签页互相遮挡。
 
 - **工作区**：名称、区域、操作者。
-- **MCP 设置**：聚合入口 `https://hivemos.example/mcp`（可复制）、访问令牌只显示 `•••• 88c0`、已登记服务列表（与 MCP 页同一组服务，状态用已启用 / 已停用）。
+- **MCP 设置**：聚合入口 `https://openmos.example/mcp`（可复制）、访问令牌只显示 `•••• 88c0`、已登记服务列表（与 MCP 页同一组服务，状态用已启用 / 已停用）。
 - **授权设备**：管理员的 Mac（末四位 `3F2A`）、工作室 iPad（末四位 `90C1`）。平台、最近在线、脱敏标识都直接可见。
 - **待批准**空态。
 
@@ -289,7 +289,7 @@ public/
   css/shell.css         侧栏、顶栏、抽屉、三档断点
   css/pages.css         统计卡、记录卡、复制行、登录面板
   theme-boot.js         首屏前设置 data-theme
-  registry.js           HIVEMOS_MODULES
+  registry.js           OPENMOS_MODULES
   shell.js              画导航、Agent 轨、收起、抽屉、主题
   common.js             转义、脱敏、卡片、复制
   icons.svg             导航和顶栏用的线性图标
@@ -326,7 +326,7 @@ GET /api/health
 ```
 
 ```json
-{ "ok": true, "service": "hivemos" }
+{ "ok": true, "service": "openmos" }
 ```
 
 登录与会话见第 11 节。
@@ -427,7 +427,7 @@ npx wrangler secret put ADMIN_PASSWORD
 
 ### 11.3 会话
 
-登录成功生成 32 字节随机数，Cookie 里是带 `hvm_` 前缀的明文，D1 只存这段明文的 SHA-256 十六进制。Cookie 名 `hivemos_session`，属性为 HttpOnly、Path=/、SameSite=Lax，Max-Age 等于 `SESSION_TTL_SECONDS`（7 天）。请求本身是 https，或 `X-Forwarded-Proto` 的第一段是 https 时，再加 Secure。
+登录成功生成 32 字节随机数，Cookie 里是带 `hvm_` 前缀的明文，D1 只存这段明文的 SHA-256 十六进制。Cookie 名 `openmos_session`，属性为 HttpOnly、Path=/、SameSite=Lax，Max-Age 等于 `SESSION_TTL_SECONDS`（7 天）。请求本身是 https，或 `X-Forwarded-Proto` 的第一段是 https 时，再加 Secure。
 
 表 `sessions`：
 

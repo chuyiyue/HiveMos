@@ -539,15 +539,17 @@ async function totpExport(request: Request, env: Env): Promise<Response> {
   const scope: "all" | "group" = scopeValue === "group" ? "group" : "all";
   const groupId = typeof body["group_id"] === "string" && body["group_id"] ? body["group_id"] : null;
 
-  const formatValue = body["format"] === undefined ? "hivemos" : body["format"];
-  if (formatValue !== "hivemos" && formatValue !== "aegis" && formatValue !== "otpauth") {
-    return json({ ok: false, error: "导出格式只支持 hivemos、aegis、otpauth" }, 400);
+  const rawFormat = body["format"] === undefined ? "openmos" : body["format"];
+  // 改名前面板和已保存的请求用 hivemos。认得，按 openmos 导出。
+  const formatValue = rawFormat === "hivemos" ? "openmos" : rawFormat;
+  if (formatValue !== "openmos" && formatValue !== "aegis" && formatValue !== "otpauth") {
+    return json({ ok: false, error: "导出格式只支持 openmos、aegis、otpauth" }, 400);
   }
   const format = formatValue as TotpExportFormat;
   const encrypt = body["encrypt"] === true || body["encrypt"] === 1 || body["encrypt"] === "true";
   const password = typeof body["password"] === "string" ? body["password"] : null;
-  if (encrypt && format !== "hivemos") {
-    return json({ ok: false, error: "只有 HiveMos 格式支持口令加密" }, 400);
+  if (encrypt && format !== "openmos") {
+    return json({ ok: false, error: "只有 OpenMos 格式支持口令加密" }, 400);
   }
   if (encrypt && (!password || password.length < 8)) {
     return json({ ok: false, error: "加密口令至少 8 个字符" }, 400);

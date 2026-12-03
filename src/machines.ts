@@ -1013,7 +1013,7 @@ export async function probeMachineById(
 // the last PROBE_STALE_MS. The panel list endpoint fires this in waitUntil
 // so opening the server list quietly refreshes old entries; at most a few
 // probes run per list call. Cron note: the account's cron quota is full and
-// HiveMos has no registered trigger, so there is deliberately no scheduled
+// OpenMos has no registered trigger, so there is deliberately no scheduled
 // probing yet — once a cron slot is approved, calling probeStaleServers
 // from the scheduled handler in src/index.ts turns this into timed probing.
 export const PROBE_STALE_MS = 10 * 60 * 1000;

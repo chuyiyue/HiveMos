@@ -46,7 +46,7 @@ export class SshProbeError extends Error {
   }
 }
 
-const CLIENT_VERSION = "SSH-2.0-HiveMosProbe_1.0";
+const CLIENT_VERSION = "SSH-2.0-OpenMosProbe_1.0";
 const PROBE_COMMAND =
   'hostname; . /etc/os-release 2>/dev/null; echo "OS=${PRETTY_NAME:-}"; echo "K=$(uname -r)"; echo "A=$(uname -m)"; echo "CPU=$(nproc 2>/dev/null || grep -c ^processor /proc/cpuinfo 2>/dev/null)"; echo "MEM=$(grep MemTotal /proc/meminfo 2>/dev/null)"';
 const MAX_PACKET = 1024 * 1024;

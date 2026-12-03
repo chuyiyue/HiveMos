@@ -1282,7 +1282,7 @@
       "</div>" +
       "<div data-io-pane=\"export\"" + (mode === "export" ? "" : " hidden") + ">" +
       "<div class=\"tag-field\"><span>范围</span>" + segmentedHtml("exp_scope", [["all", "全部"], ["group", "当前分组"]], "all") + "</div>" +
-      "<div class=\"tag-field\"><span>格式</span>" + segmentedHtml("exp_format", [["hivemos", "HiveMos JSON"], ["aegis", "Aegis JSON"], ["otpauth", "验证码链接"]], "hivemos") + "</div>" +
+      "<div class=\"tag-field\"><span>格式</span>" + segmentedHtml("exp_format", [["openmos", "OpenMos JSON"], ["aegis", "Aegis JSON"], ["otpauth", "验证码链接"]], "openmos") + "</div>" +
       "<div data-exp-encrypt-row>" + switchHtml("exp_encrypt", true, "用口令加密") + "</div>" +
       "<label data-exp-pw-row>口令<input type=\"password\" data-exp-password autocomplete=\"off\" /></label>" +
       "<p class=\"subtle\" data-exp-note>口令忘了无法找回</p>" +
@@ -1384,17 +1384,17 @@
     }
 
     function syncExportVisibility() {
-      var format = formVal(dialog, "exp_format") || "hivemos";
+      var format = formVal(dialog, "exp_format") || "openmos";
       var encryptOn = formVal(dialog, "exp_encrypt") === "1";
-      var isHivemos = format === "hivemos";
+      var isOpenmos = format === "openmos";
       var encRow = dialog.querySelector("[data-exp-encrypt-row]");
       var pwRow = dialog.querySelector("[data-exp-pw-row]");
       var note = dialog.querySelector("[data-exp-note]");
       var warn = dialog.querySelector("[data-exp-warn]");
-      if (encRow) encRow.hidden = !isHivemos;
-      if (pwRow) pwRow.hidden = !(isHivemos && encryptOn);
-      if (note) note.hidden = !(isHivemos && encryptOn);
-      if (warn) warn.hidden = isHivemos;
+      if (encRow) encRow.hidden = !isOpenmos;
+      if (pwRow) pwRow.hidden = !(isOpenmos && encryptOn);
+      if (note) note.hidden = !(isOpenmos && encryptOn);
+      if (warn) warn.hidden = isOpenmos;
     }
     wireFormBits(dialog, syncExportVisibility);
     syncExportVisibility();
@@ -1474,12 +1474,12 @@
       }
       if (target.closest("[data-io-export]")) {
         var scope = formVal(dialog, "exp_scope") || "all";
-        var format = formVal(dialog, "exp_format") || "hivemos";
+        var format = formVal(dialog, "exp_format") || "openmos";
         var currentEl = dialog.querySelector("[data-exp-current]");
         var currentPassword = currentEl ? currentEl.value : "";
         if (scope === "group" && !S.groupFilter) { setExpError("先在页面上选一个分组"); return; }
         if (!currentPassword) { setExpError("请填写管理员密码"); return; }
-        var encrypt = format === "hivemos" && formVal(dialog, "exp_encrypt") === "1";
+        var encrypt = format === "openmos" && formVal(dialog, "exp_encrypt") === "1";
         var pwEl2 = dialog.querySelector("[data-exp-password]");
         if (encrypt && !(pwEl2 && pwEl2.value)) { setExpError("请填写导出口令"); return; }
         var payload2 = { scope: scope, format: format, encrypt: encrypt, currentPassword: currentPassword };
@@ -1492,7 +1492,7 @@
             var url = URL.createObjectURL(blob);
             var a = document.createElement("a");
             a.href = url;
-            a.download = result.data.filename || "hivemos-totp.json";
+            a.download = result.data.filename || "openmos-totp.json";
             document.body.append(a);
             a.click();
             a.remove();

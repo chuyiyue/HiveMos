@@ -8,7 +8,7 @@
 //   icon   symbol id in /icons.svg
 //   script view file for this href
 //   nav    set false to keep a module routable but out of the sidebar
-window.HIVEMOS_MODULES = Object.freeze([
+window.OPENMOS_MODULES = Object.freeze([
   Object.freeze({ key: "overview", title: "总览", href: "/", icon: "icon-layout", script: "/index.js" }),
   Object.freeze({ key: "agents", title: "Agents", href: "/agents.html", icon: "icon-bot", script: "/agents.js" }),
   Object.freeze({ key: "machines", title: "云计算资源", href: "/machines.html", icon: "icon-monitor", script: "/machines.js" }),

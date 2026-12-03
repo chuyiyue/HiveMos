@@ -1,0 +1,39 @@
+{
+  "pages": [
+    {
+      "name": "login",
+      "url": "http://127.0.0.1:8801/login",
+      "title": "登录 · HiveMos",
+      "brand": "HiveMos",
+      "h1": "登录",
+      "hasHiveMos": true,
+      "hasOpenMos": false,
+      "hasHivemos": true,
+      "shot": "/data/workspace/hivemos-rename-openmos/rename-shots/before/login.png"
+    },
+    {
+      "name": "overview",
+      "url": "http://127.0.0.1:8801/",
+      "title": "总览 · HiveMos",
+      "brand": "HiveMos",
+      "h1": "总览",
+      "hasHiveMos": true,
+      "hasOpenMos": false,
+      "hasHivemos": true,
+      "shot": "/data/workspace/hivemos-rename-openmos/rename-shots/before/overview.png"
+    },
+    {
+      "name": "settings",
+      "url": "http://127.0.0.1:8801/settings",
+      "title": "设置 · HiveMos",
+      "brand": "HiveMos",
+      "h1": "设置",
+      "hasHiveMos": true,
+      "hasOpenMos": false,
+      "hasHivemos": true,
+      "shot": "/data/workspace/hivemos-rename-openmos/rename-shots/before/settings.png",
+      "nav": "管理员账号\n会话管理\n功能设置\n同步与备份\n系统信息"
+    }
+  ],
+  "errors": []
+}

@@ -817,7 +817,7 @@
       render();
       // 系统信息里的「定时任务」行按新间隔重算，否则刚存完还显示旧频率
       loadSystem();
-      window.dispatchEvent(new CustomEvent("hivemos:sidebar-refresh"));
+      window.dispatchEvent(new CustomEvent("openmos:sidebar-refresh"));
       toast("功能设置已保存");
     });
   }
@@ -955,7 +955,7 @@
       '<label>仓库 owner<input data-field="ghOwner" name="ghOwner" type="text" maxlength="100" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="例如 octocat" value="' +
       C.escapeHtml(state.ghOwner) +
       '" /></label>' +
-      '<label>仓库名<input data-field="ghRepo" name="ghRepo" type="text" maxlength="100" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="例如 hivemos-backup" value="' +
+      '<label>仓库名<input data-field="ghRepo" name="ghRepo" type="text" maxlength="100" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="例如 openmos-backup" value="' +
       C.escapeHtml(state.ghRepo) +
       '" /></label>' +
       '<label>分支<input data-field="ghBranch" name="ghBranch" type="text" maxlength="200" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="例如 main" value="' +
@@ -998,7 +998,7 @@
       '<label>用户名<input data-field="wdUser" name="wdUser" type="text" maxlength="200" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="可留空" value="' +
       C.escapeHtml(state.wdUser) +
       '" /></label>' +
-      '<label>远程目录<input data-field="wdDir" name="wdDir" type="text" maxlength="300" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="可留空，例如 hivemos" value="' +
+      '<label>远程目录<input data-field="wdDir" name="wdDir" type="text" maxlength="300" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="可留空，例如 openmos" value="' +
       C.escapeHtml(state.wdDir) +
       '" /></label>' +
       '<label>密码<input data-field="wdPass" name="wdPass" type="text" data-secret-input maxlength="1000" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="' +

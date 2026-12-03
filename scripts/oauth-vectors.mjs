@@ -196,7 +196,7 @@ d1(
 d1(
   `INSERT INTO sessions (id, user_id, created_at, expires_at, ip) VALUES ('${sha256(sessionToken)}', '${adminId}', 1, 9999999999999, '127.0.0.1')`,
 );
-const adminCookie = { cookie: `hivemos_session=${sessionToken}` };
+const adminCookie = { cookie: `openmos_session=${sessionToken}` };
 
 console.log("-- e2e: 启动 wrangler dev --");
 const dev = spawn(

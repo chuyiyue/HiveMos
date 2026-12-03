@@ -4,7 +4,7 @@
 //
 //   node scripts/backup-dryrun.mjs
 //
-// 产物落在 /tmp/hivemos-backup-dryrun/（目录树 + 同名 zip），终端打印包内
+// 产物落在 /tmp/openmos-backup-dryrun/（目录树 + 同名 zip），终端打印包内
 // 文件清单、manifest 计数与自查结果。任何明文机密、非 enc1: 的机密字段、
 // 解析不了的 JSON 都会让自查失败并以非零码退出。
 
@@ -13,7 +13,7 @@ import { dirname, join } from "node:path";
 import { buildBackupPackage } from "../src/backup-export.ts";
 import { zipStore } from "../src/backup-zip.ts";
 
-const OUT = "/tmp/hivemos-backup-dryrun";
+const OUT = "/tmp/openmos-backup-dryrun";
 const NOW = 1794096000000; // 2026-11-08T00:00:00Z，固定值让输出可复现
 
 const SEALED = "enc1:ZmFrZS1pdi0xMjM0.NGFiY2RlZmdoaWprbG1ub3A"; // 演示用密文
@@ -147,9 +147,9 @@ const fixtures = {
       id: "github",
       enabled: 1,
       owner: "roye",
-      repo: "hivemos-config",
+      repo: "openmos-config",
       branch: "main",
-      path_prefix: "backups/hivemos",
+      path_prefix: "backups/openmos",
       token_enc: SEALED,
       token_tail: "ghp1",
       base_url: "",
@@ -272,7 +272,7 @@ for (const plain of WRONG_PLAINTEXT) {
 }
 
 const zip = zipStore(pkg.files.map((file) => ({ path: file.path, text: file.text })), new Date(NOW));
-const zipName = "hivemos-backup-20261108-000000.zip";
+const zipName = "openmos-backup-20261108-000000.zip";
 writeFileSync(join(OUT, zipName), zip);
 
 const listing = walk(OUT).filter((path) => path !== zipName);

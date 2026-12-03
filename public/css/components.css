@@ -200,7 +200,7 @@ input:focus, textarea:focus, select:focus {
 @keyframes breathe { 50% { opacity: 0.35; } }
 
 /* Full-width primary action above a list (the SMSinBox notify-page add
-   button, in HiveMos colors). Opens a form dialog; forms never sit inline
+   button, in OpenMos colors). Opens a form dialog; forms never sit inline
    in the page body. */
 .add-button {
   width: 100%;

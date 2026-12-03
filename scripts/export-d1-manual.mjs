@@ -47,7 +47,7 @@ const dataTables = schemaRows.filter(
 );
 
 const lines = [];
-lines.push("-- HiveMos D1 full export (manual dump; wrangler d1 export cannot handle FTS5)");
+lines.push("-- OpenMos D1 full export (manual dump; wrangler d1 export cannot handle FTS5)");
 lines.push("-- Database: hivemos (6c07d734-ca39-41ea-ba81-2a392e4abdf2)");
 lines.push("PRAGMA foreign_keys=OFF;");
 lines.push("BEGIN TRANSACTION;");

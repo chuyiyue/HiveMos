@@ -1,5 +1,5 @@
 #!/bin/sh
-# Deploy HiveMos — always through the guard.
+# Deploy OpenMos — always through the guard.
 # scripts/check.mjs validates stylesheet structure and script syntax
 # first; a failure stops the deploy before anything ships.
 set -e

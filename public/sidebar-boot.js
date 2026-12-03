@@ -11,9 +11,9 @@
 // key, the state attribute, and the rendered markup aligned with
 // public/shell.js.
 (function () {
-  var SIDEBAR_KEY = "hivemos-sidebar";
+  var SIDEBAR_KEY = "openmos-sidebar";
 
-  window.__HIVEMOS_SIDEBAR_BOOT__ = true;
+  window.__OPENMOS_SIDEBAR_BOOT__ = true;
 
   function canonicalPath(pathname) {
     var path = pathname || "/";
@@ -44,7 +44,7 @@
     var nav = document.querySelector(".sidebar-nav");
     if (!nav) return;
     var active = canonicalPath(location.pathname);
-    var items = window.HIVEMOS_MODULES || [];
+    var items = window.OPENMOS_MODULES || [];
     nav.replaceChildren();
     items.forEach(function (item) {
       if (item.nav === false) return;

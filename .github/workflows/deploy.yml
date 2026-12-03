@@ -1,4 +1,4 @@
-# CI deploy for HiveMos — the SMSinBox model: repository secrets are the
+# CI deploy for OpenMos — the SMSinBox model: repository secrets are the
 # source of truth for the administrator account.
 #
 # INERT BY DEFAULT: the deploy job below is gated on the repository
@@ -40,7 +40,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: hivemos-production-deploy
+  group: openmos-production-deploy
   cancel-in-progress: false
 
 permissions:

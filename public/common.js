@@ -1080,7 +1080,7 @@
     }
 
     function changed(message) {
-      window.dispatchEvent(new CustomEvent("hivemos:sidebar-refresh"));
+      window.dispatchEvent(new CustomEvent("openmos:sidebar-refresh"));
       if (typeof options.onChanged === "function") options.onChanged(message || "");
     }
 
@@ -1479,7 +1479,7 @@
     // upload pane (center-cropped to a 128x128 square client-side), and
     // an external-link pane that only saves after its preview loads.
 
-    var AVATAR_RECENT_KEY = "hivemos-avatar-recent";
+    var AVATAR_RECENT_KEY = "openmos-avatar-recent";
     var avatarDialog = null;
 
     function avatarRecents() {
@@ -2421,7 +2421,7 @@
 
   function credentialNotice() {
     try {
-      if (localStorage.getItem("hivemos-credential-notice:" + location.pathname)) return "";
+      if (localStorage.getItem("openmos-credential-notice:" + location.pathname)) return "";
     } catch (_) {}
     return '<div class="callout info credential-notice">' +
       '<span>凭据以明文显示，每次查看都会写入访问记录</span>' +
@@ -2737,7 +2737,7 @@
     if (!(target instanceof Element)) return;
     if (target.closest("[data-dismiss-credential-notice]")) {
       try {
-        localStorage.setItem("hivemos-credential-notice:" + location.pathname, "1");
+        localStorage.setItem("openmos-credential-notice:" + location.pathname, "1");
       } catch (_) {}
       document.querySelectorAll(".credential-notice").forEach(function (notice) { notice.remove(); });
       return;

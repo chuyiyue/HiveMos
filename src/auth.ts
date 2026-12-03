@@ -1,7 +1,7 @@
 // Password and session-token helpers, ported from SMSinBox src/auth.ts.
 // The cookie value is the raw token. Callers persist only sha256Hex(token).
 
-export const SESSION_COOKIE = "hivemos_session";
+export const SESSION_COOKIE = "openmos_session";
 export const SESSION_TTL_SECONDS = 7 * 24 * 60 * 60;
 
 // 100_000 PBKDF2-SHA256 iterations, matching the admin-init design: the

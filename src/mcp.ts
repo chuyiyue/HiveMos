@@ -1118,7 +1118,7 @@ function initialize(id: unknown, params: unknown): Response {
   return rpcResult(id, {
     protocolVersion: protocol,
     capabilities: { tools: { listChanged: false } },
-    serverInfo: { name: "HiveMos", version: "0.1.0" },
+    serverInfo: { name: "OpenMos", version: "0.1.0" },
   });
 }
 

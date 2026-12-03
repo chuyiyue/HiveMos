@@ -1,5 +1,5 @@
 // Build identity for the system-info endpoint. SMSinBox reads its version
-// from package.json; HiveMos has no package.json, so these stay source
+// from package.json; OpenMos has no package.json, so these stay source
 // constants. APP_VERSION is blank until a release version is assigned.
 // BUILD_COMMIT names the main commit this source tree was cut from; the
 // delivery discipline (deploy only from a pushed commit) keeps it honest,

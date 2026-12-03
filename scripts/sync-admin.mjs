@@ -72,7 +72,7 @@ function d1Json(sql) {
 }
 
 function d1File(statements) {
-  const path = join(tmpdir(), `hivemos-sync-admin-${process.pid}.sql`);
+  const path = join(tmpdir(), `openmos-sync-admin-${process.pid}.sql`);
   writeFileSync(path, statements.join("\n") + "\n", "utf8");
   try {
     execFileSync("npx", ["wrangler", "d1", "execute", DB, "--remote", "--file", path], {

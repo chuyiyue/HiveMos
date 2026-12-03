@@ -1,16 +1,16 @@
 <p align="center">
-  <img src="public/logo-mark.png" alt="HiveMos" width="120">
+  <img src="public/logo-mark.png" alt="OpenMos" width="120">
 </p>
 
-<h1 align="center">HiveMos</h1>
+<h1 align="center">OpenMos</h1>
 
 <p align="center">多 Agent 的配置同步与控制面 —— 整站运行在 Cloudflare Workers 上</p>
 
 ## 这是什么
 
-HiveMos 是为多个 AI Agent 准备的「中枢」：每个 Agent 的身份、权限、记忆、人格（Soul）、技能、任务和日历都集中存放在一处，由 Agent 通过 MCP 协议随时取用和更新，管理员则通过一个 Web 面板统一管理。
+OpenMos 是为多个 AI Agent 准备的「中枢」：每个 Agent 的身份、权限、记忆、人格（Soul）、技能、任务和日历都集中存放在一处，由 Agent 通过 MCP 协议随时取用和更新，管理员则通过一个 Web 面板统一管理。
 
-它解决的是多 Agent 场景下配置四处散落的问题：不用再把每个 Agent 的记忆、技能包、接入凭据分别塞进每台机器。Workers 端是唯一事实来源，Agent 在哪里运行，就从哪里连回 HiveMos 拿自己的配置。
+它解决的是多 Agent 场景下配置四处散落的问题：不用再把每个 Agent 的记忆、技能包、接入凭据分别塞进每台机器。Workers 端是唯一事实来源，Agent 在哪里运行，就从哪里连回 OpenMos 拿自己的配置。
 
 - 单管理员 Web 面板（登录 + 两步验证）
 - Agent 通过 MCP 接入，每个 Agent 一枚独立令牌
@@ -27,7 +27,7 @@ HiveMos 是为多个 AI Agent 准备的「中枢」：每个 Agent 的身份、�
 
 ### MCP 注册表、Skills 与 API
 
-- 下游 MCP 服务注册表：登记名称、端点与连接配置，Agent 用 `mcp_search` / `mcp_list` 发现服务，用 `mcp_get` 取连接配置去直连——HiveMos 只做注册与发现，不代理转发流量
+- 下游 MCP 服务注册表：登记名称、端点与连接配置，Agent 用 `mcp_search` / `mcp_list` 发现服务，用 `mcp_get` 取连接配置去直连——OpenMos 只做注册与发现，不代理转发流量
 - Skills 技能库与 API 注册表同样开放给 Agent 按权限读取，取用前先写审计
 
 ### 记忆与 Soul
@@ -136,7 +136,7 @@ npx wrangler d1 migrations apply hivemos --local
 npx wrangler dev
 ```
 
-未登录访问页面会跳转到 `/login.html`；`GET /api/health` 返回 `{"ok":true,"service":"hivemos"}`。
+未登录访问页面会跳转到 `/login.html`；`GET /api/health` 返回 `{"ok":true,"service":"openmos"}`。
 
 可选配置：
 
@@ -149,4 +149,4 @@ npx wrangler dev
 
 ## 说明
 
-HiveMos 是个人自托管项目，按现状提供。数据全部存放在部署者自己的 Cloudflare 账号内，不经过任何第三方服务。
+OpenMos 是个人自托管项目，按现状提供。数据全部存放在部署者自己的 Cloudflare 账号内，不经过任何第三方服务。

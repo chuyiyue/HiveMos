@@ -83,7 +83,7 @@ export default {
     const wait = ctx ?? { waitUntil(promise: Promise<unknown>) { promise.catch(() => undefined); } };
     try {
       if (isPublicAsset(path)) return env.ASSETS.fetch(request);
-      if (path === "/api/health") return json({ ok: true, service: "hivemos" });
+      if (path === "/api/health") return json({ ok: true, service: "openmos" });
       const version = handleVersionRequest(request, env, path);
       if (version) return version;
       if (path === "/api/auth/login") return login(request, env);

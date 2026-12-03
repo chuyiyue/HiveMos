@@ -348,7 +348,7 @@
     endpoint: "/api/records",
     filterParam: "module",
     listKey: "records",
-    sizeKey: "hivemos-records-size",
+    sizeKey: "openmos-records-size",
     chips: [
       ["all", "全部"],
       ["mcp", "MCP 与 Skills"],
@@ -374,7 +374,7 @@
     endpoint: "/api/oplog",
     filterParam: "board",
     listKey: "entries",
-    sizeKey: "hivemos-oplog-size",
+    sizeKey: "openmos-oplog-size",
     chips: [
       ["all", "全部"],
       ["agents", "Agents"],

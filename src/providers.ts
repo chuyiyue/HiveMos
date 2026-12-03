@@ -608,7 +608,7 @@ async function mcpListDevices(config: ProviderConfig): Promise<ProviderDevice[]>
   const init = await mcpRpc(config, "initialize", {
     protocolVersion: "2024-11-05",
     capabilities: {},
-    clientInfo: { name: "HiveMos", version: "1" },
+    clientInfo: { name: "OpenMos", version: "1" },
   }, 1, "");
   mcpResultOrThrow(init, "初始化");
   const sessionId = init.sessionId;

@@ -570,7 +570,7 @@
         }
         state.notice = agent.pinned_at ? "已取消固定" : "已固定到侧边栏";
         state.noticeKind = "ok";
-        window.dispatchEvent(new CustomEvent("hivemos:sidebar-refresh"));
+        window.dispatchEvent(new CustomEvent("openmos:sidebar-refresh"));
         loadAll();
       })
       .catch(function () {
@@ -686,7 +686,7 @@
         }
         state.notice = "已删除";
         state.noticeKind = "ok";
-        window.dispatchEvent(new CustomEvent("hivemos:sidebar-refresh"));
+        window.dispatchEvent(new CustomEvent("openmos:sidebar-refresh"));
         loadAll();
       })
       .catch(function () {
@@ -712,7 +712,7 @@
         }
         state.notice = "已启用";
         state.noticeKind = "ok";
-        window.dispatchEvent(new CustomEvent("hivemos:sidebar-refresh"));
+        window.dispatchEvent(new CustomEvent("openmos:sidebar-refresh"));
         loadAll();
       })
       .catch(function () {

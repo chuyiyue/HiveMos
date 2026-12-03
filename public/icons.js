@@ -1,5 +1,5 @@
 /* global window */
-// HiveMos shared icon registry. One place describes every brand icon the app
+// OpenMos shared icon registry. One place describes every brand icon the app
 // can render, so pages never build their own <svg><use> strings or keep their
 // own name -> symbol maps.
 //

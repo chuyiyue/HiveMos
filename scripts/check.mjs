@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Pre-deploy guard for HiveMos.
+// Pre-deploy guard for OpenMos.
 //
 // Why this exists: pages.css once shipped with an unclosed @media block
 // (one missing "}"). Every rule after it was silently dead on desktop —

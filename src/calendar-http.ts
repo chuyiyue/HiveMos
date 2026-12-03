@@ -73,7 +73,7 @@ export async function handleCalendarFeed(request: Request, env: Env, token: stri
       headers: {
         "content-type": "text/calendar; charset=utf-8",
         "cache-control": "private, max-age=300",
-        "content-disposition": "attachment; filename=\"hivemos.ics\"",
+        "content-disposition": "attachment; filename=\"openmos.ics\"",
       },
     });
   } catch {

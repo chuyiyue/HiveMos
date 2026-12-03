@@ -4,8 +4,8 @@
 // is present the chrome init below is skipped so nothing is rendered twice.
 // Page bodies are rendered by each page's own script.
 (function () {
-  var THEME_KEY = "hivemos-theme";
-  var SIDEBAR_KEY = "hivemos-sidebar";
+  var THEME_KEY = "openmos-theme";
+  var SIDEBAR_KEY = "openmos-sidebar";
   var THEME_CYCLE = ["system", "light", "dark"];
   var THEME_LABEL = {
     system: "主题：跟随系统",
@@ -135,7 +135,7 @@
     var nav = document.querySelector(".sidebar-nav");
     if (!nav) return;
     var active = canonicalPath(location.pathname);
-    var items = window.HIVEMOS_MODULES || [];
+    var items = window.OPENMOS_MODULES || [];
     nav.replaceChildren();
     items.forEach(function (item) {
       if (item.nav === false) return;
@@ -501,8 +501,8 @@
     });
   }
 
-  window.addEventListener("hivemos:sidebar-refresh", loadSidebarAgents);
-  var chromeDone = !!window.__HIVEMOS_SIDEBAR_BOOT__ &&
+  window.addEventListener("openmos:sidebar-refresh", loadSidebarAgents);
+  var chromeDone = !!window.__OPENMOS_SIDEBAR_BOOT__ &&
     !!document.querySelector(".sidebar-collapse[data-bound=\"1\"]");
   if (!chromeDone) {
     renderNav();

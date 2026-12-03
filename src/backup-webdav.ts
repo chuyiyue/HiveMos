@@ -146,7 +146,7 @@ export function backupFileName(at: number): string {
   const date = new Date(at);
   const pad = (value: number, size = 2): string => String(value).padStart(size, "0");
   return (
-    "hivemos-backup-" +
+    "openmos-backup-" +
     `${date.getUTCFullYear()}${pad(date.getUTCMonth() + 1)}${pad(date.getUTCDate())}` +
     "-" +
     `${pad(date.getUTCHours())}${pad(date.getUTCMinutes())}${pad(date.getUTCSeconds())}` +

@@ -1,6 +1,6 @@
-# HiveMos MCP 注册表
+# OpenMos MCP 注册表
 
-注册表只负责发现。Agent 从 `POST /mcp` 查到条目、取回端点和配置模板，然后自己直连下游。调用流量不经过 HiveMos。本期不做端到端加密，也不做密钥租约。
+注册表只负责发现。Agent 从 `POST /mcp` 查到条目、取回端点和配置模板，然后自己直连下游。调用流量不经过 OpenMos。本期不做端到端加密，也不做密钥租约。
 
 ## 1. 已冻结口径
 
@@ -139,7 +139,7 @@ Authorization: Bearer hvm_agt_…
 
 ### 3.3 直连与复用
 
-拿到上面的对象之后，Agent 按 `transport` 自己连接 `endpoint_url`。`config` 是模板，把 `{{vault://…}}` 换成自己保险库里的值再发出去。HiveMos 不代发，也看不到下游调用。
+拿到上面的对象之后，Agent 按 `transport` 自己连接 `endpoint_url`。`config` 是模板，把 `{{vault://…}}` 换成自己保险库里的值再发出去。OpenMos 不代发，也看不到下游调用。
 
 在 `ttl_seconds` 内复用这份配置。过期后再 `mcp_get`。条目内容有实质修改时 `version` 加 1；Agent 如果另外看到了更大的 version（搜索结果里带 version），应提前重取。只刷新工具快照不会抬高 version。
 

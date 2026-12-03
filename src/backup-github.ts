@@ -45,7 +45,7 @@ function headers(config: GithubConfig): Record<string, string> {
     accept: "application/vnd.github+json",
     authorization: `Bearer ${config.token}`,
     "x-github-api-version": API_VERSION,
-    "user-agent": "HiveMos-Backup",
+    "user-agent": "OpenMos-Backup",
   };
 }
 

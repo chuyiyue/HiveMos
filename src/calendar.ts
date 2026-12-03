@@ -907,7 +907,7 @@ export async function createEvent(
   assertWritable(cal);
   const fields = fieldsFromInput(input, null, cal);
   const id = newId("evt_");
-  const uid = typeof input.uid === "string" && input.uid.trim() ? input.uid.trim() : id + "@hivemos";
+  const uid = typeof input.uid === "string" && input.uid.trim() ? input.uid.trim() : id + "@openmos";
   const clash = await prepare(db, "SELECT id FROM events WHERE calendar_id = ? AND uid = ? AND recurrence_id IS NULL", [cal.id, uid]).first<{ id: string }>();
   if (clash) throw new CalError(409, "同一日历里已有相同 UID 的日程");
   const hash = await contentHash({ ...fields, uid });
@@ -1432,7 +1432,7 @@ export function generateIcs(calendars: CalendarRow[], events: EventRow[], now: n
   const lines: string[] = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//HiveMos//Calendar 1.0//CN",
+    "PRODID:-//OpenMos//Calendar 1.0//CN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
   ];
@@ -1517,7 +1517,7 @@ async function insertParsed(
     `INSERT INTO events (id, calendar_id, uid, title, description, location, starts_at, ends_at, tzid, all_day, rrule, exdates, rdates, recurrence_of, recurrence_id, status, etag, source, created_by, external_id, content_hash, created_at, updated_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?)`,
     [
-      id, cal.id, uidOverride ?? (parsed.uid || id + "@hivemos"), parsed.title, parsed.description, parsed.location,
+      id, cal.id, uidOverride ?? (parsed.uid || id + "@openmos"), parsed.title, parsed.description, parsed.location,
       parsed.startsAt, parsed.endsAt, parsed.tzid, parsed.allDay ? 1 : 0, parsed.rrule,
       JSON.stringify(parsed.exdates), JSON.stringify(parsed.rdates), recurrenceOf, parsed.recurrenceId,
       parsed.status, source, actor, parsed.uid || null, hash, now, now,
@@ -1580,7 +1580,7 @@ export async function syncMirror(db: D1Database, cal: CalendarRow, now: number):
     return report;
   }
   try {
-    const headers: Record<string, string> = { "user-agent": "HiveMos/0.1 calendar-sync", accept: "text/calendar, text/plain, */*" };
+    const headers: Record<string, string> = { "user-agent": "OpenMos/0.1 calendar-sync", accept: "text/calendar, text/plain, */*" };
     if (cal.source_etag) headers["if-none-match"] = cal.source_etag;
     if (cal.source_last_modified) headers["if-modified-since"] = cal.source_last_modified;
     const response = await fetch(cal.source_url, { headers, redirect: "follow" });

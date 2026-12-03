@@ -858,7 +858,7 @@ async function probeTools(endpoint: string): Promise<RegistryTool[]> {
   const init = await postRpc(endpoint, 1, "initialize", {
     protocolVersion: "2024-11-05",
     capabilities: {},
-    clientInfo: { name: "HiveMos", version: "0.1.0" },
+    clientInfo: { name: "OpenMos", version: "0.1.0" },
   });
   const listed = await postRpc(endpoint, 2, "tools/list", {}, init.sessionId);
   const tools = parseToolsPayload(listed.body);

@@ -1,7 +1,7 @@
-# HiveMos · DESIGN.md（Claude 风格：Paper, ink & clay）
+# OpenMos · DESIGN.md（Claude 风格：Paper, ink & clay）
 
-> 给 AI 编码 Agent 看的 UI/UX 改造规范。目标：把 HiveMos 管理面板（`public/` 下的无构建 HTML/CSS/JS）改成 getdesign.md 上 “Claude” 那套设计：**暖纸底、墨色文字、衬线大标题、陶土色只给主按钮和标志**。
-> 依据：仓库 `chuyiyue/HiveMos` `main @ 6eeca03`（本文所有文件路径、类名、变量名都已对照该提交核实）。设计参照：两张 Claude 设计卡（“Paper, ink & clay / A page to think on”与 “暖纸书卷”）。
+> 给 AI 编码 Agent 看的 UI/UX 改造规范。目标：把 OpenMos 管理面板（`public/` 下的无构建 HTML/CSS/JS）改成 getdesign.md 上 “Claude” 那套设计：**暖纸底、墨色文字、衬线大标题、陶土色只给主按钮和标志**。
+> 依据：仓库 `chuyiyue/OpenMos` `main @ 6eeca03`（本文所有文件路径、类名、变量名都已对照该提交核实）。设计参照：两张 Claude 设计卡（“Paper, ink & clay / A page to think on”与 “暖纸书卷”）。
 > 本文只描述要改什么、为什么、怎么验收。写文档时没有改动仓库。
 
 ---
@@ -58,7 +58,7 @@
 | OAuth 授权页（无静态文件） | `oauth-authorize.js` | — | **服务端渲染**：`src/oauth-http.ts` 的 `pageShell()` 输出带内联 `<style>` 的 HTML（`.oauth-wrap/.oauth-card/.oauth-matrix`），引 `/style.css` 与 `/theme-boot.js` |
 | 跳转桩 | — | — | `memory.html`、`soul.html`、`tasks.html`、`calendar.html`、`skills.html`、`mcp.html`、`gateway.html` 都只是 `location.replace(...)` 到上面的合并页，**不用改样式** |
 
-侧栏导航由 `public/registry.js`（`window.HIVEMOS_MODULES`）→ `public/shell.js` 渲染：总览 / Agents / 云计算资源 / 记忆与 Soul / MCP 与 Skills / 任务与日历 / 保险库；设置和登录 `nav: false`（设置入口在侧栏底部账号区 `.account-btn`）。图标是 `public/icons.svg` 里的线性 symbol（`stroke-width: 1.5`），Agent 固定轨 `#sidebar-agents` 复用 `.device-link`。
+侧栏导航由 `public/registry.js`（`window.OPENMOS_MODULES`）→ `public/shell.js` 渲染：总览 / Agents / 云计算资源 / 记忆与 Soul / MCP 与 Skills / 任务与日历 / 保险库；设置和登录 `nav: false`（设置入口在侧栏底部账号区 `.account-btn`）。图标是 `public/icons.svg` 里的线性 symbol（`stroke-width: 1.5`），Agent 固定轨 `#sidebar-agents` 复用 `.device-link`。
 
 ### 2.3 样式架构（`public/style.css` 依次 `@import`）
 
@@ -284,7 +284,7 @@
 **保留暗色，但降级为“用户主动选择”，并改为暖深灰。**
 
 - 保留理由：①面板是管理员日常工具，夜间使用是真实场景；② 现有暗色已经是暖深灰（`#262624` 这一档），不是冷黑，和 Claude 风格不冲突；③ 删掉会牵动 `theme-boot.js`、`shell.js`（`THEME_CYCLE`、顶栏切换钮、图标）和 `tokens.css` 近 150 行，收益很小。
-- 默认改浅色：`public/theme-boot.js` 缺省值由 `"system"` 改为 `"light"`（`stored` 为空时），`public/shell.js:9` 的 `THEME_CYCLE` 仍保留 `system → light → dark` 三态（用户可以选“跟随系统”）。这样新访问者和未设置过的人看到的是暖纸，符合“全站铺 `#FAF9F5`”。**已选择过主题的用户（`localStorage["hivemos-theme"]` 已存在）不受影响。** OAuth 授权页也引了 `/theme-boot.js`，行为一致。
+- 默认改浅色：`public/theme-boot.js` 缺省值由 `"system"` 改为 `"light"`（`stored` 为空时），`public/shell.js:9` 的 `THEME_CYCLE` 仍保留 `system → light → dark` 三态（用户可以选“跟随系统”）。这样新访问者和未设置过的人看到的是暖纸，符合“全站铺 `#FAF9F5`”。**已选择过主题的用户（`localStorage["openmos-theme"]` 已存在）不受影响。** OAuth 授权页也引了 `/theme-boot.js`，行为一致。
 - 暗色里不用纯黑（不低于 `#1F1E1D`）、不用发光绿字。
 - 暗色的陶土按钮要换字色：浅色用白字，**暗色按钮底 `#D97757` 配墨字 `#141413`（5.90:1）**；现状暗色白字 3.12:1 不达标。
 
@@ -805,7 +805,7 @@ Copernicus 是专有字体，不可分发。替代方案（均 SIL OFL 1.1，可
 ```text
 参考 Claude DESIGN.md：暖纸底 #FAF9F5，衬线大标题配无衬线正文，陶土橙 #CC785C 点缀主按钮。
 
-你要把 HiveMos（仓库 chuyiyue/HiveMos，Cloudflare Workers + D1，管理面板在 public/，纯 HTML/CSS/JS，无构建、无 npm）的界面改成 Claude 设计风格。完整规范在 DESIGN.md，先读 §2.4（现状已是暖色，不是从零开始）、§4（token）、§8（组件）、§13（阶段与验收）。
+你要把 OpenMos（仓库 chuyiyue/OpenMos，Cloudflare Workers + D1，管理面板在 public/，纯 HTML/CSS/JS，无构建、无 npm）的界面改成 Claude 设计风格。完整规范在 DESIGN.md，先读 §2.4（现状已是暖色，不是从零开始）、§4（token）、§8（组件）、§13（阶段与验收）。
 
 硬性规则：
 1. 只改 css 变量的值，不改变量名；新增变量只有 DESIGN.md §4 列出的（--surface-raised、--field-bg、--field-border、--accent-button-active、--focus、--info*、--fs-display、--lh-display、--fs-read、--lh-read、--fs-poster）。所有颜色从 public/css/tokens.css 取，除 tokens.css 外不再出现十六进制/rgba 颜色。
