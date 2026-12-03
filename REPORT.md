@@ -54,14 +54,14 @@
 
 这是改名后、推本分支之前的 main。GitHub 改名自带旧地址重定向。
 
-推送之后再次 `git ls-remote origin`：
+第一次推上去之后的 `git ls-remote origin`：
 
 ```
 69880dee318848fa1ed6633f3b265444086a71d8	refs/heads/main
 8cd0b566067dd8f0e373725952cd27cb3a6f0dd0	refs/heads/task/rename-openmos
 ```
 
-`8cd0b56` 是改名提交。本文件的这一段是随后补上的核对记录。没有合 main，没有部署。
+`8cd0b56` 是改名提交。本段是后补的核对，不改产品代码。main 仍是 `69880de`。没有合 main，没有部署。
 
 ## `node scripts/check.mjs`
 
