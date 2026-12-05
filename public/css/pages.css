@@ -1039,7 +1039,7 @@ article.mcp-project-card {
 .mcp-project-card .record-info { flex: 1; }
 .mcp-project-card .record-head { align-items: baseline; }
 .mcp-project-card .record-name {
-  font-family: var(--font-serif);
+  font-family: var(--font-serif-title);
   font-weight: 400;
   white-space: normal;
   overflow-wrap: anywhere;
@@ -1065,6 +1065,6 @@ article.mcp-project-card .card-actions {
 .mcp-project-dialog [data-mpanel][hidden] { display: none; }
 
 .mcp-project-dialog :is(.manage-info-name, h3) {
-  font-family: var(--font-serif);
+  font-family: var(--font-serif-title);
   font-weight: 400;
 }

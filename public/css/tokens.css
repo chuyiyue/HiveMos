@@ -23,6 +23,23 @@
   font-style: normal;
   font-display: swap;
 }
+/* Title-only CJK serif. Same glyph file as Noto Serif SC, but its font box is
+   normalised to Newsreader (ascent 73.5% / descent 26.5%) and its glyphs are
+   scaled to the Newsreader cap height, so mixed 中文 + Latin headings share one
+   baseline and one optical size. Body copy keeps the unadjusted family. */
+@font-face {
+  font-family: "Noto Serif SC Title";
+  src: url("/fonts/noto-serif-sc-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 88%;
+  /* size-adjust scales the override values too: 83.52% x 88% = 73.5% of the
+     parent em, matching Newsreader's hhea ascent/descent. */
+  ascent-override: 83.52%;
+  descent-override: 30.11%;
+  line-gap-override: 0%;
+}
 @font-face {
   font-family: "Inter";
   src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2");
@@ -163,6 +180,9 @@
     "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
   --font-serif: "Twemoji Country Flags", "Newsreader", "Noto Serif SC", "Songti SC",
     "Source Han Serif SC", "Noto Serif CJK SC", "STSong", Georgia, "Times New Roman", serif;
+  --font-serif-title: "Twemoji Country Flags", "Newsreader", "Noto Serif SC Title",
+    "Noto Serif SC", "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", "STSong",
+    Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
   --fs-xs: 0.75rem;
   --fs-sm: 0.8125rem;

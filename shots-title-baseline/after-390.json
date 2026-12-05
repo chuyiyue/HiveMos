@@ -1,0 +1,715 @@
+{
+  "index": [
+    {
+      "tag": "SPAN",
+      "cls": "device-name",
+      "text": "订阅 Agent 一号",
+      "fontFamily": "\"Twemoji Country Flags\", Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, \"PingFang SC\", \"Hiragino Sans GB\", \"Noto Sans SC\", \"Source Han Sans SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "lineHeight": "23.25px",
+      "latinChar": "A",
+      "cjkChar": "订",
+      "metrics": {
+        "latInkAscent": 11,
+        "latInkDescent": 0,
+        "hanInkAscent": 13,
+        "hanInkDescent": 2,
+        "latBoxAscent": 15,
+        "latBoxDescent": 4,
+        "hanBoxAscent": 16,
+        "hanBoxDescent": 5,
+        "cjkFamily": "Noto Sans CJK SC"
+      },
+      "deltas": {
+        "inkTop": -2,
+        "inkBottom": 2,
+        "fontBaselineOffset": 1
+      },
+      "rangeRects": {
+        "latinChar": [
+          {
+            "top": 718.16,
+            "bottom": 737.16,
+            "h": 19
+          }
+        ],
+        "cjkChar": [
+          {
+            "top": 718.16,
+            "bottom": 737.16,
+            "h": 19
+          }
+        ],
+        "whole": [
+          {
+            "top": 718.16,
+            "bottom": 737.16,
+            "h": 19
+          }
+        ]
+      }
+    }
+  ],
+  "agents": [
+    {
+      "tag": "SPAN",
+      "cls": "device-name",
+      "text": "订阅 Agent 一号",
+      "fontFamily": "\"Twemoji Country Flags\", Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, \"PingFang SC\", \"Hiragino Sans GB\", \"Noto Sans SC\", \"Source Han Sans SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "lineHeight": "23.25px",
+      "latinChar": "A",
+      "cjkChar": "订",
+      "metrics": {
+        "latInkAscent": 11,
+        "latInkDescent": 0,
+        "hanInkAscent": 13,
+        "hanInkDescent": 2,
+        "latBoxAscent": 15,
+        "latBoxDescent": 4,
+        "hanBoxAscent": 16,
+        "hanBoxDescent": 5,
+        "cjkFamily": "Noto Sans CJK SC"
+      },
+      "deltas": {
+        "inkTop": -2,
+        "inkBottom": 2,
+        "fontBaselineOffset": 1
+      },
+      "rangeRects": {
+        "latinChar": [
+          {
+            "top": 718.16,
+            "bottom": 737.16,
+            "h": 19
+          }
+        ],
+        "cjkChar": [
+          {
+            "top": 718.16,
+            "bottom": 737.16,
+            "h": 19
+          }
+        ],
+        "whole": [
+          {
+            "top": 718.16,
+            "bottom": 737.16,
+            "h": 19
+          }
+        ]
+      }
+    },
+    {
+      "tag": "H2",
+      "cls": "",
+      "text": "订阅 Agents",
+      "fontFamily": "\"Twemoji Country Flags\", Newsreader, \"Noto Serif SC Title\", \"Noto Serif SC\", \"Songti SC\", \"Source Han Serif SC\", \"Noto Serif CJK SC\", STSong, Georgia, \"Times New Roman\", serif",
+      "fontSize": "24px",
+      "fontWeight": "400",
+      "lineHeight": "30px",
+      "latinChar": "A",
+      "cjkChar": "订",
+      "metrics": {
+        "latInkAscent": 17,
+        "latInkDescent": 0,
+        "hanInkAscent": 18,
+        "hanInkDescent": 2,
+        "latBoxAscent": 18,
+        "latBoxDescent": 6,
+        "hanBoxAscent": 18,
+        "hanBoxDescent": 6,
+        "cjkFamily": "Noto Serif SC Title"
+      },
+      "deltas": {
+        "inkTop": -1,
+        "inkBottom": 2,
+        "fontBaselineOffset": 0
+      },
+      "rangeRects": {
+        "latinChar": [
+          {
+            "top": 230.25,
+            "bottom": 254.25,
+            "h": 24
+          }
+        ],
+        "cjkChar": [
+          {
+            "top": 230.25,
+            "bottom": 254.25,
+            "h": 24
+          }
+        ],
+        "whole": [
+          {
+            "top": 230.25,
+            "bottom": 254.25,
+            "h": 24
+          }
+        ]
+      }
+    },
+    {
+      "tag": "H3",
+      "cls": "record-name",
+      "text": "订阅 Agent 一号",
+      "fontFamily": "\"Twemoji Country Flags\", Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, \"PingFang SC\", \"Hiragino Sans GB\", \"Noto Sans SC\", \"Source Han Sans SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "20px",
+      "fontWeight": "600",
+      "lineHeight": "25px",
+      "latinChar": "A",
+      "cjkChar": "订",
+      "metrics": {
+        "latInkAscent": 14,
+        "latInkDescent": 0,
+        "hanInkAscent": 18,
+        "hanInkDescent": 2,
+        "latBoxAscent": 19,
+        "latBoxDescent": 5,
+        "hanBoxAscent": 23,
+        "hanBoxDescent": 6,
+        "cjkFamily": "Noto Sans CJK SC"
+      },
+      "deltas": {
+        "inkTop": -4,
+        "inkBottom": 2,
+        "fontBaselineOffset": 4
+      },
+      "rangeRects": {
+        "latinChar": [
+          {
+            "top": 468,
+            "bottom": 492,
+            "h": 24
+          },
+          {
+            "top": 468,
+            "bottom": 492,
+            "h": 24
+          }
+        ],
+        "cjkChar": [
+          {
+            "top": 468,
+            "bottom": 492,
+            "h": 24
+          },
+          {
+            "top": 468,
+            "bottom": 492,
+            "h": 24
+          }
+        ],
+        "whole": [
+          {
+            "top": 468,
+            "bottom": 492,
+            "h": 24
+          },
+          {
+            "top": 468,
+            "bottom": 492,
+            "h": 24
+          }
+        ]
+      }
+    }
+  ],
+  "machines": [
+    {
+      "tag": "SPAN",
+      "cls": "device-name",
+      "text": "订阅 Agent 一号",
+      "fontFamily": "\"Twemoji Country Flags\", Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, \"PingFang SC\", \"Hiragino Sans GB\", \"Noto Sans SC\", \"Source Han Sans SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "lineHeight": "23.25px",
+      "latinChar": "A",
+      "cjkChar": "订",
+      "metrics": {
+        "latInkAscent": 11,
+        "latInkDescent": 0,
+        "hanInkAscent": 13,
+        "hanInkDescent": 2,
+        "latBoxAscent": 15,
+        "latBoxDescent": 4,
+        "hanBoxAscent": 16,
+        "hanBoxDescent": 5,
+        "cjkFamily": "Noto Sans CJK SC"
+      },
+      "deltas": {
+        "inkTop": -2,
+        "inkBottom": 2,
+        "fontBaselineOffset": 1
+      },
+      "rangeRects": {
+        "latinChar": [
+          {
+            "top": 718.16,
+            "bottom": 737.16,
+            "h": 19
+          }
+        ],
+        "cjkChar": [
+          {
+            "top": 718.16,
+            "bottom": 737.16,
+            "h": 19
+          }
+        ],
+        "whole": [
+          {
+            "top": 718.16,
+            "bottom": 737.16,
+            "h": 19
+          }
+        ]
+      }
+    }
+  ],
+  "memory-soul": [
+    {
+      "tag": "SPAN",
+      "cls": "device-name",
+      "text": "订阅 Agent 一号",
+      "fontFamily": "\"Twemoji Country Flags\", Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, \"PingFang SC\", \"Hiragino Sans GB\", \"Noto Sans SC\", \"Source Han Sans SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "lineHeight": "23.25px",
+      "latinChar": "A",
+      "cjkChar": "订",
+      "metrics": {
+        "latInkAscent": 11,
+        "latInkDescent": 0,
+        "hanInkAscent": 13,
+        "hanInkDescent": 2,
+        "latBoxAscent": 15,
+        "latBoxDescent": 4,
+        "hanBoxAscent": 16,
+        "hanBoxDescent": 5,
+        "cjkFamily": "Noto Sans CJK SC"
+      },
+      "deltas": {
+        "inkTop": -2,
+        "inkBottom": 2,
+        "fontBaselineOffset": 1
+      },
+      "rangeRects": {
+        "latinChar": [
+          {
+            "top": 718.16,
+            "bottom": 737.16,
+            "h": 19
+          }
+        ],
+        "cjkChar": [
+          {
+            "top": 718.16,
+            "bottom": 737.16,
+            "h": 19
+          }
+        ],
+        "whole": [
+          {
+            "top": 718.16,
+            "bottom": 737.16,
+            "h": 19
+          }
+        ]
+      }
+    },
+    {
+      "tag": "H1",
+      "cls": "topbar-title",
+      "text": "记忆与 Soul",
+      "fontFamily": "\"Twemoji Country Flags\", Newsreader, \"Noto Serif SC Title\", \"Noto Serif SC\", \"Songti SC\", \"Source Han Serif SC\", \"Noto Serif CJK SC\", STSong, Georgia, \"Times New Roman\", serif",
+      "fontSize": "20px",
+      "fontWeight": "400",
+      "lineHeight": "25px",
+      "latinChar": "S",
+      "cjkChar": "记",
+      "metrics": {
+        "latInkAscent": 14,
+        "latInkDescent": 0,
+        "hanInkAscent": 15,
+        "hanInkDescent": 2,
+        "latBoxAscent": 15,
+        "latBoxDescent": 5,
+        "hanBoxAscent": 15,
+        "hanBoxDescent": 5,
+        "cjkFamily": "Noto Serif SC Title"
+      },
+      "deltas": {
+        "inkTop": -1,
+        "inkBottom": 2,
+        "fontBaselineOffset": 0
+      },
+      "rangeRects": {
+        "latinChar": [
+          {
+            "top": 21.5,
+            "bottom": 41.5,
+            "h": 20
+          }
+        ],
+        "cjkChar": [
+          {
+            "top": 21.5,
+            "bottom": 41.5,
+            "h": 20
+          }
+        ],
+        "whole": [
+          {
+            "top": 21.5,
+            "bottom": 41.5,
+            "h": 20
+          }
+        ]
+      }
+    },
+    {
+      "tag": "P",
+      "cls": "empty-title",
+      "text": "还没有 Soul",
+      "fontFamily": "\"Twemoji Country Flags\", Newsreader, \"Noto Serif SC Title\", \"Noto Serif SC\", \"Songti SC\", \"Source Han Serif SC\", \"Noto Serif CJK SC\", STSong, Georgia, \"Times New Roman\", serif",
+      "fontSize": "20px",
+      "fontWeight": "400",
+      "lineHeight": "25px",
+      "latinChar": "S",
+      "cjkChar": "还",
+      "metrics": {
+        "latInkAscent": 14,
+        "latInkDescent": 0,
+        "hanInkAscent": 15,
+        "hanInkDescent": 2,
+        "latBoxAscent": 15,
+        "latBoxDescent": 5,
+        "hanBoxAscent": 15,
+        "hanBoxDescent": 5,
+        "cjkFamily": "Noto Serif SC Title"
+      },
+      "deltas": {
+        "inkTop": -1,
+        "inkBottom": 2,
+        "fontBaselineOffset": 0
+      },
+      "rangeRects": {
+        "latinChar": [],
+        "cjkChar": [],
+        "whole": []
+      }
+    }
+  ],
+  "mcp-skills": [
+    {
+      "tag": "SPAN",
+      "cls": "device-name",
+      "text": "订阅 Agent 一号",
+      "fontFamily": "\"Twemoji Country Flags\", Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, \"PingFang SC\", \"Hiragino Sans GB\", \"Noto Sans SC\", \"Source Han Sans SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "lineHeight": "23.25px",
+      "latinChar": "A",
+      "cjkChar": "订",
+      "metrics": {
+        "latInkAscent": 11,
+        "latInkDescent": 0,
+        "hanInkAscent": 13,
+        "hanInkDescent": 2,
+        "latBoxAscent": 15,
+        "latBoxDescent": 4,
+        "hanBoxAscent": 16,
+        "hanBoxDescent": 5,
+        "cjkFamily": "Noto Sans CJK SC"
+      },
+      "deltas": {
+        "inkTop": -2,
+        "inkBottom": 2,
+        "fontBaselineOffset": 1
+      },
+      "rangeRects": {
+        "latinChar": [
+          {
+            "top": 718.16,
+            "bottom": 737.16,
+            "h": 19
+          }
+        ],
+        "cjkChar": [
+          {
+            "top": 718.16,
+            "bottom": 737.16,
+            "h": 19
+          }
+        ],
+        "whole": [
+          {
+            "top": 718.16,
+            "bottom": 737.16,
+            "h": 19
+          }
+        ]
+      }
+    },
+    {
+      "tag": "H1",
+      "cls": "topbar-title",
+      "text": "MCP 与 Skills",
+      "fontFamily": "\"Twemoji Country Flags\", Newsreader, \"Noto Serif SC Title\", \"Noto Serif SC\", \"Songti SC\", \"Source Han Serif SC\", \"Noto Serif CJK SC\", STSong, Georgia, \"Times New Roman\", serif",
+      "fontSize": "20px",
+      "fontWeight": "400",
+      "lineHeight": "25px",
+      "latinChar": "M",
+      "cjkChar": "与",
+      "metrics": {
+        "latInkAscent": 14,
+        "latInkDescent": 0,
+        "hanInkAscent": 15,
+        "hanInkDescent": 1,
+        "latBoxAscent": 15,
+        "latBoxDescent": 5,
+        "hanBoxAscent": 15,
+        "hanBoxDescent": 5,
+        "cjkFamily": "Noto Serif SC Title"
+      },
+      "deltas": {
+        "inkTop": -1,
+        "inkBottom": 1,
+        "fontBaselineOffset": 0
+      },
+      "rangeRects": {
+        "latinChar": [
+          {
+            "top": 21.5,
+            "bottom": 41.5,
+            "h": 20
+          }
+        ],
+        "cjkChar": [
+          {
+            "top": 21.5,
+            "bottom": 41.5,
+            "h": 20
+          }
+        ],
+        "whole": [
+          {
+            "top": 21.5,
+            "bottom": 41.5,
+            "h": 20
+          }
+        ]
+      }
+    },
+    {
+      "tag": "H3",
+      "cls": "record-name",
+      "text": "Cloud Mail 邮件",
+      "fontFamily": "\"Twemoji Country Flags\", Newsreader, \"Noto Serif SC Title\", \"Noto Serif SC\", \"Songti SC\", \"Source Han Serif SC\", \"Noto Serif CJK SC\", STSong, Georgia, \"Times New Roman\", serif",
+      "fontSize": "20px",
+      "fontWeight": "400",
+      "lineHeight": "25px",
+      "latinChar": "C",
+      "cjkChar": "邮",
+      "metrics": {
+        "latInkAscent": 14,
+        "latInkDescent": 0,
+        "hanInkAscent": 15,
+        "hanInkDescent": 1,
+        "latBoxAscent": 15,
+        "latBoxDescent": 5,
+        "hanBoxAscent": 15,
+        "hanBoxDescent": 5,
+        "cjkFamily": "Noto Serif SC Title"
+      },
+      "deltas": {
+        "inkTop": -1,
+        "inkBottom": 1,
+        "fontBaselineOffset": 0
+      },
+      "rangeRects": {
+        "latinChar": [
+          {
+            "top": 348.5,
+            "bottom": 368.5,
+            "h": 20
+          }
+        ],
+        "cjkChar": [
+          {
+            "top": 348.5,
+            "bottom": 368.5,
+            "h": 20
+          }
+        ],
+        "whole": [
+          {
+            "top": 348.5,
+            "bottom": 368.5,
+            "h": 20
+          }
+        ]
+      }
+    }
+  ],
+  "tasks-calendar": [
+    {
+      "tag": "SPAN",
+      "cls": "device-name",
+      "text": "订阅 Agent 一号",
+      "fontFamily": "\"Twemoji Country Flags\", Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, \"PingFang SC\", \"Hiragino Sans GB\", \"Noto Sans SC\", \"Source Han Sans SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "lineHeight": "23.25px",
+      "latinChar": "A",
+      "cjkChar": "订",
+      "metrics": {
+        "latInkAscent": 11,
+        "latInkDescent": 0,
+        "hanInkAscent": 13,
+        "hanInkDescent": 2,
+        "latBoxAscent": 15,
+        "latBoxDescent": 4,
+        "hanBoxAscent": 16,
+        "hanBoxDescent": 5,
+        "cjkFamily": "Noto Sans CJK SC"
+      },
+      "deltas": {
+        "inkTop": -2,
+        "inkBottom": 2,
+        "fontBaselineOffset": 1
+      },
+      "rangeRects": {
+        "latinChar": [
+          {
+            "top": 718.16,
+            "bottom": 737.16,
+            "h": 19
+          }
+        ],
+        "cjkChar": [
+          {
+            "top": 718.16,
+            "bottom": 737.16,
+            "h": 19
+          }
+        ],
+        "whole": [
+          {
+            "top": 718.16,
+            "bottom": 737.16,
+            "h": 19
+          }
+        ]
+      }
+    }
+  ],
+  "vault": [
+    {
+      "tag": "SPAN",
+      "cls": "device-name",
+      "text": "订阅 Agent 一号",
+      "fontFamily": "\"Twemoji Country Flags\", Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, \"PingFang SC\", \"Hiragino Sans GB\", \"Noto Sans SC\", \"Source Han Sans SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "lineHeight": "23.25px",
+      "latinChar": "A",
+      "cjkChar": "订",
+      "metrics": {
+        "latInkAscent": 11,
+        "latInkDescent": 0,
+        "hanInkAscent": 13,
+        "hanInkDescent": 2,
+        "latBoxAscent": 15,
+        "latBoxDescent": 4,
+        "hanBoxAscent": 16,
+        "hanBoxDescent": 5,
+        "cjkFamily": "Noto Sans CJK SC"
+      },
+      "deltas": {
+        "inkTop": -2,
+        "inkBottom": 2,
+        "fontBaselineOffset": 1
+      },
+      "rangeRects": {
+        "latinChar": [
+          {
+            "top": 718.16,
+            "bottom": 737.16,
+            "h": 19
+          }
+        ],
+        "cjkChar": [
+          {
+            "top": 718.16,
+            "bottom": 737.16,
+            "h": 19
+          }
+        ],
+        "whole": [
+          {
+            "top": 718.16,
+            "bottom": 737.16,
+            "h": 19
+          }
+        ]
+      }
+    }
+  ],
+  "settings": [
+    {
+      "tag": "SPAN",
+      "cls": "device-name",
+      "text": "订阅 Agent 一号",
+      "fontFamily": "\"Twemoji Country Flags\", Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, \"PingFang SC\", \"Hiragino Sans GB\", \"Noto Sans SC\", \"Source Han Sans SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "lineHeight": "23.25px",
+      "latinChar": "A",
+      "cjkChar": "订",
+      "metrics": {
+        "latInkAscent": 11,
+        "latInkDescent": 0,
+        "hanInkAscent": 13,
+        "hanInkDescent": 2,
+        "latBoxAscent": 15,
+        "latBoxDescent": 4,
+        "hanBoxAscent": 17,
+        "hanBoxDescent": 4,
+        "cjkFamily": "Noto Sans CJK SC"
+      },
+      "deltas": {
+        "inkTop": -2,
+        "inkBottom": 2,
+        "fontBaselineOffset": 2
+      },
+      "rangeRects": {
+        "latinChar": [
+          {
+            "top": 718.16,
+            "bottom": 737.16,
+            "h": 19
+          }
+        ],
+        "cjkChar": [
+          {
+            "top": 718.16,
+            "bottom": 737.16,
+            "h": 19
+          }
+        ],
+        "whole": [
+          {
+            "top": 718.16,
+            "bottom": 737.16,
+            "h": 19
+          }
+        ]
+      }
+    }
+  ]
+}
