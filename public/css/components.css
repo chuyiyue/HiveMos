@@ -818,7 +818,7 @@ dialog.side-panel[open] { animation: side-panel-in 0.22s ease; }
 .copy-text[data-copy].is-copied { color: var(--success-text); text-decoration: none; }
 .copy-text[data-copy].is-copied::after { opacity: 0; }
 
-/* The Agent MCP endpoint is shown in full (domain + /mcp?token=…), so it
+/* The Agent MCP endpoint is shown in full (domain + /mcp?token=<token>), so it
    must wrap instead of being clipped to one ellipsized line. Long tokens
    break anywhere so the dialog never overflows on desktop or narrow
    (390px) screens. */
