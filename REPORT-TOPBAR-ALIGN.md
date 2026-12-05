@@ -101,3 +101,9 @@
 - 没改 `tokens.css` / `base.css` / `pages.css`（标题基线线），没碰另一工作树 `/data/workspace/openmos-title-baseline`。
 - 没动设置页 TOTP 校验码框的 `data-1p-ignore`。
 - `DESIGN.md` §8.2 的顶栏代码块仍写着旧的 `align-items: flex-end` / `padding: 24px 0 8px`；按本简报「预计只动 shell.css、提交只含样式＋报告＋截图」的范围，未纳入本次提交，留待设计文档单独同步。
+
+## 提交与推送
+
+- 本分支提交 `19fbe06`：`public/css/shell.css`（2 条声明）＋ `REPORT-TOPBAR-ALIGN.md` ＋ `shots/`（1440/390 前后截图、`topbar-align-metrics.json`）。
+- 只推 `task/topbar-align`，未合 main、未部署。
+
