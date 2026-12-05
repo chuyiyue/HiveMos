@@ -171,7 +171,7 @@
   --fs-lg: 1.25rem;
   --fs-xl: 1.5rem;
   --fs-2xl: 2.25rem;
-  --fs-display: clamp(2.25rem, 1.7rem + 2vw, 3rem);
+  --fs-display: 2.25rem;
   --fs-read: 1.0625rem;
   --fs-poster: 4rem;
   --lh-tight: 1.25;

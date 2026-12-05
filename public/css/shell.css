@@ -414,39 +414,6 @@ button.account-logout:hover { background: var(--sidebar-bg-hover); color: var(--
 
 .topbar-title { flex: none; }
 
-.topbar-lede {
-  width: min(1080px, calc(100% - 64px));
-  margin: 0 auto;
-  padding: 0 20px 16px;
-  border: 1px solid var(--border);
-  border-top: 0;
-  border-radius: 0 0 var(--r-lg) var(--r-lg);
-  background: var(--surface);
-  font-family: var(--font-serif);
-  font-style: italic;
-}
-
-@media (min-width: 640px) {
-  .topbar.topbar-with-lede {
-    margin-top: 24px;
-    padding: 16px 20px 4px;
-    border: 1px solid var(--border);
-    border-bottom: 0;
-    border-radius: var(--r-lg) var(--r-lg) 0 0;
-    background: var(--surface);
-  }
-}
-
-@media (max-width: 639px) {
-  .topbar-lede {
-    width: calc(100% - 32px);
-    margin-top: 12px;
-    padding: 8px 12px;
-    border-top: 1px solid var(--border);
-    border-radius: var(--r-lg);
-  }
-}
-
 @media (min-width: 640px) {
   :root { --topbar-height: 0px; }
 
@@ -454,7 +421,7 @@ button.account-logout:hover { background: var(--sidebar-bg-hover); color: var(--
     align-items: flex-end;
     width: min(1080px, calc(100% - 64px));
     margin: 0 auto;
-    padding: 40px 0 8px;
+    padding: 24px 0 8px;
   }
 
   .topbar-title {
@@ -621,7 +588,7 @@ button.account-logout:hover { background: var(--sidebar-bg-hover); color: var(--
     color: var(--bg);
     z-index: 50;
   }
-  .page, .topbar, .topbar-lede { width: min(1080px, calc(100% - 40px)); }
+  .page, .topbar { width: min(1080px, calc(100% - 40px)); }
 }
 
 @media (max-width: 639px) {

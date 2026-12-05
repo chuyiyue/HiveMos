@@ -2262,30 +2262,9 @@
     return body;
   }
 
-  var pageLedes = {
-    "/": "查看最近动态、告警、调用记录和系统日志。",
-    "/agents": "管理设备和 OAuth 应用。",
-    "/machines": "管理服务器、云主机、边缘计算和代理。",
-    "/memory-soul": "查看记忆、待确认提案和 Soul 版本。",
-    "/mcp-skills": "管理 MCP 服务、Skills 和 API。",
-    "/tasks-calendar": "查看任务、失败队列和日历日程。",
-    "/vault": "管理保险库条目、邮箱、验证码和模型网关。",
-    "/settings": "管理管理员账号、会话、功能设置及同步与备份。",
-  };
-
   function mount(html) {
     var page = document.getElementById("page");
     if (!page) return;
-    var topbar = page.previousElementSibling;
-    var path = location.pathname.replace(/\/$/, "").replace(/\.html$/, "");
-    var summary = pageLedes[path === "/index" ? "/" : path || "/"];
-    if (summary && topbar && topbar.classList.contains("topbar")) {
-      var lede = document.createElement("p");
-      lede.className = "lede topbar-lede";
-      lede.textContent = summary;
-      topbar.classList.add("topbar-with-lede");
-      topbar.after(lede);
-    }
     if (html === undefined) return;
     page.innerHTML = html;
     if (!location.hash) return;

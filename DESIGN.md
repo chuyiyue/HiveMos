@@ -28,7 +28,7 @@
 | 暗色 | **保留，但改成暖深灰（沿用现有 `#262624` 系），默认主题从“跟随系统”改成“浅色”**。理由：卡片要求“全站暖纸底”；暗色只做用户主动选择，且要修掉现有暗色里白字压陶土 3.12:1 的问题 |
 | 圆角 | 统一 12px（卡片、面板、弹窗、按钮、输入框）；8px 只给内嵌小件（标签内芯、代码块） |
 | 阴影 | 卡片零阴影；浮层（弹窗、菜单、吐司）用暖色柔影 |
-| 顶栏 | 桌面端顶栏不再 sticky，页面标题放大成 40–48px 衬线“编辑部式”标题；手机端保留紧凑 sticky 顶栏（要留着菜单键） |
+| 顶栏 | 桌面端顶栏不再 sticky，页面标题用 36px 衬线“编辑部式”标题（不加小标题）；手机端保留紧凑 sticky 顶栏（要留着菜单键） |
 | 字体加载 | 仓库**没有 CSP**（§2.5），不挡字体；但 `src/index.ts` 的 `PUBLIC_ASSETS` 白名单只放行 `/css/*`，**字体放 `/fonts/` 必须加白名单**，否则登录页拿不到字体（§2.5） |
 
 ---
@@ -410,7 +410,7 @@ Copernicus 是专有字体，不可分发。替代方案（均 SIL OFL 1.1，可
 | 角色 | token / 值 | 字体 · 字重 · 行高 | 用在这些选择器 |
 | --- | --- | --- | --- |
 | Poster 64px | `--fs-poster: 4rem`（新增） | serif 400 · 1.1 | **当前不用**。卡片里的 64px 是海报；本面板没有合适的大面积位置。保留变量，将来总览首屏引语用 |
-| Display 页面标题 | `--fs-display: clamp(2.25rem, 1.7rem + 2vw, 3rem)`（新增，36→48px） | serif 400 · 1.25 | 桌面 `.topbar-title`（见 §8.2）；`h1` |
+| Display 页面标题 | `--fs-display: 2.25rem`（36px） | serif 400 · 1.25 | 桌面 `.topbar-title`（见 §8.2）；`h1` |
 | 登录/404 标题 | `--fs-2xl 2.25rem`（36px，现值不变） | serif 400 · 1.25 | `.auth-title`（`shell.css:543`），登录卡只有 400px 宽，不上 Display |
 | H2 分区标题 | `--fs-xl: 1.5rem`（24px，原 1.625rem 改小） | serif 400 · 1.3 | `h2`（`base.css:38`）、`.section-head h2`、`.settings-section h2`。**`base.css:21-26` 里 h2/h3 现在是 sans 600，h2 改成衬线 400** |
 | H3 弹窗/空态/品牌 | `--fs-lg: 1.25rem`（20px） | serif 400 · 1.3 | `.modal-title`、`.empty-title`、`.brand-name`、`.auth-step-title`、`.action-menu-title`（后者用 `--fs-md` 保持 sans） |
@@ -499,7 +499,7 @@ Copernicus 是专有字体，不可分发。替代方案（均 SIL OFL 1.1，可
   .topbar {
     position: static; min-height: 0;
     width: min(1080px, calc(100% - 64px)); margin: 0 auto;
-    padding: 40px 0 8px; border-bottom: 0;
+    padding: 24px 0 8px; border-bottom: 0;
     background: transparent; backdrop-filter: none;
     align-items: flex-end;
   }
@@ -511,7 +511,7 @@ Copernicus 是专有字体，不可分发。替代方案（均 SIL OFL 1.1，可
 - 手机（≤639px）保持**紧凑 sticky 顶栏**：纸底纯色（去掉 `color-mix` + `backdrop-filter`）、底部 1px `--border`、标题 `--fs-lg` 衬线、保留 `#menu-toggle`。
 - 主题切换钮 `.topbar .icon-btn[data-theme-toggle]`：保持线性图标，墨色（`--text-2`），不用陶土。
 - `h1.topbar-title` 在每页只有一个，保持它是唯一的 `h1`（无障碍）；**不要往 DOM 里加第二个 h1**。
-- 可选（阶段 8）：在 `common.js` 的 `mount()` 里按页给 `.topbar` 下面补一行 `.lede` 副题（衬线斜体 `--text-2`），做成“标题 + 一句话”的卡片式页头；仓库目前没有这行文案，需要产品给文案，**默认不做**。
+- 顶栏不设小标题：`common.js` 的 `mount()` 不生成 `.topbar-lede`，也不给 `.topbar` 加 `topbar-with-lede`。页面只有一行 `.topbar-title`。
 
 **抽屉**：`.sidebar-backdrop` 用 `--overlay`（暖黑），无模糊。
 
@@ -694,7 +694,7 @@ Copernicus 是专有字体，不可分发。替代方案（均 SIL OFL 1.1，可
 - **触控**：≤639px 按钮/输入框 `min-height: 44px`（`base.css:~146` 现状）；`.perm-check` 40×40。
 - **语义**：每页一个 `h1`；分区 `h2` 与 `aria-labelledby`（设置页已有）；页签 `role="tablist/tab"` + `aria-selected`（现有），选中状态不能只靠底色——选中项必须同时 `font-weight: 600`。
 - **Live region**：吐司 `aria-live="polite"`、`role="status"`；错误 `role="alert"`（登录页已有）。复制成功要同时有文字提示。
-- **缩放**：字号用 `rem`；`--fs-display` 用 `clamp` 且 200% 缩放不溢出；`.copy-text` 单行省略的字段必须有 `title`/完整值在 `data-copy`（现状）。
+- **缩放**：字号用 `rem`；`--fs-display` 固定 2.25rem，200% 缩放不溢出；`.copy-text` 单行省略的字段必须有 `title`/完整值在 `data-copy`（现状）。
 - **衬线与可读性**：中文衬线只用于 ≥17px 的标题与阅读正文，小字号（≤15px）一律黑体，避免宋体细笔画在低分屏上发虚。
 
 ---
@@ -746,7 +746,7 @@ Copernicus 是专有字体，不可分发。替代方案（均 SIL OFL 1.1，可
 ### 阶段 3 · 外壳
 - `shell.css`：顶栏改编辑部页头（桌面）、手机紧凑 sticky；侧栏选中态去陶土；移除 `backdrop-filter`。
 - 标志：生成/复制 `public/logo-mark.png`，10 个 HTML 的 `.mark img`（以及 `src/oauth-http.ts` 授权页头）改引用；`PUBLIC_ASSETS` 加 `/logo-mark.png`。
-- **验收**：桌面页面标题 40–48px 衬线、与内容左对齐；滚动时标题随页面滚走；≤639px 顶栏仍 sticky 且菜单键可用；设置页 `.settings-nav` sticky 偏移正确（`--topbar-height: 0`）；锚点跳转（`.record:target`、`scroll-margin-top`）不被遮挡。
+- **验收**：桌面页面标题 36px 衬线、与内容左对齐、无小标题；滚动时标题随页面滚走；≤639px 顶栏仍 sticky 且菜单键可用；设置页 `.settings-nav` sticky 偏移正确（`--topbar-height: 0`）；锚点跳转（`.record:target`、`scroll-margin-top`）不被遮挡。
 
 ### 阶段 4 · 组件与“陶土预算”
 - 按 §8.3–§8.10 改 `base.css`、`components.css`、`pages.css`、`shell.css`；删重复规则（`.toast`/`.toasts` 一份、`.segmented` 一份、`.feature-cols` 一份）；
@@ -790,7 +790,7 @@ Copernicus 是专有字体，不可分发。替代方案（均 SIL OFL 1.1，可
 - [ ] 墨色文字 `#141413`；`--text-3` 在纸/羊皮纸/凹槽上 ≥ 4.5:1
 - [ ] 陶土 `#CC785C` 只出现在标志与主按钮家族（`--accent-button*`）、焦点色相；无陶土链接/选中底/开关/徽标
 - [ ] 主按钮白字对比度 ≥ 4.5:1（预设 A 4.78:1，或预设 B 墨字 5.63:1）
-- [ ] 页面标题 Newsreader 400（桌面 36–48px），中文标题无负字距、字重 400
+- [ ] 页面标题 Newsreader 400（桌面 36px），无顶栏小标题，中文标题无负字距、字重 400
 - [ ] 登录页未登录状态下字体与标志都能加载（`curl` 验证 200）
 - [ ] 圆角统一 12px（内嵌小件 8px）；卡片零阴影
 - [ ] 暗色为暖深灰；默认浅色；暗色两份声明一致
