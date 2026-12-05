@@ -499,9 +499,9 @@ Copernicus 是专有字体，不可分发。替代方案（均 SIL OFL 1.1，可
   .topbar {
     position: static; min-height: 0;
     width: min(1080px, calc(100% - 64px)); margin: 0 auto;
-    padding: 24px 0 8px; border-bottom: 0;
+    padding: 11.5px 0 20.5px; border-bottom: 0;
     background: transparent; backdrop-filter: none;
-    align-items: flex-end;
+    align-items: center;
   }
   .topbar-title { font-size: var(--fs-display); line-height: var(--lh-display); }
 }
