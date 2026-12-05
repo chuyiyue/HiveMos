@@ -49,9 +49,11 @@ Playwright + 系统 Chromium，视口 1750×922，登录后逐页测量 `.topbar
 
 ## 提交与推送
 
-- 分支 `task/topbar-compact`，基底 `main d14ee6c`。
-- 提交号：见下方「推送记录」段（提交后再补）。
+- 分支 `task/topbar-compact` 上先后两条提交：
+  - `846ad64`（`846ad64467667681e6718eaede14701a93dbc3d7`）：顶栏改动（4 个文件）+ 首版报告 + 截图。
+  - 其后一条只补本报告的提交号，不改产品代码。分支尖见 `git log origin/task/topbar-compact`。
 - 推送：`GIT_SSH_COMMAND="ssh -i ~/.ssh/subpanel-deploy -o IdentitiesOnly=yes" git push origin task/topbar-compact`。
+- 推送后 `git ls-remote origin`：`refs/heads/main` 仍是 `d14ee6c`，没动；`refs/heads/task/topbar-compact` 指向本分支尖。main 没有合并。
 - `git remote -v` 推前核对为 `git@github.com:chuyiyue/OpenMos.git`。
 - 只推分支：没有合 main、没有部署。
 
