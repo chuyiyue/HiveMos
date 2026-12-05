@@ -1,0 +1,1587 @@
+{
+  "before1440": {
+    "index.html": {
+      "sidebarBtn": {
+        "top": 18,
+        "bottom": 50,
+        "height": 32,
+        "center": 34,
+        "left": 199,
+        "width": 32,
+        "display": "flex"
+      },
+      "title": {
+        "top": 24,
+        "bottom": 69,
+        "height": 45,
+        "center": 46.5,
+        "left": 304,
+        "width": 72.02,
+        "display": "block"
+      },
+      "titleText": {
+        "top": 28,
+        "bottom": 64,
+        "height": 36,
+        "center": 46
+      },
+      "theme": {
+        "top": 31,
+        "bottom": 69,
+        "height": 38,
+        "center": 50,
+        "left": 1346,
+        "width": 38,
+        "display": "flex"
+      },
+      "hamburger": {
+        "top": 0,
+        "bottom": 0,
+        "height": 0,
+        "center": 0,
+        "left": 0,
+        "width": 0,
+        "display": "none"
+      },
+      "topbar": {
+        "top": 0,
+        "bottom": 77,
+        "height": 77,
+        "center": 38.5,
+        "left": 304,
+        "width": 1080,
+        "display": "flex"
+      },
+      "computed": {
+        "alignItems": "flex-end",
+        "padding": "24px 0px 8px",
+        "height": "77px"
+      },
+      "delta": {
+        "min": 34,
+        "max": 50,
+        "delta": 16
+      }
+    },
+    "memory-soul.html": {
+      "sidebarBtn": {
+        "top": 18,
+        "bottom": 50,
+        "height": 32,
+        "center": 34,
+        "left": 199,
+        "width": 32,
+        "display": "flex"
+      },
+      "title": {
+        "top": 24,
+        "bottom": 69,
+        "height": 45,
+        "center": 46.5,
+        "left": 304,
+        "width": 184.14,
+        "display": "block"
+      },
+      "titleText": {
+        "top": 28,
+        "bottom": 64,
+        "height": 36,
+        "center": 46
+      },
+      "theme": {
+        "top": 31,
+        "bottom": 69,
+        "height": 38,
+        "center": 50,
+        "left": 1346,
+        "width": 38,
+        "display": "flex"
+      },
+      "hamburger": {
+        "top": 0,
+        "bottom": 0,
+        "height": 0,
+        "center": 0,
+        "left": 0,
+        "width": 0,
+        "display": "none"
+      },
+      "topbar": {
+        "top": 0,
+        "bottom": 77,
+        "height": 77,
+        "center": 38.5,
+        "left": 304,
+        "width": 1080,
+        "display": "flex"
+      },
+      "computed": {
+        "alignItems": "flex-end",
+        "padding": "24px 0px 8px",
+        "height": "77px"
+      },
+      "delta": {
+        "min": 34,
+        "max": 50,
+        "delta": 16
+      }
+    },
+    "mcp-skills.html": {
+      "sidebarBtn": {
+        "top": 18,
+        "bottom": 50,
+        "height": 32,
+        "center": 34,
+        "left": 199,
+        "width": 32,
+        "display": "flex"
+      },
+      "title": {
+        "top": 24,
+        "bottom": 69,
+        "height": 45,
+        "center": 46.5,
+        "left": 304,
+        "width": 216.19,
+        "display": "block"
+      },
+      "titleText": {
+        "top": 28,
+        "bottom": 64,
+        "height": 36,
+        "center": 46
+      },
+      "theme": {
+        "top": 31,
+        "bottom": 69,
+        "height": 38,
+        "center": 50,
+        "left": 1346,
+        "width": 38,
+        "display": "flex"
+      },
+      "hamburger": {
+        "top": 0,
+        "bottom": 0,
+        "height": 0,
+        "center": 0,
+        "left": 0,
+        "width": 0,
+        "display": "none"
+      },
+      "topbar": {
+        "top": 0,
+        "bottom": 77,
+        "height": 77,
+        "center": 38.5,
+        "left": 304,
+        "width": 1080,
+        "display": "flex"
+      },
+      "computed": {
+        "alignItems": "flex-end",
+        "padding": "24px 0px 8px",
+        "height": "77px"
+      },
+      "delta": {
+        "min": 34,
+        "max": 50,
+        "delta": 16
+      }
+    },
+    "agents.html": {
+      "sidebarBtn": {
+        "top": 18,
+        "bottom": 50,
+        "height": 32,
+        "center": 34,
+        "left": 199,
+        "width": 32,
+        "display": "flex"
+      },
+      "title": {
+        "top": 24,
+        "bottom": 69,
+        "height": 45,
+        "center": 46.5,
+        "left": 304,
+        "width": 106.2,
+        "display": "block"
+      },
+      "titleText": {
+        "top": 28,
+        "bottom": 64,
+        "height": 36,
+        "center": 46
+      },
+      "theme": {
+        "top": 31,
+        "bottom": 69,
+        "height": 38,
+        "center": 50,
+        "left": 1346,
+        "width": 38,
+        "display": "flex"
+      },
+      "hamburger": {
+        "top": 0,
+        "bottom": 0,
+        "height": 0,
+        "center": 0,
+        "left": 0,
+        "width": 0,
+        "display": "none"
+      },
+      "topbar": {
+        "top": 0,
+        "bottom": 77,
+        "height": 77,
+        "center": 38.5,
+        "left": 304,
+        "width": 1080,
+        "display": "flex"
+      },
+      "computed": {
+        "alignItems": "flex-end",
+        "padding": "24px 0px 8px",
+        "height": "77px"
+      },
+      "delta": {
+        "min": 34,
+        "max": 50,
+        "delta": 16
+      }
+    },
+    "settings.html": {
+      "sidebarBtn": {
+        "top": 18,
+        "bottom": 50,
+        "height": 32,
+        "center": 34,
+        "left": 199,
+        "width": 32,
+        "display": "flex"
+      },
+      "title": {
+        "top": 24,
+        "bottom": 69,
+        "height": 45,
+        "center": 46.5,
+        "left": 296.5,
+        "width": 72.02,
+        "display": "block"
+      },
+      "titleText": {
+        "top": 28,
+        "bottom": 64,
+        "height": 36,
+        "center": 46
+      },
+      "theme": {
+        "top": 31,
+        "bottom": 69,
+        "height": 38,
+        "center": 50,
+        "left": 1338.5,
+        "width": 38,
+        "display": "flex"
+      },
+      "hamburger": {
+        "top": 0,
+        "bottom": 0,
+        "height": 0,
+        "center": 0,
+        "left": 0,
+        "width": 0,
+        "display": "none"
+      },
+      "topbar": {
+        "top": 0,
+        "bottom": 77,
+        "height": 77,
+        "center": 38.5,
+        "left": 296.5,
+        "width": 1080,
+        "display": "flex"
+      },
+      "computed": {
+        "alignItems": "flex-end",
+        "padding": "24px 0px 8px",
+        "height": "77px"
+      },
+      "delta": {
+        "min": 34,
+        "max": 50,
+        "delta": 16
+      }
+    }
+  },
+  "after1440": {
+    "index.html": {
+      "sidebarBtn": {
+        "top": 18,
+        "bottom": 50,
+        "height": 32,
+        "center": 34,
+        "left": 199,
+        "width": 32,
+        "display": "flex"
+      },
+      "title": {
+        "top": 11.5,
+        "bottom": 56.5,
+        "height": 45,
+        "center": 34,
+        "left": 304,
+        "width": 72.02,
+        "display": "block"
+      },
+      "titleText": {
+        "top": 15.5,
+        "bottom": 51.5,
+        "height": 36,
+        "center": 33.5
+      },
+      "theme": {
+        "top": 15,
+        "bottom": 53,
+        "height": 38,
+        "center": 34,
+        "left": 1346,
+        "width": 38,
+        "display": "flex"
+      },
+      "hamburger": {
+        "top": 0,
+        "bottom": 0,
+        "height": 0,
+        "center": 0,
+        "left": 0,
+        "width": 0,
+        "display": "none"
+      },
+      "topbar": {
+        "top": 0,
+        "bottom": 77,
+        "height": 77,
+        "center": 38.5,
+        "left": 304,
+        "width": 1080,
+        "display": "flex"
+      },
+      "computed": {
+        "alignItems": "center",
+        "padding": "11.5px 0px 20.5px",
+        "height": "77px"
+      },
+      "delta": {
+        "min": 34,
+        "max": 34,
+        "delta": 0
+      }
+    },
+    "memory-soul.html": {
+      "sidebarBtn": {
+        "top": 18,
+        "bottom": 50,
+        "height": 32,
+        "center": 34,
+        "left": 199,
+        "width": 32,
+        "display": "flex"
+      },
+      "title": {
+        "top": 11.5,
+        "bottom": 56.5,
+        "height": 45,
+        "center": 34,
+        "left": 304,
+        "width": 184.14,
+        "display": "block"
+      },
+      "titleText": {
+        "top": 15.5,
+        "bottom": 51.5,
+        "height": 36,
+        "center": 33.5
+      },
+      "theme": {
+        "top": 15,
+        "bottom": 53,
+        "height": 38,
+        "center": 34,
+        "left": 1346,
+        "width": 38,
+        "display": "flex"
+      },
+      "hamburger": {
+        "top": 0,
+        "bottom": 0,
+        "height": 0,
+        "center": 0,
+        "left": 0,
+        "width": 0,
+        "display": "none"
+      },
+      "topbar": {
+        "top": 0,
+        "bottom": 77,
+        "height": 77,
+        "center": 38.5,
+        "left": 304,
+        "width": 1080,
+        "display": "flex"
+      },
+      "computed": {
+        "alignItems": "center",
+        "padding": "11.5px 0px 20.5px",
+        "height": "77px"
+      },
+      "delta": {
+        "min": 34,
+        "max": 34,
+        "delta": 0
+      }
+    },
+    "mcp-skills.html": {
+      "sidebarBtn": {
+        "top": 18,
+        "bottom": 50,
+        "height": 32,
+        "center": 34,
+        "left": 199,
+        "width": 32,
+        "display": "flex"
+      },
+      "title": {
+        "top": 11.5,
+        "bottom": 56.5,
+        "height": 45,
+        "center": 34,
+        "left": 304,
+        "width": 216.19,
+        "display": "block"
+      },
+      "titleText": {
+        "top": 15.5,
+        "bottom": 51.5,
+        "height": 36,
+        "center": 33.5
+      },
+      "theme": {
+        "top": 15,
+        "bottom": 53,
+        "height": 38,
+        "center": 34,
+        "left": 1346,
+        "width": 38,
+        "display": "flex"
+      },
+      "hamburger": {
+        "top": 0,
+        "bottom": 0,
+        "height": 0,
+        "center": 0,
+        "left": 0,
+        "width": 0,
+        "display": "none"
+      },
+      "topbar": {
+        "top": 0,
+        "bottom": 77,
+        "height": 77,
+        "center": 38.5,
+        "left": 304,
+        "width": 1080,
+        "display": "flex"
+      },
+      "computed": {
+        "alignItems": "center",
+        "padding": "11.5px 0px 20.5px",
+        "height": "77px"
+      },
+      "delta": {
+        "min": 34,
+        "max": 34,
+        "delta": 0
+      }
+    },
+    "agents.html": {
+      "sidebarBtn": {
+        "top": 18,
+        "bottom": 50,
+        "height": 32,
+        "center": 34,
+        "left": 199,
+        "width": 32,
+        "display": "flex"
+      },
+      "title": {
+        "top": 11.5,
+        "bottom": 56.5,
+        "height": 45,
+        "center": 34,
+        "left": 304,
+        "width": 106.2,
+        "display": "block"
+      },
+      "titleText": {
+        "top": 15.5,
+        "bottom": 51.5,
+        "height": 36,
+        "center": 33.5
+      },
+      "theme": {
+        "top": 15,
+        "bottom": 53,
+        "height": 38,
+        "center": 34,
+        "left": 1346,
+        "width": 38,
+        "display": "flex"
+      },
+      "hamburger": {
+        "top": 0,
+        "bottom": 0,
+        "height": 0,
+        "center": 0,
+        "left": 0,
+        "width": 0,
+        "display": "none"
+      },
+      "topbar": {
+        "top": 0,
+        "bottom": 77,
+        "height": 77,
+        "center": 38.5,
+        "left": 304,
+        "width": 1080,
+        "display": "flex"
+      },
+      "computed": {
+        "alignItems": "center",
+        "padding": "11.5px 0px 20.5px",
+        "height": "77px"
+      },
+      "delta": {
+        "min": 34,
+        "max": 34,
+        "delta": 0
+      }
+    },
+    "settings.html": {
+      "sidebarBtn": {
+        "top": 18,
+        "bottom": 50,
+        "height": 32,
+        "center": 34,
+        "left": 199,
+        "width": 32,
+        "display": "flex"
+      },
+      "title": {
+        "top": 11.5,
+        "bottom": 56.5,
+        "height": 45,
+        "center": 34,
+        "left": 296.5,
+        "width": 72.02,
+        "display": "block"
+      },
+      "titleText": {
+        "top": 15.5,
+        "bottom": 51.5,
+        "height": 36,
+        "center": 33.5
+      },
+      "theme": {
+        "top": 15,
+        "bottom": 53,
+        "height": 38,
+        "center": 34,
+        "left": 1338.5,
+        "width": 38,
+        "display": "flex"
+      },
+      "hamburger": {
+        "top": 0,
+        "bottom": 0,
+        "height": 0,
+        "center": 0,
+        "left": 0,
+        "width": 0,
+        "display": "none"
+      },
+      "topbar": {
+        "top": 0,
+        "bottom": 77,
+        "height": 77,
+        "center": 38.5,
+        "left": 296.5,
+        "width": 1080,
+        "display": "flex"
+      },
+      "computed": {
+        "alignItems": "center",
+        "padding": "11.5px 0px 20.5px",
+        "height": "77px"
+      },
+      "delta": {
+        "min": 34,
+        "max": 34,
+        "delta": 0
+      }
+    }
+  },
+  "after390": {
+    "index.html": {
+      "sidebarBtn": {
+        "top": 0,
+        "bottom": 0,
+        "height": 0,
+        "center": 0,
+        "left": 0,
+        "width": 0,
+        "display": "none"
+      },
+      "title": {
+        "top": 19.5,
+        "bottom": 44.5,
+        "height": 25,
+        "center": 32,
+        "left": 66,
+        "width": 40,
+        "display": "block"
+      },
+      "titleText": {
+        "top": 21.5,
+        "bottom": 41.5,
+        "height": 20,
+        "center": 31.5
+      },
+      "theme": {
+        "top": 10,
+        "bottom": 54,
+        "height": 44,
+        "center": 32,
+        "left": 336,
+        "width": 38,
+        "display": "flex"
+      },
+      "hamburger": {
+        "top": 10,
+        "bottom": 54,
+        "height": 44,
+        "center": 32,
+        "left": 16,
+        "width": 38,
+        "display": "grid"
+      },
+      "topbar": {
+        "top": 0,
+        "bottom": 65,
+        "height": 65,
+        "center": 32.5,
+        "left": 0,
+        "width": 390,
+        "display": "flex"
+      },
+      "computed": {
+        "alignItems": "center",
+        "padding": "10px 16px",
+        "height": "65px"
+      },
+      "delta": {
+        "min": 32,
+        "max": 32,
+        "delta": 0
+      }
+    },
+    "memory-soul.html": {
+      "sidebarBtn": {
+        "top": 0,
+        "bottom": 0,
+        "height": 0,
+        "center": 0,
+        "left": 0,
+        "width": 0,
+        "display": "none"
+      },
+      "title": {
+        "top": 19.5,
+        "bottom": 44.5,
+        "height": 25,
+        "center": 32,
+        "left": 66,
+        "width": 102.31,
+        "display": "block"
+      },
+      "titleText": {
+        "top": 21.5,
+        "bottom": 41.5,
+        "height": 20,
+        "center": 31.5
+      },
+      "theme": {
+        "top": 10,
+        "bottom": 54,
+        "height": 44,
+        "center": 32,
+        "left": 336,
+        "width": 38,
+        "display": "flex"
+      },
+      "hamburger": {
+        "top": 10,
+        "bottom": 54,
+        "height": 44,
+        "center": 32,
+        "left": 16,
+        "width": 38,
+        "display": "grid"
+      },
+      "topbar": {
+        "top": 0,
+        "bottom": 65,
+        "height": 65,
+        "center": 32.5,
+        "left": 0,
+        "width": 390,
+        "display": "flex"
+      },
+      "computed": {
+        "alignItems": "center",
+        "padding": "10px 16px",
+        "height": "65px"
+      },
+      "delta": {
+        "min": 32,
+        "max": 32,
+        "delta": 0
+      }
+    },
+    "mcp-skills.html": {
+      "sidebarBtn": {
+        "top": 0,
+        "bottom": 0,
+        "height": 0,
+        "center": 0,
+        "left": 0,
+        "width": 0,
+        "display": "none"
+      },
+      "title": {
+        "top": 19.5,
+        "bottom": 44.5,
+        "height": 25,
+        "center": 32,
+        "left": 66,
+        "width": 120.11,
+        "display": "block"
+      },
+      "titleText": {
+        "top": 21.5,
+        "bottom": 41.5,
+        "height": 20,
+        "center": 31.5
+      },
+      "theme": {
+        "top": 10,
+        "bottom": 54,
+        "height": 44,
+        "center": 32,
+        "left": 336,
+        "width": 38,
+        "display": "flex"
+      },
+      "hamburger": {
+        "top": 10,
+        "bottom": 54,
+        "height": 44,
+        "center": 32,
+        "left": 16,
+        "width": 38,
+        "display": "grid"
+      },
+      "topbar": {
+        "top": 0,
+        "bottom": 65,
+        "height": 65,
+        "center": 32.5,
+        "left": 0,
+        "width": 390,
+        "display": "flex"
+      },
+      "computed": {
+        "alignItems": "center",
+        "padding": "10px 16px",
+        "height": "65px"
+      },
+      "delta": {
+        "min": 32,
+        "max": 32,
+        "delta": 0
+      }
+    },
+    "agents.html": {
+      "sidebarBtn": {
+        "top": 0,
+        "bottom": 0,
+        "height": 0,
+        "center": 0,
+        "left": 0,
+        "width": 0,
+        "display": "none"
+      },
+      "title": {
+        "top": 19.5,
+        "bottom": 44.5,
+        "height": 25,
+        "center": 32,
+        "left": 66,
+        "width": 59,
+        "display": "block"
+      },
+      "titleText": {
+        "top": 21.5,
+        "bottom": 41.5,
+        "height": 20,
+        "center": 31.5
+      },
+      "theme": {
+        "top": 10,
+        "bottom": 54,
+        "height": 44,
+        "center": 32,
+        "left": 336,
+        "width": 38,
+        "display": "flex"
+      },
+      "hamburger": {
+        "top": 10,
+        "bottom": 54,
+        "height": 44,
+        "center": 32,
+        "left": 16,
+        "width": 38,
+        "display": "grid"
+      },
+      "topbar": {
+        "top": 0,
+        "bottom": 65,
+        "height": 65,
+        "center": 32.5,
+        "left": 0,
+        "width": 390,
+        "display": "flex"
+      },
+      "computed": {
+        "alignItems": "center",
+        "padding": "10px 16px",
+        "height": "65px"
+      },
+      "delta": {
+        "min": 32,
+        "max": 32,
+        "delta": 0
+      }
+    },
+    "settings.html": {
+      "sidebarBtn": {
+        "top": 0,
+        "bottom": 0,
+        "height": 0,
+        "center": 0,
+        "left": 0,
+        "width": 0,
+        "display": "none"
+      },
+      "title": {
+        "top": 19.5,
+        "bottom": 44.5,
+        "height": 25,
+        "center": 32,
+        "left": 66,
+        "width": 40,
+        "display": "block"
+      },
+      "titleText": {
+        "top": 21.5,
+        "bottom": 41.5,
+        "height": 20,
+        "center": 31.5
+      },
+      "theme": {
+        "top": 10,
+        "bottom": 54,
+        "height": 44,
+        "center": 32,
+        "left": 321,
+        "width": 38,
+        "display": "flex"
+      },
+      "hamburger": {
+        "top": 10,
+        "bottom": 54,
+        "height": 44,
+        "center": 32,
+        "left": 16,
+        "width": 38,
+        "display": "grid"
+      },
+      "topbar": {
+        "top": 0,
+        "bottom": 65,
+        "height": 65,
+        "center": 32.5,
+        "left": 0,
+        "width": 375,
+        "display": "flex"
+      },
+      "computed": {
+        "alignItems": "center",
+        "padding": "10px 16px",
+        "height": "65px"
+      },
+      "delta": {
+        "min": 32,
+        "max": 32,
+        "delta": 0
+      }
+    }
+  },
+  "after1440collapsed": {
+    "index.html": {
+      "sidebarBtn": {
+        "top": 18,
+        "bottom": 50,
+        "height": 32,
+        "center": 34,
+        "left": 15.5,
+        "width": 32,
+        "display": "flex"
+      },
+      "title": {
+        "top": 11.5,
+        "bottom": 56.5,
+        "height": 45,
+        "center": 34,
+        "left": 212,
+        "width": 72.02,
+        "display": "block"
+      },
+      "titleText": {
+        "top": 15.5,
+        "bottom": 51.5,
+        "height": 36,
+        "center": 33.5
+      },
+      "theme": {
+        "top": 15,
+        "bottom": 53,
+        "height": 38,
+        "center": 34,
+        "left": 1254,
+        "width": 38,
+        "display": "flex"
+      },
+      "hamburger": {
+        "top": 0,
+        "bottom": 0,
+        "height": 0,
+        "center": 0,
+        "left": 0,
+        "width": 0,
+        "display": "none"
+      },
+      "topbar": {
+        "top": 0,
+        "bottom": 77,
+        "height": 77,
+        "center": 38.5,
+        "left": 212,
+        "width": 1080,
+        "display": "flex"
+      },
+      "computed": {
+        "alignItems": "center",
+        "padding": "11.5px 0px 20.5px",
+        "height": "77px"
+      },
+      "delta": {
+        "min": 34,
+        "max": 34,
+        "delta": 0
+      }
+    },
+    "memory-soul.html": {
+      "sidebarBtn": {
+        "top": 18,
+        "bottom": 50,
+        "height": 32,
+        "center": 34,
+        "left": 15.5,
+        "width": 32,
+        "display": "flex"
+      },
+      "title": {
+        "top": 11.5,
+        "bottom": 56.5,
+        "height": 45,
+        "center": 34,
+        "left": 212,
+        "width": 184.14,
+        "display": "block"
+      },
+      "titleText": {
+        "top": 15.5,
+        "bottom": 51.5,
+        "height": 36,
+        "center": 33.5
+      },
+      "theme": {
+        "top": 15,
+        "bottom": 53,
+        "height": 38,
+        "center": 34,
+        "left": 1254,
+        "width": 38,
+        "display": "flex"
+      },
+      "hamburger": {
+        "top": 0,
+        "bottom": 0,
+        "height": 0,
+        "center": 0,
+        "left": 0,
+        "width": 0,
+        "display": "none"
+      },
+      "topbar": {
+        "top": 0,
+        "bottom": 77,
+        "height": 77,
+        "center": 38.5,
+        "left": 212,
+        "width": 1080,
+        "display": "flex"
+      },
+      "computed": {
+        "alignItems": "center",
+        "padding": "11.5px 0px 20.5px",
+        "height": "77px"
+      },
+      "delta": {
+        "min": 34,
+        "max": 34,
+        "delta": 0
+      }
+    },
+    "mcp-skills.html": {
+      "sidebarBtn": {
+        "top": 18,
+        "bottom": 50,
+        "height": 32,
+        "center": 34,
+        "left": 15.5,
+        "width": 32,
+        "display": "flex"
+      },
+      "title": {
+        "top": 11.5,
+        "bottom": 56.5,
+        "height": 45,
+        "center": 34,
+        "left": 212,
+        "width": 216.19,
+        "display": "block"
+      },
+      "titleText": {
+        "top": 15.5,
+        "bottom": 51.5,
+        "height": 36,
+        "center": 33.5
+      },
+      "theme": {
+        "top": 15,
+        "bottom": 53,
+        "height": 38,
+        "center": 34,
+        "left": 1254,
+        "width": 38,
+        "display": "flex"
+      },
+      "hamburger": {
+        "top": 0,
+        "bottom": 0,
+        "height": 0,
+        "center": 0,
+        "left": 0,
+        "width": 0,
+        "display": "none"
+      },
+      "topbar": {
+        "top": 0,
+        "bottom": 77,
+        "height": 77,
+        "center": 38.5,
+        "left": 212,
+        "width": 1080,
+        "display": "flex"
+      },
+      "computed": {
+        "alignItems": "center",
+        "padding": "11.5px 0px 20.5px",
+        "height": "77px"
+      },
+      "delta": {
+        "min": 34,
+        "max": 34,
+        "delta": 0
+      }
+    },
+    "agents.html": {
+      "sidebarBtn": {
+        "top": 18,
+        "bottom": 50,
+        "height": 32,
+        "center": 34,
+        "left": 15.5,
+        "width": 32,
+        "display": "flex"
+      },
+      "title": {
+        "top": 11.5,
+        "bottom": 56.5,
+        "height": 45,
+        "center": 34,
+        "left": 212,
+        "width": 106.2,
+        "display": "block"
+      },
+      "titleText": {
+        "top": 15.5,
+        "bottom": 51.5,
+        "height": 36,
+        "center": 33.5
+      },
+      "theme": {
+        "top": 15,
+        "bottom": 53,
+        "height": 38,
+        "center": 34,
+        "left": 1254,
+        "width": 38,
+        "display": "flex"
+      },
+      "hamburger": {
+        "top": 0,
+        "bottom": 0,
+        "height": 0,
+        "center": 0,
+        "left": 0,
+        "width": 0,
+        "display": "none"
+      },
+      "topbar": {
+        "top": 0,
+        "bottom": 77,
+        "height": 77,
+        "center": 38.5,
+        "left": 212,
+        "width": 1080,
+        "display": "flex"
+      },
+      "computed": {
+        "alignItems": "center",
+        "padding": "11.5px 0px 20.5px",
+        "height": "77px"
+      },
+      "delta": {
+        "min": 34,
+        "max": 34,
+        "delta": 0
+      }
+    },
+    "settings.html": {
+      "sidebarBtn": {
+        "top": 18,
+        "bottom": 50,
+        "height": 32,
+        "center": 34,
+        "left": 15.5,
+        "width": 32,
+        "display": "flex"
+      },
+      "title": {
+        "top": 11.5,
+        "bottom": 56.5,
+        "height": 45,
+        "center": 34,
+        "left": 204.5,
+        "width": 72.02,
+        "display": "block"
+      },
+      "titleText": {
+        "top": 15.5,
+        "bottom": 51.5,
+        "height": 36,
+        "center": 33.5
+      },
+      "theme": {
+        "top": 15,
+        "bottom": 53,
+        "height": 38,
+        "center": 34,
+        "left": 1246.5,
+        "width": 38,
+        "display": "flex"
+      },
+      "hamburger": {
+        "top": 0,
+        "bottom": 0,
+        "height": 0,
+        "center": 0,
+        "left": 0,
+        "width": 0,
+        "display": "none"
+      },
+      "topbar": {
+        "top": 0,
+        "bottom": 77,
+        "height": 77,
+        "center": 38.5,
+        "left": 204.5,
+        "width": 1080,
+        "display": "flex"
+      },
+      "computed": {
+        "alignItems": "center",
+        "padding": "11.5px 0px 20.5px",
+        "height": "77px"
+      },
+      "delta": {
+        "min": 34,
+        "max": 34,
+        "delta": 0
+      }
+    }
+  },
+  "after900tablet": {
+    "index.html": {
+      "sidebarBtn": {
+        "top": 18,
+        "bottom": 50,
+        "height": 32,
+        "center": 34,
+        "left": 29,
+        "width": 32,
+        "display": "flex"
+      },
+      "title": {
+        "top": 11.5,
+        "bottom": 56.5,
+        "height": 45,
+        "center": 34,
+        "left": 84,
+        "width": 72.02,
+        "display": "block"
+      },
+      "titleText": {
+        "top": 15.5,
+        "bottom": 51.5,
+        "height": 36,
+        "center": 33.5
+      },
+      "theme": {
+        "top": 15,
+        "bottom": 53,
+        "height": 38,
+        "center": 34,
+        "left": 842,
+        "width": 38,
+        "display": "flex"
+      },
+      "hamburger": {
+        "top": 0,
+        "bottom": 0,
+        "height": 0,
+        "center": 0,
+        "left": 0,
+        "width": 0,
+        "display": "none"
+      },
+      "topbar": {
+        "top": 0,
+        "bottom": 77,
+        "height": 77,
+        "center": 38.5,
+        "left": 84,
+        "width": 796,
+        "display": "flex"
+      },
+      "computed": {
+        "alignItems": "center",
+        "padding": "11.5px 0px 20.5px",
+        "height": "77px"
+      },
+      "delta": {
+        "min": 34,
+        "max": 34,
+        "delta": 0
+      }
+    },
+    "memory-soul.html": {
+      "sidebarBtn": {
+        "top": 18,
+        "bottom": 50,
+        "height": 32,
+        "center": 34,
+        "left": 29,
+        "width": 32,
+        "display": "flex"
+      },
+      "title": {
+        "top": 11.5,
+        "bottom": 56.5,
+        "height": 45,
+        "center": 34,
+        "left": 84,
+        "width": 184.14,
+        "display": "block"
+      },
+      "titleText": {
+        "top": 15.5,
+        "bottom": 51.5,
+        "height": 36,
+        "center": 33.5
+      },
+      "theme": {
+        "top": 15,
+        "bottom": 53,
+        "height": 38,
+        "center": 34,
+        "left": 842,
+        "width": 38,
+        "display": "flex"
+      },
+      "hamburger": {
+        "top": 0,
+        "bottom": 0,
+        "height": 0,
+        "center": 0,
+        "left": 0,
+        "width": 0,
+        "display": "none"
+      },
+      "topbar": {
+        "top": 0,
+        "bottom": 77,
+        "height": 77,
+        "center": 38.5,
+        "left": 84,
+        "width": 796,
+        "display": "flex"
+      },
+      "computed": {
+        "alignItems": "center",
+        "padding": "11.5px 0px 20.5px",
+        "height": "77px"
+      },
+      "delta": {
+        "min": 34,
+        "max": 34,
+        "delta": 0
+      }
+    },
+    "mcp-skills.html": {
+      "sidebarBtn": {
+        "top": 18,
+        "bottom": 50,
+        "height": 32,
+        "center": 34,
+        "left": 29,
+        "width": 32,
+        "display": "flex"
+      },
+      "title": {
+        "top": 11.5,
+        "bottom": 56.5,
+        "height": 45,
+        "center": 34,
+        "left": 84,
+        "width": 216.19,
+        "display": "block"
+      },
+      "titleText": {
+        "top": 15.5,
+        "bottom": 51.5,
+        "height": 36,
+        "center": 33.5
+      },
+      "theme": {
+        "top": 15,
+        "bottom": 53,
+        "height": 38,
+        "center": 34,
+        "left": 842,
+        "width": 38,
+        "display": "flex"
+      },
+      "hamburger": {
+        "top": 0,
+        "bottom": 0,
+        "height": 0,
+        "center": 0,
+        "left": 0,
+        "width": 0,
+        "display": "none"
+      },
+      "topbar": {
+        "top": 0,
+        "bottom": 77,
+        "height": 77,
+        "center": 38.5,
+        "left": 84,
+        "width": 796,
+        "display": "flex"
+      },
+      "computed": {
+        "alignItems": "center",
+        "padding": "11.5px 0px 20.5px",
+        "height": "77px"
+      },
+      "delta": {
+        "min": 34,
+        "max": 34,
+        "delta": 0
+      }
+    },
+    "agents.html": {
+      "sidebarBtn": {
+        "top": 18,
+        "bottom": 50,
+        "height": 32,
+        "center": 34,
+        "left": 29,
+        "width": 32,
+        "display": "flex"
+      },
+      "title": {
+        "top": 11.5,
+        "bottom": 56.5,
+        "height": 45,
+        "center": 34,
+        "left": 84,
+        "width": 106.2,
+        "display": "block"
+      },
+      "titleText": {
+        "top": 15.5,
+        "bottom": 51.5,
+        "height": 36,
+        "center": 33.5
+      },
+      "theme": {
+        "top": 15,
+        "bottom": 53,
+        "height": 38,
+        "center": 34,
+        "left": 842,
+        "width": 38,
+        "display": "flex"
+      },
+      "hamburger": {
+        "top": 0,
+        "bottom": 0,
+        "height": 0,
+        "center": 0,
+        "left": 0,
+        "width": 0,
+        "display": "none"
+      },
+      "topbar": {
+        "top": 0,
+        "bottom": 77,
+        "height": 77,
+        "center": 38.5,
+        "left": 84,
+        "width": 796,
+        "display": "flex"
+      },
+      "computed": {
+        "alignItems": "center",
+        "padding": "11.5px 0px 20.5px",
+        "height": "77px"
+      },
+      "delta": {
+        "min": 34,
+        "max": 34,
+        "delta": 0
+      }
+    },
+    "settings.html": {
+      "sidebarBtn": {
+        "top": 18,
+        "bottom": 50,
+        "height": 32,
+        "center": 34,
+        "left": 29,
+        "width": 32,
+        "display": "flex"
+      },
+      "title": {
+        "top": 11.5,
+        "bottom": 56.5,
+        "height": 45,
+        "center": 34,
+        "left": 84,
+        "width": 72.02,
+        "display": "block"
+      },
+      "titleText": {
+        "top": 15.5,
+        "bottom": 51.5,
+        "height": 36,
+        "center": 33.5
+      },
+      "theme": {
+        "top": 15,
+        "bottom": 53,
+        "height": 38,
+        "center": 34,
+        "left": 827,
+        "width": 38,
+        "display": "flex"
+      },
+      "hamburger": {
+        "top": 0,
+        "bottom": 0,
+        "height": 0,
+        "center": 0,
+        "left": 0,
+        "width": 0,
+        "display": "none"
+      },
+      "topbar": {
+        "top": 0,
+        "bottom": 77,
+        "height": 77,
+        "center": 38.5,
+        "left": 84,
+        "width": 781,
+        "display": "flex"
+      },
+      "computed": {
+        "alignItems": "center",
+        "padding": "11.5px 0px 20.5px",
+        "height": "77px"
+      },
+      "delta": {
+        "min": 34,
+        "max": 34,
+        "delta": 0
+      }
+    }
+  }
+}

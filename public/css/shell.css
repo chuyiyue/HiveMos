@@ -418,10 +418,10 @@ button.account-logout:hover { background: var(--sidebar-bg-hover); color: var(--
   :root { --topbar-height: 0px; }
 
   .topbar {
-    align-items: flex-end;
+    align-items: center;
     width: min(1080px, calc(100% - 64px));
     margin: 0 auto;
-    padding: 24px 0 8px;
+    padding: 11.5px 0 20.5px;
   }
 
   .topbar-title {
